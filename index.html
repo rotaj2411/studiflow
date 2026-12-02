@@ -53,7 +53,7 @@
         }
     </script>
     <style>
-        :root, body.theme-aurora {
+        :root, body.theme-flowers {
             --bg-gradient: linear-gradient(135deg, #EEF2FF 0%, #E0F2FE 48%, #ECFDF5 100%);
             --orb-1: rgba(129, 140, 248, 0.24);
             --orb-2: rgba(45, 212, 191, 0.22);
@@ -70,44 +70,6 @@
             --accent-soft: #EEF2FF;
             --accent-text: #4338CA;
             --card-shadow: 0 8px 30px -6px rgba(79, 70, 229, 0.09);
-        }
-
-        body.theme-sunset {
-            --bg-gradient: linear-gradient(135deg, #FDF2F8 0%, #FFF1F2 45%, #F5F3FF 100%);
-            --orb-1: rgba(244, 114, 182, 0.22);
-            --orb-2: rgba(251, 146, 60, 0.18);
-            --orb-3: rgba(167, 139, 250, 0.22);
-            --bg-card: rgba(255, 255, 255, 0.86);
-            --bg-subtle: rgba(253, 242, 248, 0.72);
-            --border-calm: rgba(251, 207, 232, 0.8);
-            --text-primary: #3B0764;
-            --text-secondary: #64748B;
-            --sidebar-bg: linear-gradient(180deg, #3B0764 0%, #581C87 55%, #831843 100%);
-            --banner-bg: linear-gradient(135deg, #7C3AED 0%, #DB2777 55%, #EA580C 100%);
-            --accent-main: #9333EA;
-            --accent-hover: #7E22CE;
-            --accent-soft: #FAF5FF;
-            --accent-text: #7E22CE;
-            --card-shadow: 0 8px 30px -6px rgba(147, 51, 234, 0.09);
-        }
-
-        body.theme-lagoon {
-            --bg-gradient: linear-gradient(135deg, #ECFEFF 0%, #E0F2FE 50%, #F0FDFA 100%);
-            --orb-1: rgba(20, 184, 166, 0.24);
-            --orb-2: rgba(14, 165, 233, 0.22);
-            --orb-3: rgba(99, 102, 241, 0.16);
-            --bg-card: rgba(255, 255, 255, 0.85);
-            --bg-subtle: rgba(240, 253, 250, 0.75);
-            --border-calm: rgba(153, 246, 228, 0.8);
-            --text-primary: #0F172A;
-            --text-secondary: #475569;
-            --sidebar-bg: linear-gradient(180deg, #0F292E 0%, #115E59 60%, #1E3A8A 100%);
-            --banner-bg: linear-gradient(135deg, #0D9488 0%, #0284C7 55%, #2563EB 100%);
-            --accent-main: #0D9488;
-            --accent-hover: #0F766E;
-            --accent-soft: #F0FDFA;
-            --accent-text: #0F766E;
-            --card-shadow: 0 8px 30px -6px rgba(13, 148, 136, 0.10);
         }
 
         body.warm-dark {
@@ -127,6 +89,195 @@
             --accent-soft: rgba(99, 102, 241, 0.18);
             --accent-text: #A5B4FC;
             --card-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.35);
+        }
+
+        body.theme-galaxy {
+            --bg-gradient: radial-gradient(ellipse at 25% 15%, #1E164B 0%, #0B1026 45%, #030613 100%);
+            --orb-1: rgba(139, 92, 246, 0.28);
+            --orb-2: rgba(14, 165, 233, 0.22);
+            --orb-3: rgba(245, 158, 11, 0.18);
+            --bg-card: rgba(13, 18, 40, 0.72);
+            --bg-subtle: rgba(22, 29, 62, 0.65);
+            --border-calm: rgba(129, 140, 248, 0.34);
+            --text-primary: #F8FAFC;
+            --text-secondary: #CBD5E1;
+            --sidebar-bg: linear-gradient(180deg, #040612 0%, #140F3A 52%, #081A36 100%);
+            --banner-bg: linear-gradient(125deg, #1E1B4B 0%, #4338CA 36%, #7C3AED 70%, #0284C7 100%);
+            --accent-main: #7C3AED;
+            --accent-hover: #6D28D9;
+            --accent-soft: rgba(124, 58, 237, 0.22);
+            --accent-text: #C4B5FD;
+            --card-shadow: 0 10px 36px -6px rgba(79, 70, 229, 0.30), 0 0 18px rgba(139, 92, 246, 0.12);
+        }
+
+        /* Galaxy & Solar System Animated Backdrop */
+        #galaxy-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        body.theme-galaxy #galaxy-backdrop {
+            display: block;
+        }
+        body.theme-galaxy .calm-card {
+            box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        body.theme-galaxy .flower-banner {
+            border: 1px solid rgba(196, 181, 253, 0.35);
+            box-shadow: 0 10px 34px -6px rgba(99, 102, 241, 0.42), inset 0 0 28px rgba(251, 191, 36, 0.12);
+        }
+
+        .galaxy-stars, .galaxy-stars-2 {
+            position: absolute;
+            inset: -50px;
+            background-repeat: repeat;
+        }
+        .galaxy-stars {
+            background-image:
+                radial-gradient(1.5px 1.5px at 24px 36px, #ffffff, transparent),
+                radial-gradient(1px 1px at 88px 142px, #e0e7ff, transparent),
+                radial-gradient(1.8px 1.8px at 164px 74px, #fde68a, transparent),
+                radial-gradient(1.2px 1.2px at 220px 190px, #bae6fd, transparent),
+                radial-gradient(1px 1px at 275px 48px, #ffffff, transparent),
+                radial-gradient(1.5px 1.5px at 310px 260px, #ddd6fe, transparent);
+            background-size: 340px 300px;
+            animation: galaxyTwinkle 6s ease-in-out infinite alternate;
+        }
+        .galaxy-stars-2 {
+            background-image:
+                radial-gradient(1px 1px at 52px 92px, #ffffff, transparent),
+                radial-gradient(2px 2px at 140px 210px, #fef08a, transparent),
+                radial-gradient(1.3px 1.3px at 245px 115px, #a5f3fc, transparent),
+                radial-gradient(1px 1px at 310px 20px, #f5d0fe, transparent),
+                radial-gradient(1.5px 1.5px at 390px 245px, #ffffff, transparent);
+            background-size: 420px 320px;
+            opacity: 0.75;
+            animation: galaxyTwinkle 9s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes galaxyTwinkle {
+            0% { opacity: 0.48; transform: scale(1); }
+            100% { opacity: 0.95; transform: scale(1.015); }
+        }
+
+        .shooting-star {
+            position: absolute;
+            top: 12%;
+            left: 72%;
+            width: 140px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0), rgba(224,231,255,0.95), #fde68a);
+            border-radius: 9999px;
+            filter: drop-shadow(0 0 6px #bae6fd);
+            transform: rotate(-24deg);
+            opacity: 0;
+            animation: shootingStar 11s ease-in-out infinite;
+        }
+        @keyframes shootingStar {
+            0%, 82% { opacity: 0; transform: translate(0, 0) rotate(-24deg) scaleX(0.4); }
+            85% { opacity: 1; }
+            94% { opacity: 0; transform: translate(-420px, 190px) rotate(-24deg) scaleX(1.1); }
+            100% { opacity: 0; }
+        }
+
+        .solar-system {
+            position: fixed;
+            top: 52%;
+            left: 42%;
+            width: 920px;
+            height: 920px;
+            transform: translate(-50%, -50%);
+            opacity: 0.72;
+        }
+        .solar-sun {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 74px;
+            height: 74px;
+            transform: translate(-50%, -50%);
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 35%, #FEF08A 0%, #FBBF24 40%, #F97316 78%, #DC2626 100%);
+            box-shadow: 0 0 40px 14px rgba(251, 191, 36, 0.55), 0 0 95px 32px rgba(249, 115, 22, 0.28);
+            animation: sunPulse 4.5s ease-in-out infinite alternate;
+        }
+        @keyframes sunPulse {
+            0% { box-shadow: 0 0 36px 12px rgba(251, 191, 36, 0.5), 0 0 85px 26px rgba(249, 115, 22, 0.24); }
+            100% { box-shadow: 0 0 52px 18px rgba(251, 191, 36, 0.72), 0 0 115px 40px rgba(249, 115, 22, 0.36); }
+        }
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 9999px;
+            border: 1px dashed rgba(165, 180, 252, 0.18);
+            transform: translate(-50%, -50%);
+            animation: solarOrbit linear infinite;
+        }
+        @keyframes solarOrbit {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        .planet {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 9999px;
+        }
+        .orbit-mercury { width: 136px; height: 136px; animation-duration: 14s; }
+        .planet-mercury { width: 8px; height: 8px; background: radial-gradient(circle at 30% 30%, #E2E8F0, #64748B); box-shadow: 0 0 8px rgba(226,232,240,0.5); }
+
+        .orbit-venus { width: 196px; height: 196px; animation-duration: 22s; }
+        .planet-venus { width: 13px; height: 13px; background: radial-gradient(circle at 30% 30%, #FDE68A, #D97706); box-shadow: 0 0 12px rgba(251,191,36,0.55); }
+
+        .orbit-earth { width: 274px; height: 274px; animation-duration: 32s; }
+        .planet-earth { width: 16px; height: 16px; background: radial-gradient(circle at 35% 30%, #60A5FA 0%, #2563EB 55%, #10B981 100%); box-shadow: 0 0 14px rgba(56,189,248,0.65); }
+        .planet-earth::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -6px;
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            background: #E2E8F0;
+            box-shadow: 0 0 5px #ffffff;
+        }
+
+        .orbit-mars { width: 354px; height: 354px; animation-duration: 44s; }
+        .planet-mars { width: 12px; height: 12px; background: radial-gradient(circle at 35% 30%, #FCA5A5, #DC2626 70%, #7F1D1D); box-shadow: 0 0 12px rgba(239,68,68,0.55); }
+
+        .orbit-jupiter { width: 470px; height: 470px; animation-duration: 68s; }
+        .planet-jupiter { width: 28px; height: 28px; background: linear-gradient(160deg, #FDE68A 0%, #D97706 32%, #FEF3C7 52%, #B45309 75%, #78350F 100%); box-shadow: 0 0 20px rgba(245,158,11,0.45); }
+
+        .orbit-saturn { width: 610px; height: 610px; animation-duration: 92s; }
+        .planet-saturn { width: 23px; height: 23px; background: radial-gradient(circle at 35% 30%, #FEF3C7, #D97706); box-shadow: 0 0 18px rgba(251,191,36,0.45); }
+        .planet-saturn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 46px;
+            height: 13px;
+            border-radius: 9999px;
+            border: 3px solid rgba(253, 230, 138, 0.72);
+            transform: translate(-50%, -50%) rotate(-18deg);
+            box-shadow: 0 0 10px rgba(253, 230, 138, 0.35);
+        }
+
+        .orbit-uranus { width: 740px; height: 740px; animation-duration: 120s; }
+        .planet-uranus { width: 17px; height: 17px; background: radial-gradient(circle at 35% 30%, #A5F3FC, #06B6D4); box-shadow: 0 0 16px rgba(34,211,238,0.55); }
+
+        .orbit-neptune { width: 865px; height: 865px; animation-duration: 150s; }
+        .planet-neptune { width: 17px; height: 17px; background: radial-gradient(circle at 35% 30%, #93C5FD, #1D4ED8); box-shadow: 0 0 16px rgba(59,130,246,0.6); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .galaxy-stars, .galaxy-stars-2, .shooting-star, .solar-sun, .orbit-ring {
+                animation: none !important;
+            }
         }
 
         body {
@@ -199,7 +350,8 @@
             color: #1E1B4B;
             border-color: var(--border-calm);
         }
-        body.warm-dark .search-dropdown-list {
+        body.warm-dark .search-dropdown-list,
+        body.theme-galaxy .search-dropdown-list {
             background-color: #1E293B;
             color: #F1F5F9;
         }
@@ -230,13 +382,31 @@
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
-<style> .flower-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 22px;margin-bottom:22px;border-radius:24px;background:var(--banner-bg);color:white;font-size:20px;box-shadow:var(--card-shadow)}.flower-banner span{font-size:29px}.sf-field{width:100%;padding:10px;border:1px solid var(--border-calm);border-radius:12px;background:var(--bg-card);color:var(--text-primary)}.sf-btn{padding:9px 14px;border-radius:12px;background:var(--accent-main);color:white;font-weight:700}.sf-panel{padding:20px;border:1px solid var(--border-calm);border-radius:22px;background:var(--bg-card);box-shadow:var(--card-shadow)}.sf-panel h2{font-size:20px;font-weight:800;margin-bottom:12px}.sf-panel input,.sf-panel textarea,.sf-panel select{margin-bottom:8px}.sf-panel small{display:block;color:var(--text-secondary)}body[data-flower="home"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fff1f7, #fce7f3);--bg-subtle:#fff1f7;--border-calm:#fce7f3;--accent-main:#be185d;--accent-hover:#be185d;--accent-text:#be185d;--banner-bg:linear-gradient(120deg,#be185d, #be185dcc);--sidebar-bg:linear-gradient(180deg,#be185d,#334155);--orb-1:#fce7f3;--orb-2:#fce7f3;--orb-3:#fff1f7;}body[data-flower="study-with-me"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fffbe8, #fef3c7);--bg-subtle:#fffbe8;--border-calm:#fef3c7;--accent-main:#a16207;--accent-hover:#a16207;--accent-text:#a16207;--banner-bg:linear-gradient(120deg,#a16207, #a16207cc);--sidebar-bg:linear-gradient(180deg,#a16207,#334155);--orb-1:#fef3c7;--orb-2:#fef3c7;--orb-3:#fffbe8;}body[data-flower="study-rescue"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fff0f0, #ffe4e6);--bg-subtle:#fff0f0;--border-calm:#ffe4e6;--accent-main:#be123c;--accent-hover:#be123c;--accent-text:#be123c;--banner-bg:linear-gradient(120deg,#be123c, #be123ccc);--sidebar-bg:linear-gradient(180deg,#be123c,#334155);--orb-1:#ffe4e6;--orb-2:#ffe4e6;--orb-3:#fff0f0;}body[data-flower="study-match"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#f5edff, #ede9fe);--bg-subtle:#f5edff;--border-calm:#ede9fe;--accent-main:#7c3aed;--accent-hover:#7c3aed;--accent-text:#7c3aed;--banner-bg:linear-gradient(120deg,#7c3aed, #7c3aedcc);--sidebar-bg:linear-gradient(180deg,#7c3aed,#334155);--orb-1:#ede9fe;--orb-2:#ede9fe;--orb-3:#f5edff;}body[data-flower="student-balance"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#edfdf3, #dcfce7);--bg-subtle:#edfdf3;--border-calm:#dcfce7;--accent-main:#15803d;--accent-hover:#15803d;--accent-text:#15803d;--banner-bg:linear-gradient(120deg,#15803d, #15803dcc);--sidebar-bg:linear-gradient(180deg,#15803d,#334155);--orb-1:#dcfce7;--orb-2:#dcfce7;--orb-3:#edfdf3;}body[data-flower="explain-it"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#edf7ff, #dbeafe);--bg-subtle:#edf7ff;--border-calm:#dbeafe;--accent-main:#1d4ed8;--accent-hover:#1d4ed8;--accent-text:#1d4ed8;--banner-bg:linear-gradient(120deg,#1d4ed8, #1d4ed8cc);--sidebar-bg:linear-gradient(180deg,#1d4ed8,#334155);--orb-1:#dbeafe;--orb-2:#dbeafe;--orb-3:#edf7ff;}body[data-flower="student-money"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fff3e8, #ffedd5);--bg-subtle:#fff3e8;--border-calm:#ffedd5;--accent-main:#c2410c;--accent-hover:#c2410c;--accent-text:#c2410c;--banner-bg:linear-gradient(120deg,#c2410c, #c2410ccc);--sidebar-bg:linear-gradient(180deg,#c2410c,#334155);--orb-1:#ffedd5;--orb-2:#ffedd5;--orb-3:#fff3e8;}</style></head>
-<body class="theme-aurora min-h-screen flex flex-col overflow-x-hidden relative">
+<style> .flower-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 22px;margin-bottom:22px;border-radius:24px;background:var(--banner-bg);color:white;font-size:20px;box-shadow:var(--card-shadow)}.flower-banner span{font-size:29px}.sf-field{width:100%;padding:10px;border:1px solid var(--border-calm);border-radius:12px;background:var(--bg-card);color:var(--text-primary)}.sf-btn{padding:9px 14px;border-radius:12px;background:var(--accent-main);color:white;font-weight:700}.sf-panel{padding:20px;border:1px solid var(--border-calm);border-radius:22px;background:var(--bg-card);box-shadow:var(--card-shadow)}.sf-panel h2{font-size:20px;font-weight:800;margin-bottom:12px}.sf-panel input,.sf-panel textarea,.sf-panel select{margin-bottom:8px}.sf-panel small{display:block;color:var(--text-secondary)}body.theme-flowers[data-flower="home"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fff1f7, #fce7f3);--bg-subtle:#fff1f7;--border-calm:#fce7f3;--accent-main:#be185d;--accent-hover:#be185d;--accent-text:#be185d;--banner-bg:linear-gradient(120deg,#be185d, #be185dcc);--sidebar-bg:linear-gradient(180deg,#be185d,#334155);--orb-1:#fce7f3;--orb-2:#fce7f3;--orb-3:#fff1f7;}body.theme-flowers[data-flower="study-with-me"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fffbe8, #fef3c7);--bg-subtle:#fffbe8;--border-calm:#fef3c7;--accent-main:#a16207;--accent-hover:#a16207;--accent-text:#a16207;--banner-bg:linear-gradient(120deg,#a16207, #a16207cc);--sidebar-bg:linear-gradient(180deg,#a16207,#334155);--orb-1:#fef3c7;--orb-2:#fef3c7;--orb-3:#fffbe8;}body.theme-flowers[data-flower="study-rescue"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fff0f0, #ffe4e6);--bg-subtle:#fff0f0;--border-calm:#ffe4e6;--accent-main:#be123c;--accent-hover:#be123c;--accent-text:#be123c;--banner-bg:linear-gradient(120deg,#be123c, #be123ccc);--sidebar-bg:linear-gradient(180deg,#be123c,#334155);--orb-1:#ffe4e6;--orb-2:#ffe4e6;--orb-3:#fff0f0;}body.theme-flowers[data-flower="study-match"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#f5edff, #ede9fe);--bg-subtle:#f5edff;--border-calm:#ede9fe;--accent-main:#7c3aed;--accent-hover:#7c3aed;--accent-text:#7c3aed;--banner-bg:linear-gradient(120deg,#7c3aed, #7c3aedcc);--sidebar-bg:linear-gradient(180deg,#7c3aed,#334155);--orb-1:#ede9fe;--orb-2:#ede9fe;--orb-3:#f5edff;}body.theme-flowers[data-flower="student-balance"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#edfdf3, #dcfce7);--bg-subtle:#edfdf3;--border-calm:#dcfce7;--accent-main:#15803d;--accent-hover:#15803d;--accent-text:#15803d;--banner-bg:linear-gradient(120deg,#15803d, #15803dcc);--sidebar-bg:linear-gradient(180deg,#15803d,#334155);--orb-1:#dcfce7;--orb-2:#dcfce7;--orb-3:#edfdf3;}body.theme-flowers[data-flower="explain-it"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#edf7ff, #dbeafe);--bg-subtle:#edf7ff;--border-calm:#dbeafe;--accent-main:#1d4ed8;--accent-hover:#1d4ed8;--accent-text:#1d4ed8;--banner-bg:linear-gradient(120deg,#1d4ed8, #1d4ed8cc);--sidebar-bg:linear-gradient(180deg,#1d4ed8,#334155);--orb-1:#dbeafe;--orb-2:#dbeafe;--orb-3:#edf7ff;}body[data-flower="student-money"].theme-flowers:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fff3e8, #ffedd5);--bg-subtle:#fff3e8;--border-calm:#ffedd5;--accent-main:#c2410c;--accent-hover:#c2410c;--accent-text:#c2410c;--banner-bg:linear-gradient(120deg,#c2410c, #c2410ccc);--sidebar-bg:linear-gradient(180deg,#c2410c,#334155);--orb-1:#ffedd5;--orb-2:#ffedd5;--orb-3:#fff3e8;}</style></head>
+<body class="theme-flowers min-h-screen flex flex-col overflow-x-hidden relative">
 
     <!-- Ambient Soft Glowing Orbs -->
     <div class="ambient-orb w-96 h-96 -top-20 -right-20" style="background: var(--orb-1);"></div>
     <div class="ambient-orb w-[28rem] h-[28rem] top-1/3 -left-24" style="background: var(--orb-2);"></div>
     <div class="ambient-orb w-80 h-80 bottom-0 right-1/3" style="background: var(--orb-3);"></div>
+
+    <!-- Galaxy & Solar System Animated Backdrop (Active in theme-galaxy) -->
+    <div id="galaxy-backdrop" aria-hidden="true">
+        <div class="galaxy-stars"></div>
+        <div class="galaxy-stars-2"></div>
+        <div class="shooting-star"></div>
+        <div class="solar-system">
+            <div class="solar-sun"></div>
+            <div class="orbit-ring orbit-mercury"><div class="planet planet-mercury"></div></div>
+            <div class="orbit-ring orbit-venus"><div class="planet planet-venus"></div></div>
+            <div class="orbit-ring orbit-earth"><div class="planet planet-earth"></div></div>
+            <div class="orbit-ring orbit-mars"><div class="planet planet-mars"></div></div>
+            <div class="orbit-ring orbit-jupiter"><div class="planet planet-jupiter"></div></div>
+            <div class="orbit-ring orbit-saturn"><div class="planet planet-saturn"></div></div>
+            <div class="orbit-ring orbit-uranus"><div class="planet planet-uranus"></div></div>
+            <div class="orbit-ring orbit-neptune"><div class="planet planet-neptune"></div></div>
+        </div>
+    </div>
 
     <!-- ========================================== -->
     <!-- 1. LANDING & STUDENT ONBOARDING ENTRANCE   -->
@@ -256,11 +426,10 @@
 
             <!-- Live Theme Switcher & Quick Return (if already registered) -->
             <div class="flex items-center gap-2.5 flex-wrap">
-                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full calm-card border text-xs" title="בחרי פלטת צבעים רגועה">
-                    <span class="text-[11px] font-semibold text-muted ml-1">פלטת צבעים:</span>
-                    <button type="button" onclick="setColorTheme('aurora')" class="swatch-btn-aurora w-4 h-4 rounded-full ring-2 ring-offset-1 ring-indigo-500 transition transform hover:scale-110" style="background: linear-gradient(135deg, #6366F1, #14B8A6);" title="אורורה רגועה"></button>
-                    <button type="button" onclick="setColorTheme('sunset')" class="swatch-btn-sunset w-4 h-4 rounded-full opacity-75 hover:opacity-100 transition transform hover:scale-110" style="background: linear-gradient(135deg, #EC4899, #8B5CF6);" title="שקיעה חמימה"></button>
-                    <button type="button" onclick="setColorTheme('lagoon')" class="swatch-btn-lagoon w-4 h-4 rounded-full opacity-75 hover:opacity-100 transition transform hover:scale-110" style="background: linear-gradient(135deg, #0D9488, #0284C7);" title="לגונת טורקיז"></button>
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full calm-card border text-xs" title="בחרי סגנון צבעים">
+                    <span class="text-[11px] font-semibold text-muted ml-1">צבעים:</span>
+                    <button type="button" onclick="setColorTheme('flowers')" class="swatch-btn-flowers w-5 h-5 rounded-full ring-2 ring-offset-1 ring-pink-500 transition transform hover:scale-110" style="background: linear-gradient(135deg, #EC4899, #F59E0B, #10B981);" title="פרחים (הסגנון הקלאסי)"></button>
+                    <button type="button" onclick="setColorTheme('galaxy')" class="swatch-btn-galaxy w-5 h-5 rounded-full opacity-75 hover:opacity-100 transition transform hover:scale-110" style="background: radial-gradient(circle at 30% 30%, #FBBF24 0%, #6366F1 55%, #090D1E 100%);" title="גלקסיה ומערכת השמש"></button>
                 </div>
 
                 <button type="button" onclick="toggleWarmDark()" class="p-2 rounded-full calm-card border hover:border-indigo-400 transition" title="מצב לילה / יום">
@@ -545,11 +714,10 @@
                 <!-- Focus, Palette & Calm Controls -->
                 <div class="flex items-center gap-2 flex-wrap">
                     <!-- Live Color Palette Switcher -->
-                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full calm-subtle border text-xs" title="בחרי פלטת צבעים רגועה ומרעננת">
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full calm-subtle border text-xs" title="בחרי סגנון צבעים">
                         <span class="text-[11px] font-semibold text-muted hidden md:inline ml-1">צבעים:</span>
-                        <button onclick="setColorTheme('aurora')" class="swatch-btn-aurora w-4 h-4 rounded-full ring-2 ring-offset-1 ring-indigo-500 transition transform hover:scale-110" style="background: linear-gradient(135deg, #6366F1, #14B8A6);" title="אורורה רגועה (לבנדר, שמיים ומנטה)"></button>
-                        <button onclick="setColorTheme('sunset')" class="swatch-btn-sunset w-4 h-4 rounded-full opacity-75 hover:opacity-100 transition transform hover:scale-110" style="background: linear-gradient(135deg, #EC4899, #8B5CF6);" title="שקיעה חמימה (ורוד רך ולבנדר)"></button>
-                        <button onclick="setColorTheme('lagoon')" class="swatch-btn-lagoon w-4 h-4 rounded-full opacity-75 hover:opacity-100 transition transform hover:scale-110" style="background: linear-gradient(135deg, #0D9488, #0284C7);" title="לגונת טורקיז (ים רגוע ומנטה)"></button>
+                        <button onclick="setColorTheme('flowers')" class="swatch-btn-flowers w-5 h-5 rounded-full ring-2 ring-offset-1 ring-pink-500 transition transform hover:scale-110" style="background: linear-gradient(135deg, #EC4899, #F59E0B, #10B981);" title="פרחים (הסגנון הקלאסי)"></button>
+                        <button onclick="setColorTheme('galaxy')" class="swatch-btn-galaxy w-5 h-5 rounded-full opacity-75 hover:opacity-100 transition transform hover:scale-110" style="background: radial-gradient(circle at 30% 30%, #FBBF24 0%, #6366F1 55%, #090D1E 100%);" title="גלקסיה ומערכת השמש"></button>
                     </div>
 
                     <!-- Mini Focus Pomodoro Pill -->
@@ -982,7 +1150,7 @@
 
         const uiState = {
             currentTab: 'home',
-            colorTheme: 'aurora',
+            colorTheme: 'flowers',
             focusMode: false,
             warmDark: false,
             timerSeconds: 25 * 60,
@@ -1345,29 +1513,47 @@
         // ==========================================
         // 5. CALM FOCUS & THEME CONTROLS
         // ==========================================
-        function setColorTheme(themeName) {
-            uiState.colorTheme = themeName;
-            document.body.classList.remove('theme-aurora', 'theme-sunset', 'theme-lagoon');
-            document.body.classList.add(`theme-${themeName}`);
+        function setColorTheme(themeName, silent = false) {
+            const validTheme = themeName === 'galaxy' ? 'galaxy' : 'flowers';
+            uiState.colorTheme = validTheme;
+            try { localStorage.setItem('studiflow_theme_v1', validTheme); } catch (e) {}
 
-            ['aurora', 'sunset', 'lagoon'].forEach(t => {
+            document.body.classList.remove('theme-flowers', 'theme-galaxy', 'theme-aurora', 'theme-sunset', 'theme-lagoon');
+            document.body.classList.add(`theme-${validTheme}`);
+
+            if (validTheme === 'galaxy' && uiState.warmDark) {
+                uiState.warmDark = false;
+                document.body.classList.remove('warm-dark');
+                const darkBtn = document.getElementById('dark-mode-btn');
+                if (darkBtn) darkBtn.innerHTML = '<i data-lucide="moon" class="w-3.5 h-3.5 text-theme-accent"></i>';
+            }
+
+            ['flowers', 'galaxy'].forEach(t => {
+                const ringClass = t === 'flowers' ? 'ring-pink-500' : 'ring-amber-400';
                 document.querySelectorAll(`.swatch-btn-${t}`).forEach(el => {
-                    if (t === themeName) {
-                        el.classList.add('ring-2', 'ring-offset-1', 'ring-indigo-500');
+                    if (t === validTheme) {
+                        el.classList.add('ring-2', 'ring-offset-1', ringClass);
                         el.classList.remove('opacity-75');
                     } else {
-                        el.classList.remove('ring-2', 'ring-offset-1', 'ring-indigo-500');
+                        el.classList.remove('ring-2', 'ring-offset-1', 'ring-pink-500', 'ring-amber-400');
                         el.classList.add('opacity-75');
                     }
                 });
             });
 
-            const names = {
-                aurora: 'אורורה רגועה (לבנדר, שמיים ומנטה)',
-                sunset: 'שקיעה חמימה (ורוד רך ולבנדר)',
-                lagoon: 'לגונת טורקיז (טורקיז וים רגוע)'
-            };
-            openToast(`פלטת הצבעים הוחלפה ל-${names[themeName]} 🎨`);
+            const ws = document.getElementById('workspace-shell');
+            if (ws && !ws.classList.contains('hidden')) {
+                renderSidebar();
+                renderContent();
+            }
+
+            if (!silent) {
+                const names = {
+                    flowers: 'פרחים 🌸',
+                    galaxy: 'גלקסיה ומערכת השמש 🪐'
+                };
+                openToast(`העיצוב הוחלף ל-${names[validTheme]}`);
+            }
         }
 
         function toggleFocusMode() {
@@ -2637,6 +2823,10 @@
         // 9. BOOTSTRAP
         // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
+            let savedTheme = 'flowers';
+            try { savedTheme = localStorage.getItem('studiflow_theme_v1') || 'flowers'; } catch (e) {}
+            setColorTheme(savedTheme, true);
+
             let hasActiveSession = false;
             try { hasActiveSession = sessionStorage.getItem(ACTIVE_SESSION_KEY) === '1'; } catch (e) {}
 
@@ -2647,12 +2837,12 @@
             }
         });
 
-function flowerFor(id){return ({home:['🌸'],'study-with-me':['🌻'],'study-rescue':['🌹'],'study-match':['🪻'],'student-balance':['☘️'],'explain-it':['🪷'],'student-money':['🌼']})[id]||['🌷'];}
+function flowerFor(id){if(uiState.colorTheme==='galaxy'){return ({home:['🌌'],'study-with-me':['☀️'],'study-rescue':['☄️'],'study-match':['🪐'],'student-balance':['🌍'],'explain-it':['🌟'],'student-money':['🌕']})[id]||['✨'];}return ({home:['🌸'],'study-with-me':['🌻'],'study-rescue':['🌹'],'study-match':['🪻'],'student-balance':['☘️'],'explain-it':['🪷'],'student-money':['🌼']})[id]||['🌷'];}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-setInterval(()=>{let e=document.getElementById('header-timer-text');if(!e)return;let phase=sw.plan[sw.index];e.textContent=sw.status==='idle'?'🌻 טיימר למידה':sw.status==='done'?'הסשן הסתיים':(phase?.kind==='rest'?'הפסקה: ':'להפסקה: ')+swFormat(sw.left);let r=document.getElementById('next-exam');if(r)r.innerHTML=examReminder();},1000);
+setInterval(()=>{let e=document.getElementById('header-timer-text');if(!e)return;let phase=sw.plan[sw.index];e.textContent=sw.status==='idle'?(flowerFor('study-with-me')[0]+' טיימר למידה'):sw.status==='done'?'הסשן הסתיים':(phase?.kind==='rest'?'הפסקה: ':'להפסקה: ')+swFormat(sw.left);let r=document.getElementById('next-exam');if(r)r.innerHTML=examReminder();},1000);
 let sfKey=''; const sfDays=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 function sfRows(k){return appData[k]||(appData[k]=[])}
-function examReminder(){let x=sfRows('sfExams').filter(x=>new Date(x.date+'T'+x.time)>=new Date()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];return `<div class="sf-panel mb-5"><h2>🌷 המבחן הקרוב</h2>${x?`<strong>${esc(x.course)}</strong> · ${esc(x.date)} · ${esc(x.time)}<p class="text-lg font-bold">עוד ${Math.ceil((new Date(x.date+'T'+x.time)-Date.now())/86400000)} ימים</p><p>כל צעד קטן מקרב אותך להצלחה!</p>`:'אין מבחנים עתידיים. אפשר להוסיף בלוח המבחנים.'}<button class="sf-btn mt-2" onclick="navigateTo('student-balance')">ללוח המבחנים</button></div>`;}
+function examReminder(){let icon=uiState.colorTheme==='galaxy'?'🌠':'🌷';let x=sfRows('sfExams').filter(x=>new Date(x.date+'T'+x.time)>=new Date()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];return `<div class="sf-panel mb-5"><h2>${icon} המבחן הקרוב</h2>${x?`<strong>${esc(x.course)}</strong> · ${esc(x.date)} · ${esc(x.time)}<p class="text-lg font-bold">עוד ${Math.ceil((new Date(x.date+'T'+x.time)-Date.now())/86400000)} ימים</p><p>כל צעד קטן מקרב אותך להצלחה!</p>`:'אין מבחנים עתידיים. אפשר להוסיף בלוח המבחנים.'}<button class="sf-btn mt-2" onclick="navigateTo('student-balance')">ללוח המבחנים</button></div>`;}
 let sfDraft={sfLessons:[],sfExams:[]};
 function sfInputs(k,x={}){return `<input class="sf-field" name="course" required placeholder="שם הקורס" value="${esc(x.course)}">${k==='sfLessons'?`<select class="sf-field" name="day">${sfDays.map(d=>`<option ${d===x.day?'selected':''}>${d}</option>`).join('')}</select><label>שעת התחלה</label><input class="sf-field" name="time" type="time" required value="${esc(x.time)}"><label>שעת סיום</label><input class="sf-field" name="end" type="time" required value="${esc(x.end)}">`:`<label>תאריך</label><input class="sf-field" name="date" type="date" required value="${esc(x.date)}"><label>שעה</label><input class="sf-field" name="time" type="time" required value="${esc(x.time)}">`}`;}
 function sfSave(e,k,i){e.preventDefault();let x=Object.fromEntries(new FormData(e.target));if(k==='sfLessons'&&x.end<=x.time)return alert('שעת הסיום חייבת להיות אחרי ההתחלה');if(i<0)sfRows(k).push(x);else sfRows(k)[i]=x;persistAppData();renderContent();}
