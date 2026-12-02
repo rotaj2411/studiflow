@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudiFlow | Your degree, your journey.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Calm & Readable Fonts: Heebo, Rubik & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'Rubik', 'sans-serif'],
+                        brand: ['Plus Jakarta Sans', 'Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#EEF2FF',
+                            100: '#E0E7FF',
+                            200: '#C7D2FE',
+                            300: '#A5B4FC',
+                            400: '#818CF8',
+                            500: '#6366F1',
+                            600: '#4F46E5',
+                            700: '#4338CA',
+                            800: '#3730A3',
+                            900: '#312E81',
+                        },
+                        slatecalm: {
+                            50: '#F0FDFA',
+                            100: '#CCFBF1',
+                            200: '#99F6E4',
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                            700: '#0F766E',
+                        },
+                        sand: {
+                            50: '#FAF9F6',
+                            100: '#F4F3EE',
+                            200: '#E6E4DD',
+                            300: '#D4D1C7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root, body.theme-aurora {
+            --bg-gradient: linear-gradient(135deg, #EEF2FF 0%, #E0F2FE 48%, #ECFDF5 100%);
+            --orb-1: rgba(129, 140, 248, 0.24);
+            --orb-2: rgba(45, 212, 191, 0.22);
+            --orb-3: rgba(56, 189, 248, 0.20);
+            --bg-card: rgba(255, 255, 255, 0.84);
+            --bg-subtle: rgba(241, 245, 255, 0.72);
+            --border-calm: rgba(199, 210, 254, 0.75);
+            --text-primary: #1E1B4B;
+            --text-secondary: #475569;
+            --sidebar-bg: linear-gradient(180deg, #1E1B4B 0%, #27275B 55%, #1E3A5F 100%);
+            --banner-bg: linear-gradient(135deg, #4338CA 0%, #0284C7 55%, #0D9488 100%);
+            --accent-main: #4F46E5;
+            --accent-hover: #4338CA;
+            --accent-soft: #EEF2FF;
+            --accent-text: #4338CA;
+            --card-shadow: 0 8px 30px -6px rgba(79, 70, 229, 0.09);
+        }
+
+        body.theme-sunset {
+            --bg-gradient: linear-gradient(135deg, #FDF2F8 0%, #FFF1F2 45%, #F5F3FF 100%);
+            --orb-1: rgba(244, 114, 182, 0.22);
+            --orb-2: rgba(251, 146, 60, 0.18);
+            --orb-3: rgba(167, 139, 250, 0.22);
+            --bg-card: rgba(255, 255, 255, 0.86);
+            --bg-subtle: rgba(253, 242, 248, 0.72);
+            --border-calm: rgba(251, 207, 232, 0.8);
+            --text-primary: #3B0764;
+            --text-secondary: #64748B;
+            --sidebar-bg: linear-gradient(180deg, #3B0764 0%, #581C87 55%, #831843 100%);
+            --banner-bg: linear-gradient(135deg, #7C3AED 0%, #DB2777 55%, #EA580C 100%);
+            --accent-main: #9333EA;
+            --accent-hover: #7E22CE;
+            --accent-soft: #FAF5FF;
+            --accent-text: #7E22CE;
+            --card-shadow: 0 8px 30px -6px rgba(147, 51, 234, 0.09);
+        }
+
+        body.theme-lagoon {
+            --bg-gradient: linear-gradient(135deg, #ECFEFF 0%, #E0F2FE 50%, #F0FDFA 100%);
+            --orb-1: rgba(20, 184, 166, 0.24);
+            --orb-2: rgba(14, 165, 233, 0.22);
+            --orb-3: rgba(99, 102, 241, 0.16);
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --bg-subtle: rgba(240, 253, 250, 0.75);
+            --border-calm: rgba(153, 246, 228, 0.8);
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --sidebar-bg: linear-gradient(180deg, #0F292E 0%, #115E59 60%, #1E3A8A 100%);
+            --banner-bg: linear-gradient(135deg, #0D9488 0%, #0284C7 55%, #2563EB 100%);
+            --accent-main: #0D9488;
+            --accent-hover: #0F766E;
+            --accent-soft: #F0FDFA;
+            --accent-text: #0F766E;
+            --card-shadow: 0 8px 30px -6px rgba(13, 148, 136, 0.10);
+        }
+
+        body.warm-dark {
+            --bg-gradient: linear-gradient(135deg, #0F172A 0%, #1E1B4B 52%, #0F292E 100%);
+            --orb-1: rgba(99, 102, 241, 0.18);
+            --orb-2: rgba(20, 184, 166, 0.15);
+            --orb-3: rgba(139, 92, 246, 0.16);
+            --bg-card: rgba(30, 41, 59, 0.82);
+            --bg-subtle: rgba(15, 23, 42, 0.65);
+            --border-calm: rgba(99, 102, 241, 0.28);
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --sidebar-bg: linear-gradient(180deg, #090D16 0%, #13112E 60%, #0B1F24 100%);
+            --banner-bg: linear-gradient(135deg, #312E81 0%, #0369A1 55%, #115E59 100%);
+            --accent-main: #6366F1;
+            --accent-hover: #4F46E5;
+            --accent-soft: rgba(99, 102, 241, 0.18);
+            --accent-text: #A5B4FC;
+            --card-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.35);
+        }
+
+        body {
+            font-family: 'Heebo', 'Rubik', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            transition: background 0.4s ease, color 0.3s ease;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(75px);
+            pointer-events: none;
+            z-index: 0;
+            transition: background 0.5s ease;
+        }
+
+        .calm-card {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-color: var(--border-calm);
+            color: var(--text-primary);
+            box-shadow: var(--card-shadow);
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        .calm-subtle {
+            background-color: var(--bg-subtle);
+            border-color: var(--border-calm);
+        }
+
+        .calm-input {
+            background-color: var(--bg-subtle);
+            border-color: var(--border-calm);
+            color: var(--text-primary);
+        }
+        .calm-input:focus {
+            outline: none;
+            border-color: var(--accent-main);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+        }
+
+        .btn-theme-primary {
+            background-color: var(--accent-main);
+            color: #FFFFFF;
+        }
+        .btn-theme-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .text-theme-accent {
+            color: var(--accent-text);
+        }
+
+        .text-muted {
+            color: var(--text-secondary);
+        }
+
+        .brand-en {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Searchable Dropdown Menu */
+        .search-dropdown-list {
+            background-color: #FFFFFF;
+            color: #1E1B4B;
+            border-color: var(--border-calm);
+        }
+        body.warm-dark .search-dropdown-list {
+            background-color: #1E293B;
+            color: #F1F5F9;
+        }
+
+        /* Focus Mode softens distractions */
+        body.focus-mode .distraction-element {
+            opacity: 0.35;
+            pointer-events: none;
+            filter: grayscale(40%);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B8C4BE;
+            border-radius: 9999px;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<style> .flower-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 22px;margin-bottom:22px;border-radius:24px;background:var(--banner-bg);color:white;font-size:20px;box-shadow:var(--card-shadow)}.flower-banner span{font-size:29px}.sf-field{width:100%;padding:10px;border:1px solid var(--border-calm);border-radius:12px;background:var(--bg-card);color:var(--text-primary)}.sf-btn{padding:9px 14px;border-radius:12px;background:var(--accent-main);color:white;font-weight:700}.sf-panel{padding:20px;border:1px solid var(--border-calm);border-radius:22px;background:var(--bg-card);box-shadow:var(--card-shadow)}.sf-panel h2{font-size:20px;font-weight:800;margin-bottom:12px}.sf-panel input,.sf-panel textarea,.sf-panel select{margin-bottom:8px}.sf-panel small{display:block;color:var(--text-secondary)}body[data-flower="home"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fff1f7, #fce7f3);--bg-subtle:#fff1f7;--border-calm:#fce7f3;--accent-main:#be185d;--accent-hover:#be185d;--accent-text:#be185d;--banner-bg:linear-gradient(120deg,#be185d, #be185dcc);--sidebar-bg:linear-gradient(180deg,#be185d,#334155);--orb-1:#fce7f3;--orb-2:#fce7f3;--orb-3:#fff1f7;}body[data-flower="study-with-me"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fffbe8, #fef3c7);--bg-subtle:#fffbe8;--border-calm:#fef3c7;--accent-main:#a16207;--accent-hover:#a16207;--accent-text:#a16207;--banner-bg:linear-gradient(120deg,#a16207, #a16207cc);--sidebar-bg:linear-gradient(180deg,#a16207,#334155);--orb-1:#fef3c7;--orb-2:#fef3c7;--orb-3:#fffbe8;}body[data-flower="study-rescue"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fff0f0, #ffe4e6);--bg-subtle:#fff0f0;--border-calm:#ffe4e6;--accent-main:#be123c;--accent-hover:#be123c;--accent-text:#be123c;--banner-bg:linear-gradient(120deg,#be123c, #be123ccc);--sidebar-bg:linear-gradient(180deg,#be123c,#334155);--orb-1:#ffe4e6;--orb-2:#ffe4e6;--orb-3:#fff0f0;}body[data-flower="study-match"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#f5edff, #ede9fe);--bg-subtle:#f5edff;--border-calm:#ede9fe;--accent-main:#7c3aed;--accent-hover:#7c3aed;--accent-text:#7c3aed;--banner-bg:linear-gradient(120deg,#7c3aed, #7c3aedcc);--sidebar-bg:linear-gradient(180deg,#7c3aed,#334155);--orb-1:#ede9fe;--orb-2:#ede9fe;--orb-3:#f5edff;}body[data-flower="student-balance"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#edfdf3, #dcfce7);--bg-subtle:#edfdf3;--border-calm:#dcfce7;--accent-main:#15803d;--accent-hover:#15803d;--accent-text:#15803d;--banner-bg:linear-gradient(120deg,#15803d, #15803dcc);--sidebar-bg:linear-gradient(180deg,#15803d,#334155);--orb-1:#dcfce7;--orb-2:#dcfce7;--orb-3:#edfdf3;}body[data-flower="explain-it"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#edf7ff, #dbeafe);--bg-subtle:#edf7ff;--border-calm:#dbeafe;--accent-main:#1d4ed8;--accent-hover:#1d4ed8;--accent-text:#1d4ed8;--banner-bg:linear-gradient(120deg,#1d4ed8, #1d4ed8cc);--sidebar-bg:linear-gradient(180deg,#1d4ed8,#334155);--orb-1:#dbeafe;--orb-2:#dbeafe;--orb-3:#edf7ff;}body[data-flower="student-money"]:not(.warm-dark){--bg-gradient:linear-gradient(140deg,#fff3e8, #ffedd5);--bg-subtle:#fff3e8;--border-calm:#ffedd5;--accent-main:#c2410c;--accent-hover:#c2410c;--accent-text:#c2410c;--banner-bg:linear-gradient(120deg,#c2410c, #c2410ccc);--sidebar-bg:linear-gradient(180deg,#c2410c,#334155);--orb-1:#ffedd5;--orb-2:#ffedd5;--orb-3:#fff3e8;}</style></head>
+<body class="theme-aurora min-h-screen flex flex-col overflow-x-hidden relative">
+
+    <!-- Ambient Soft Glowing Orbs -->
+    <div class="ambient-orb w-96 h-96 -top-20 -right-20" style="background: var(--orb-1);"></div>
+    <div class="ambient-orb w-[28rem] h-[28rem] top-1/3 -left-24" style="background: var(--orb-2);"></div>
+    <div class="ambient-orb w-80 h-80 bottom-0 right-1/3" style="background: var(--orb-3);"></div>
+
+    <!-- ========================================== -->
+    <!-- 1. LANDING & STUDENT ONBOARDING ENTRANCE   -->
+    <!-- ========================================== -->
+    <section id="landing-screen" class="relative z-20 min-h-screen flex flex-col justify-between px-4 sm:px-8 py-5 max-w-7xl w-full mx-auto">
+        <!-- Top Landing Navigation Bar -->
+        <header class="flex flex-wrap items-center justify-between gap-4 py-2">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-sky-400 to-teal-400 flex items-center justify-center shadow-md">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <span class="brand-en font-extrabold text-xl tracking-tight block leading-none">StudiFlow</span>
+                    <span class="brand-en text-xs text-muted font-medium">Your degree, your journey.</span>
+                </div>
+            </div>
+
+            <!-- Live Theme Switcher & Quick Return (if already registered) -->
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full calm-card border text-xs" title="בחרי פלטת צבעים רגועה">
+                    <span class="text-[11px] font-semibold text-muted ml-1">פלטת צבעים:</span>
+                    <button type="button" onclick="setColorTheme('aurora')" class="swatch-btn-aurora w-4 h-4 rounded-full ring-2 ring-offset-1 ring-indigo-500 transition transform hover:scale-110" style="background: linear-gradient(135deg, #6366F1, #14B8A6);" title="אורורה רגועה"></button>
+                    <button type="button" onclick="setColorTheme('sunset')" class="swatch-btn-sunset w-4 h-4 rounded-full opacity-75 hover:opacity-100 transition transform hover:scale-110" style="background: linear-gradient(135deg, #EC4899, #8B5CF6);" title="שקיעה חמימה"></button>
+                    <button type="button" onclick="setColorTheme('lagoon')" class="swatch-btn-lagoon w-4 h-4 rounded-full opacity-75 hover:opacity-100 transition transform hover:scale-110" style="background: linear-gradient(135deg, #0D9488, #0284C7);" title="לגונת טורקיז"></button>
+                </div>
+
+                <button type="button" onclick="toggleWarmDark()" class="p-2 rounded-full calm-card border hover:border-indigo-400 transition" title="מצב לילה / יום">
+                    <i data-lucide="moon" class="w-4 h-4 text-theme-accent"></i>
+                </button>
+
+                <button id="landing-continue-btn" type="button" onclick="resumeExistingSession()" class="hidden px-4 py-2 rounded-full btn-theme-primary text-xs font-bold shadow-sm transition items-center gap-1.5">
+                    <span id="landing-continue-label">המשך לאזור האישי</span>
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Returning Student Quick-Resume Banner (Shown automatically when saved profile exists) -->
+        <div id="landing-returning-card" class="hidden calm-card border-2 border-indigo-400/50 rounded-3xl p-4 sm:p-5 my-3 shadow-lg flex-col sm:flex-row items-start sm:items-center justify-between gap-4 fade-in">
+            <div class="flex items-center gap-3.5">
+                <div id="landing-returning-avatar" class="w-12 h-12 rounded-2xl btn-theme-primary flex items-center justify-center font-extrabold text-base shadow-sm shrink-0">
+                    SF
+                </div>
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-theme-accent mb-0.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>פרופיל שמור זוהה במכשיר זה</span>
+                    </div>
+                    <h3 id="landing-returning-title" class="text-base sm:text-lg font-extrabold">ברוכה השבה!</h3>
+                    <p id="landing-returning-subtitle" class="text-xs text-muted"></p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                <button type="button" onclick="resumeExistingSession()" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl btn-theme-primary text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5">
+                    <span id="landing-returning-btn-text">המשך בתור סטודנט</span>
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onclick="startFreshFromLanding()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl calm-subtle border hover:border-rose-400 text-xs font-bold text-muted hover:text-rose-600 transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                    <span>כניסה כמשתמש חדש / איפוס</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Hero & Onboarding Split Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto py-6">
+            <!-- Right Column: Welcoming Hero & 8 Smart Tools Showcase -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full calm-card border text-xs font-bold text-theme-accent">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                    <span>הפלטפורמה האקדמית החכמה לסטודנטים בישראל</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+                    כל התואר שלך במקום אחד <span class="bg-clip-text text-transparent" style="background-image: var(--banner-bg);">רגוע, חכם וממוקד.</span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+                    ברוכים הבאים ל-<strong class="brand-en">StudiFlow</strong> — מרחב עבודה אישי מבוסס בינה מלאכותית שמרכז עבורך מעקב ציונים ונ״ז, תוכניות למידה לפני מבחנים, שותפים ללמידה, עבודות צוות, ניהול זמן ותקציב סטודנט.
+                </p>
+
+                <!-- 4 Highlight Pills -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div class="calm-card border rounded-2xl p-4 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="map" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm">מעקב ציונים וקורסים</div>
+                            <div class="text-xs text-muted mt-0.5">חישוב אוטומטי של נק״ז, ציונים והתקדמות</div>
+                        </div>
+                    </div>
+
+                    <div class="calm-card border rounded-2xl p-4 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm">עוזר AI והכנה למבחן</div>
+                            <div class="text-xs text-muted mt-0.5">סיכומים ברורים, תרגול ולו״ז הצלה למבחנים</div>
+                        </div>
+                    </div>
+
+                    <div class="calm-card border rounded-2xl p-4 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm">שותפים ועבודות צוות</div>
+                            <div class="text-xs text-muted mt-0.5">מציאת פרטנרים ללמידה וניהול משימות קבוצתיות</div>
+                        </div>
+                    </div>
+
+                    <div class="calm-card border rounded-2xl p-4 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="wallet" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm">איזון ותקציב סטודנט</div>
+                            <div class="text-xs text-muted mt-0.5">ניהול שעות לימוד, עבודה, הוצאות וחיסכון</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left Column: Clean Student Registration / Onboarding Card -->
+            <div class="lg:col-span-6">
+                <div class="calm-card border rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex items-center gap-3 pb-4 mb-5 border-b" style="border-color: var(--border-calm);">
+                        <div class="w-11 h-11 rounded-2xl btn-theme-primary flex items-center justify-center shadow-sm shrink-0">
+                            <i data-lucide="user-plus" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-extrabold">התחלת המסע שלי ב-StudiFlow</h2>
+                            <p class="text-xs text-muted">הזיני את פרטייך האישיים ובחרי את המוסד ותחום הלימודים שלך</p>
+                        </div>
+                    </div>
+
+                    <form onsubmit="submitLandingOnboarding(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-1.5">שם מלא *</label>
+                                <input id="onb-name" type="text" required placeholder="הקלידי את שמך המלא" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1.5">מספר סטודנט / כינוי (אופציונלי)</label>
+                                <input id="onb-id" type="text" maxlength="12" placeholder="לדוגמה: 204819 או כינוי" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                            </div>
+                        </div>
+
+                        <!-- Searchable Institution Selector -->
+                        <div class="relative" id="onb-inst-wrapper">
+                            <label class="block text-xs font-bold mb-1.5">מוסד לימודים (אוניברסיטה / טכניון / מכללה) *</label>
+                            <div class="relative">
+                                <i data-lucide="building-2" class="w-4 h-4 text-muted absolute right-3.5 top-3 pointer-events-none"></i>
+                                <input id="onb-institution" type="text" required autocomplete="off"
+                                    onclick="openSearchDropdown('onb-inst-list', this.value, ISRAELI_INSTITUTIONS, 'onb-institution')"
+                                    onfocus="openSearchDropdown('onb-inst-list', this.value, ISRAELI_INSTITUTIONS, 'onb-institution')"
+                                    oninput="openSearchDropdown('onb-inst-list', this.value, ISRAELI_INSTITUTIONS, 'onb-institution')"
+                                    placeholder="הקלידי לחיפוש או הזיני שם מוסד חופשי (טכניון, אוניברסיטה, מכללה...)"
+                                    class="w-full pr-10 pl-8 py-2.5 text-sm rounded-xl border calm-input">
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-muted absolute left-3 top-3 pointer-events-none"></i>
+                            </div>
+                            <div id="onb-inst-list" class="search-dropdown-list hidden absolute z-50 w-full mt-1 max-h-56 overflow-y-auto rounded-2xl border shadow-2xl divide-y divide-slate-100"></div>
+                        </div>
+
+                        <!-- Searchable Degree / Field of Study Selector -->
+                        <div class="relative" id="onb-deg-wrapper">
+                            <label class="block text-xs font-bold mb-1.5">תחום / מסלול לימודים *</label>
+                            <div class="relative">
+                                <i data-lucide="book-marked" class="w-4 h-4 text-muted absolute right-3.5 top-3 pointer-events-none"></i>
+                                <input id="onb-degree" type="text" required autocomplete="off"
+                                    onclick="openSearchDropdown('onb-deg-list', this.value, DEGREE_PROGRAMS, 'onb-degree')"
+                                    onfocus="openSearchDropdown('onb-deg-list', this.value, DEGREE_PROGRAMS, 'onb-degree')"
+                                    oninput="openSearchDropdown('onb-deg-list', this.value, DEGREE_PROGRAMS, 'onb-degree')"
+                                    placeholder="הקלידי לחיפוש או הזיני תחום לימודים (כלכלה, הנדסה, מחשבים...)"
+                                    class="w-full pr-10 pl-8 py-2.5 text-sm rounded-xl border calm-input">
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-muted absolute left-3 top-3 pointer-events-none"></i>
+                            </div>
+                            <div id="onb-deg-list" class="search-dropdown-list hidden absolute z-50 w-full mt-1 max-h-56 overflow-y-auto rounded-2xl border shadow-2xl divide-y divide-slate-100"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-1.5">שנת לימודים וסמסטר</label>
+                                <select id="onb-year" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                                    <option value="שנה א׳ • סמסטר א׳">שנה א׳ • סמסטר א׳</option>
+                                    <option value="שנה א׳ • סמסטר ב׳">שנה א׳ • סמסטר ב׳</option>
+                                    <option value="שנה ב׳ • סמסטר א׳">שנה ב׳ • סמסטר א׳</option>
+                                    <option value="שנה ב׳ • סמסטר ב׳">שנה ב׳ • סמסטר ב׳</option>
+                                    <option value="שנה ג׳ • סמסטר א׳">שנה ג׳ • סמסטר א׳</option>
+                                    <option value="שנה ג׳ • סמסטר ב׳">שנה ג׳ • סמסטר ב׳</option>
+                                    <option value="שנה ד׳ / תואר שני">שנה ד׳ / תואר שני</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1.5">נק״ז נדרשות לתואר</label>
+                                <input id="onb-credits" type="number" min="40" max="220" value="120" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5 mt-2">
+                            <button type="submit" class="flex-1 py-3.5 px-6 rounded-2xl btn-theme-primary font-extrabold text-sm transition shadow-md flex items-center justify-center gap-2">
+                                <span>כניסה למרחב הלמידה</span>
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="quickGuestEnter()" class="py-3.5 px-4 rounded-2xl calm-subtle border hover:border-indigo-400 font-bold text-xs text-muted hover:text-theme-accent transition flex items-center justify-center gap-1.5 shrink-0" title="כניסה מיידית לבדיקה">
+                                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                <span>כניסה מהירה כאורח/ת</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Landing Footer -->
+        <footer class="text-center text-xs text-muted py-2">
+            <span class="brand-en font-bold">StudiFlow</span> © 2026 • Your degree, your journey. | פותח במסגרת קורס יישומי בינה מלאכותית AI
+        </footer>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. MAIN WORKSPACE SHELL (HIDDEN INITIALLY) -->
+    <!-- ========================================== -->
+    <div id="workspace-shell" class="hidden flex-1 flex-col lg:flex-row min-h-screen w-full">
+
+        <!-- Mobile Header -->
+        <header class="lg:hidden px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-md text-white" style="background: var(--sidebar-bg);">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="returnToLandingKeepData()" title="חזרה למסך הפתיחה">
+                <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-xs border border-white/20 flex items-center justify-center font-bold text-white shadow-sm">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="brand-en font-extrabold text-base leading-none">StudiFlow</div>
+                    <div class="brand-en text-[11px] text-sage-200">Your degree, your journey.</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openProfileModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-sage-100 transition" title="פרטי סטודנט וקורסים">
+                    <i data-lucide="user-cog" class="w-5 h-5"></i>
+                </button>
+                <button onclick="openLogoutModal()" class="p-2 rounded-xl bg-white/10 hover:bg-rose-500/30 text-sage-100 transition" title="התנתקות / החלפת משתמש">
+                    <i data-lucide="log-out" class="w-5 h-5"></i>
+                </button>
+                <button onclick="toggleMobileSidebar()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Backdrop for mobile sidebar -->
+        <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+        <!-- Calm Vibrant Sidebar Navigation (RTL Right) -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 right-0 h-screen w-72 text-stone-100 flex flex-col z-50 transform translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out border-l border-white/15 shrink-0 shadow-xl" style="background: var(--sidebar-bg);">
+            <!-- Brand Header (Clicking StudiFlow logo returns cleanly to Landing Screen keeping saved data) -->
+            <div class="p-5 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3 cursor-pointer group" onclick="returnToLandingKeepData()" title="חזרה למסך הפתיחה (ללא מחיקת נתונים)">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-400 via-sky-400 to-teal-400 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="brand-en font-extrabold text-lg text-white leading-tight group-hover:text-indigo-200 transition">StudiFlow</h1>
+                        <p class="brand-en text-xs text-indigo-200 font-medium">Your degree, your journey.</p>
+                    </div>
+                </div>
+                <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-stone-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Dynamic Student Identity Card -->
+            <div id="sidebar-student-card" onclick="openProfileModal()" class="mx-3 mt-3 p-3.5 rounded-2xl bg-white/8 hover:bg-white/12 border border-white/10 cursor-pointer transition group">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-1" id="sidebar-nav">
+                <!-- Populated dynamically by JS -->
+            </nav>
+
+            <!-- Bottom Actions: Student Profile & Logout / Switch User -->
+            <div class="p-3.5 border-t border-white/10 space-y-2">
+                <button onclick="openProfileModal()" class="w-full py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+                    <i data-lucide="user-pen" class="w-4 h-4"></i>
+                    <span>עריכת פרטי סטודנט וקורסים</span>
+                </button>
+                <button onclick="openLogoutModal()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-300/25 text-rose-100 hover:text-white font-semibold text-xs flex items-center justify-center gap-2 transition">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>התנתקות / החלפת משתמש</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0 flex flex-col min-h-screen relative z-10">
+            <!-- Top Contextual, Theme Switcher & Focus Bar -->
+            <div class="calm-card border-b px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+                <div class="flex items-center gap-2 text-sm">
+                    <span class="text-muted hover:text-theme-accent cursor-pointer font-medium" onclick="navigateTo('home')">ראשי</span>
+                    <i data-lucide="chevron-left" class="w-4 h-4 text-muted"></i>
+                    <span id="breadcrumb-current" class="font-bold">לוח בקרה ראשי</span>
+                </div>
+
+                <!-- Focus, Palette & Calm Controls -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <!-- Live Color Palette Switcher -->
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full calm-subtle border text-xs" title="בחרי פלטת צבעים רגועה ומרעננת">
+                        <span class="text-[11px] font-semibold text-muted hidden md:inline ml-1">צבעים:</span>
+                        <button onclick="setColorTheme('aurora')" class="swatch-btn-aurora w-4 h-4 rounded-full ring-2 ring-offset-1 ring-indigo-500 transition transform hover:scale-110" style="background: linear-gradient(135deg, #6366F1, #14B8A6);" title="אורורה רגועה (לבנדר, שמיים ומנטה)"></button>
+                        <button onclick="setColorTheme('sunset')" class="swatch-btn-sunset w-4 h-4 rounded-full opacity-75 hover:opacity-100 transition transform hover:scale-110" style="background: linear-gradient(135deg, #EC4899, #8B5CF6);" title="שקיעה חמימה (ורוד רך ולבנדר)"></button>
+                        <button onclick="setColorTheme('lagoon')" class="swatch-btn-lagoon w-4 h-4 rounded-full opacity-75 hover:opacity-100 transition transform hover:scale-110" style="background: linear-gradient(135deg, #0D9488, #0284C7);" title="לגונת טורקיז (ים רגוע ומנטה)"></button>
+                    </div>
+
+                    <!-- Mini Focus Pomodoro Pill -->
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full calm-subtle border text-xs font-semibold">
+                        <i data-lucide="timer" class="w-3.5 h-3.5 text-theme-accent"></i>
+                        <button onclick="navigateTo('study-with-me')" id="header-timer-text" class="brand-en text-theme-accent">טיימר למידה</button>
+                    </div>
+
+                    <!-- Focus Mode Toggle -->
+                    <button onclick="toggleFocusMode()" id="focus-mode-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition calm-subtle hover:border-indigo-400" title="הפחתת הסחות דעת בזמן למידה">
+                        <i data-lucide="eye" class="w-3.5 h-3.5 text-theme-accent"></i>
+                        <span id="focus-mode-label">מצב ריכוז</span>
+                    </button>
+
+                    <!-- Warm Dark Mode Toggle -->
+                    <button onclick="toggleWarmDark()" id="dark-mode-btn" class="p-2 rounded-full calm-subtle border hover:border-indigo-400 transition" title="מצב לילה רגוע ללמידה בערב">
+                        <i data-lucide="moon" class="w-3.5 h-3.5 text-theme-accent"></i>
+                    </button>
+
+                    <!-- Edit Student Profile Button -->
+                    <button onclick="openProfileModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-theme-primary text-xs font-semibold transition shadow-sm">
+                        <i data-lucide="id-card" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">פרופיל וקורסים</span>
+                    </button>
+
+                    <!-- Top Bar Quick Return / Logout Button -->
+                    <button onclick="openLogoutModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full calm-subtle border hover:border-rose-400 text-xs font-semibold text-muted hover:text-rose-600 transition" title="התנתקות או חזרה למסך הפתיחה">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span class="hidden md:inline">יציאה</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic View Container -->
+            <div id="app-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto fade-in">
+                <!-- Rendered by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- STUDENT PROFILE & COURSES MODAL            -->
+    <!-- ========================================== -->
+    <div id="profile-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="calm-card border rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl my-8 relative max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--border-calm);">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center">
+                        <i data-lucide="id-card" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-extrabold">כרטיס סטודנט והקורסים שלי</h2>
+                        <p class="text-xs text-muted">הנתונים נשמרים בדפדפן ומסתנכרנים אוטומטית עם כל הכלים ב-StudiFlow</p>
+                    </div>
+                </div>
+                <button onclick="closeProfileModal()" class="p-2 rounded-xl calm-subtle hover:opacity-80">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Student Personal Details Form -->
+            <form id="student-details-form" onsubmit="saveStudentProfile(event)" class="mt-5 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">שם מלא של הסטודנט/ית *</label>
+                        <input id="prof-name" type="text" required placeholder="הזיני שם מלא" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">תעודת זהות / מספר סטודנט *</label>
+                        <input id="prof-id" type="text" maxlength="9" required placeholder="9 ספרות" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                    </div>
+
+                    <!-- Searchable Institution inside Modal -->
+                    <div class="relative">
+                        <label class="block text-xs font-bold mb-1">מוסד לימודים</label>
+                        <input id="prof-institution" type="text" autocomplete="off"
+                            onclick="openSearchDropdown('prof-inst-list', this.value, ISRAELI_INSTITUTIONS, 'prof-institution')"
+                            onfocus="openSearchDropdown('prof-inst-list', this.value, ISRAELI_INSTITUTIONS, 'prof-institution')"
+                            oninput="openSearchDropdown('prof-inst-list', this.value, ISRAELI_INSTITUTIONS, 'prof-institution')"
+                            placeholder="חפשי או הקלידי מכללה, אוניברסיטה או טכניון..."
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                        <div id="prof-inst-list" class="search-dropdown-list hidden absolute z-50 w-full mt-1 max-h-48 overflow-y-auto rounded-2xl border shadow-xl divide-y divide-slate-100"></div>
+                    </div>
+
+                    <!-- Searchable Degree inside Modal -->
+                    <div class="relative">
+                        <label class="block text-xs font-bold mb-1">תחום / מסלול לימודים</label>
+                        <input id="prof-degree" type="text" autocomplete="off"
+                            onclick="openSearchDropdown('prof-deg-list', this.value, DEGREE_PROGRAMS, 'prof-degree')"
+                            onfocus="openSearchDropdown('prof-deg-list', this.value, DEGREE_PROGRAMS, 'prof-degree')"
+                            oninput="openSearchDropdown('prof-deg-list', this.value, DEGREE_PROGRAMS, 'prof-degree')"
+                            placeholder="חפשי או הקלידי תחום (כלכלה, הנדסת חשמל, מחשבים...)"
+                            class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                        <div id="prof-deg-list" class="search-dropdown-list hidden absolute z-50 w-full mt-1 max-h-48 overflow-y-auto rounded-2xl border shadow-xl divide-y divide-slate-100"></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold mb-1">שנת לימודים וסמסטר</label>
+                        <select id="prof-year" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                            <option value="שנה א׳ • סמסטר א׳">שנה א׳ • סמסטר א׳</option>
+                            <option value="שנה א׳ • סמסטר ב׳">שנה א׳ • סמסטר ב׳</option>
+                            <option value="שנה ב׳ • סמסטר א׳">שנה ב׳ • סמסטר א׳</option>
+                            <option value="שנה ב׳ • סמסטר ב׳">שנה ב׳ • סמסטר ב׳</option>
+                            <option value="שנה ג׳ • סמסטר א׳">שנה ג׳ • סמסטר א׳</option>
+                            <option value="שנה ג׳ • סמסטר ב׳">שנה ג׳ • סמסטר ב׳</option>
+                            <option value="שנה ד׳ / תואר שני">שנה ד׳ / תואר שני</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">סה״כ נק״ז נדרשות לתואר</label>
+                        <input id="prof-total-credits" type="number" min="40" max="220" value="120" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <button type="button" onclick="clearAllStudentData()" class="px-3.5 py-2 rounded-xl border border-rose-300/60 text-rose-600 text-xs font-semibold hover:bg-rose-50/40 transition">
+                        איפוס מלא והתחלה מחדש
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl btn-theme-primary font-bold text-sm transition shadow-sm">
+                        שמור פרטי סטודנט
+                    </button>
+                </div>
+            </form>
+
+            <!-- Course Manager inside Profile Modal -->
+            <div class="mt-7 pt-6 border-t" style="border-color: var(--border-calm);">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-base font-extrabold flex items-center gap-2">
+                        <i data-lucide="book-open-check" class="w-5 h-5 text-theme-accent"></i>
+                        <span>הקורסים שלי (<span id="modal-courses-count">0</span>)</span>
+                    </h3>
+                    <span class="text-xs text-muted">הוסיפי או הסירי קורסים בכל שלב</span>
+                </div>
+
+                <!-- Add Course Row -->
+                <form onsubmit="addCourseFromModal(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-4 p-3.5 rounded-2xl calm-subtle border">
+                    <input id="mod-c-name" type="text" required placeholder="שם הקורס *" class="sm:col-span-4 px-3 py-2 text-xs rounded-xl border calm-input">
+                    <input id="mod-c-code" type="text" placeholder="קוד (למשל CS101)" class="sm:col-span-2 px-3 py-2 text-xs rounded-xl border calm-input">
+                    <input id="mod-c-credits" type="number" step="0.5" min="1" max="12" required placeholder="נק״ז *" class="sm:col-span-2 px-3 py-2 text-xs rounded-xl border calm-input">
+                    <input id="mod-c-grade" type="number" min="0" max="100" placeholder="ציון (אופציונלי)" class="sm:col-span-2 px-3 py-2 text-xs rounded-xl border calm-input">
+                    <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-xl btn-theme-primary font-bold text-xs transition">
+                        + הוסף
+                    </button>
+                </form>
+
+                <!-- Courses List inside Modal -->
+                <div id="modal-courses-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LOGOUT & SWITCH USER CHOICE MODAL          -->
+    <!-- ========================================== -->
+    <div id="logout-modal" class="fixed inset-0 bg-black/55 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="calm-card border rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl fade-in">
+            <div class="flex items-center justify-between pb-3.5 mb-4 border-b" style="border-color: var(--border-calm);">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                        <i data-lucide="log-out" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold">התנתקות / החלפת משתמש</h3>
+                        <p class="text-xs text-muted">בחרי כיצד ברצונך לצאת מהאזור האישי</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeLogoutModal()" class="p-1.5 rounded-xl calm-subtle hover:opacity-80">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <button type="button" onclick="closeLogoutModal(); returnToLandingKeepData();" class="w-full text-right p-4 rounded-2xl calm-subtle border hover:border-indigo-400 transition group">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-extrabold text-sm text-theme-accent flex items-center gap-2">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                            <span>חזרה למסך הפתיחה (שמור נתונים)</span>
+                        </span>
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-muted group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        יוצא למסך הכניסה של StudiFlow תוך שמירת הפרופיל, הקורסים והנתונים שלך להמשך עבודה מהיר.
+                    </p>
+                </button>
+
+                <button type="button" onclick="closeLogoutModal(); signOutAndResetAll();" class="w-full text-right p-4 rounded-2xl border border-rose-200/80 bg-rose-50/40 hover:bg-rose-50/80 dark:bg-rose-950/20 dark:border-rose-500/30 transition group">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-extrabold text-sm text-rose-600 dark:text-rose-400 flex items-center gap-2">
+                            <i data-lucide="user-x" class="w-4 h-4"></i>
+                            <span>יציאה ואיפוס מלא למשתמש חדש</span>
+                        </span>
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-rose-500 group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        מנקה את כל הפרטים, הקורסים והתקציב מהדפדפן ומכין את המערכת לסטודנט/ית חדש/ה מאפס.
+                    </p>
+                </button>
+            </div>
+
+            <div class="mt-4 pt-3 border-t flex justify-end" style="border-color: var(--border-calm);">
+                <button type="button" onclick="closeLogoutModal()" class="px-4 py-2 rounded-xl calm-subtle border text-xs font-bold hover:opacity-80 transition">
+                    ביטול והישארות במערכת
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // ==========================================
+        // 1. ISRAELI INSTITUTIONS & DEGREES DATABASE
+        // ==========================================
+        const ISRAELI_INSTITUTIONS = [
+            { name: 'הטכניון - מכון טכנולוגי לישראל', type: 'אוניברסיטה טכנולוגית' },
+            { name: 'אוניברסיטת תל אביב', type: 'אוניברסיטה' },
+            { name: 'האוניברסיטה העברית בירושלים', type: 'אוניברסיטה' },
+            { name: 'אוניברסיטת בן-גוריון בנגב', type: 'אוניברסיטה' },
+            { name: 'אוניברסיטת בר-אילן', type: 'אוניברסיטה' },
+            { name: 'אוניברסיטת חיפה', type: 'אוניברסיטה' },
+            { name: 'מכון ויצמן למדע', type: 'מכון מחקר ואוניברסיטה' },
+            { name: 'האוניברסיטה הפתוחה', type: 'אוניברסיטה' },
+            { name: 'אוניברסיטת רייכמן (הבינתחומי הרצליה)', type: 'אוניברסיטה' },
+            { name: 'אוניברסיטת אריאל בשומרון', type: 'אוניברסיטה' },
+            { name: 'המסלול האקדמי המכללה למינהל', type: 'מכללה אקדמית' },
+            { name: 'המכללה האקדמית תל אביב-יפו', type: 'מכללה אקדמית' },
+            { name: 'המכללה האקדמית ספיר', type: 'מכללה אקדמית' },
+            { name: 'המרכז האקדמי רופין', type: 'מכללה אקדמית' },
+            { name: 'הקריה האקדמית אונו', type: 'מכללה אקדמית' },
+            { name: 'המרכז האקדמי פרס', type: 'מכללה אקדמית' },
+            { name: 'המרכז האקדמי למשפט ולעסקים רמת גן', type: 'מכללה אקדמית' },
+            { name: 'HIT - מכון טכנולוגי חולון', type: 'מכון טכנולוגי' },
+            { name: 'אפקה - המכללה האקדמית להנדסה בתל אביב', type: 'מכללה להנדסה' },
+            { name: 'שנקר - הנדסה. עיצוב. אמנות', type: 'מכללה להנדסה ועיצוב' },
+            { name: 'SCE - המכללה האקדמית להנדסה ע"ש סמי שמעון', type: 'מכללה להנדסה' },
+            { name: 'המכללה האקדמית להנדסה אורט בראודה', type: 'מכללה להנדסה' },
+            { name: 'עזריאלי - מכללה אקדמית להנדסה ירושלים', type: 'מכללה להנדסה' },
+            { name: 'המרכז האקדמי לב (מכון לב)', type: 'מכללה אקדמית' },
+            { name: 'בצלאל - אקדמיה לאמנות ועיצוב ירושלים', type: 'אקדמיה' },
+            { name: 'המכללה האקדמית עמק יזרעאל', type: 'מכללה אקדמית' },
+            { name: 'המכללה האקדמית כנרת', type: 'מכללה אקדמית' },
+            { name: 'המכללה האקדמית תל-חי', type: 'מכללה אקדמית' },
+            { name: 'המכללה האקדמית אחוה', type: 'מכללה אקדמית' },
+            { name: 'המכללה האקדמית אשקלון', type: 'מכללה אקדמית' },
+            { name: 'המכללה האקדמית נתניה', type: 'מכללה אקדמית' },
+            { name: 'המכללה האקדמית גליל מערבי', type: 'מכללה אקדמית' },
+            { name: 'המכללה האקדמית הדסה ירושלים', type: 'מכללה אקדמית' },
+            { name: 'המכללה האקדמית צפת', type: 'מכללה אקדמית' },
+            { name: 'מכללת סמינר הקיבוצים', type: 'מכללה לחינוך' },
+            { name: 'המרכז האקדמי לוינסקי-וינגייט', type: 'מכללה לחינוך וספורט' },
+            { name: 'המכללה האקדמית בית ברל', type: 'מכללה אקדמית' },
+            { name: 'המכללה האקדמית לחינוך ע"ש דוד ילין', type: 'מכללה לחינוך' },
+            { name: 'המכללה האקדמית גורדון לחינוך', type: 'מכללה לחינוך' },
+            { name: 'המכללה האקדמית אורנים', type: 'מכללה לחינוך' },
+            { name: 'מכללת הרצוג', type: 'מכללה לחינוך' },
+            { name: 'המרכז האקדמי שלם', type: 'מכללה אקדמית' }
+        ];
+
+        const DEGREE_PROGRAMS = [
+            { name: 'כלכלה חד-חוגי (B.A.)', type: 'כלכלה ופיננסים' },
+            { name: 'כלכלה וניהול (B.A.)', type: 'כלכלה וניהול' },
+            { name: 'כלכלה וחשבונאות (B.A.)', type: 'כלכלה ופיננסים' },
+            { name: 'כלכלה ומדעי הנתונים (B.Sc.)', type: 'כלכלה ונתונים' },
+            { name: 'כלכלה ומדעי המחשב', type: 'מסלול משולב' },
+            { name: 'כלכלה ופסיכולוגיה', type: 'מסלול משולב' },
+            { name: 'כלכלה ומשפטים (LL.B.)', type: 'מסלול משולב' },
+            { name: 'הנדסת חשמל ואלקטרוניקה (B.Sc.)', type: 'הנדסה' },
+            { name: 'הנדסת תוכנה (B.Sc.)', type: 'הנדסה ומחשבים' },
+            { name: 'הנדסת תעשייה וניהול (B.Sc.)', type: 'הנדסה וניהול' },
+            { name: 'הנדסת מכונות (B.Sc.)', type: 'הנדסה' },
+            { name: 'הנדסה ביו-רפואית (B.Sc.)', type: 'הנדסה ורפואה' },
+            { name: 'הנדסה אזרחית (B.Sc.)', type: 'הנדסה' },
+            { name: 'הנדסה כימית וביוטכנולוגיה (B.Sc.)', type: 'הנדסה' },
+            { name: 'הנדסת נתונים ומידע (B.Sc.)', type: 'הנדסה ונתונים' },
+            { name: 'מדעי המחשב (B.Sc.)', type: 'מחשבים והייטק' },
+            { name: 'מדעי הנתונים ובינה מלאכותית (Data Science)', type: 'מחשבים ו-AI' },
+            { name: 'מערכות מידע ניהוליות (B.Sc.)', type: 'טכנולוגיה וניהול' },
+            { name: 'סייבר ואבטחת מידע (B.Sc.)', type: 'מחשבים והייטק' },
+            { name: 'מנהל עסקים (B.A.)', type: 'ניהול ועסקים' },
+            { name: 'מנהל עסקים בהתמחות מימון ושוק ההון', type: 'ניהול ופיננסים' },
+            { name: 'חשבונאות (B.A.)', type: 'פיננסים' },
+            { name: 'משפטים (LL.B.)', type: 'משפטים' },
+            { name: 'פסיכולוגיה (B.A.)', type: 'מדעי החברה' },
+            { name: 'מדעי ההתנהגות (B.A.)', type: 'מדעי החברה' },
+            { name: 'עבודה סוציאלית (B.S.W.)', type: 'רווחה וחברה' },
+            { name: 'תקשורת וניו מדיה (B.A.)', type: 'תקשורת' },
+            { name: 'מדעי המדינה ויחסים בינלאומיים (B.A.)', type: 'מדעי החברה' },
+            { name: 'קרימינולוגיה (B.A.)', type: 'מדעי החברה' },
+            { name: 'רפואה (M.D.)', type: 'רפואה ובריאות' },
+            { name: 'סיעוד / מדעי האחיות (B.S.N.)', type: 'רפואה ובריאות' },
+            { name: 'רוקחות (B.Sc.Pharm)', type: 'רפואה ובריאות' },
+            { name: 'פיזיותרפיה (B.P.T.)', type: 'רפואה ובריאות' },
+            { name: 'ריפוי בעיסוק (B.O.T.)', type: 'רפואה ובריאות' },
+            { name: 'מדעי התזונה (B.Sc.)', type: 'רפואה ובריאות' },
+            { name: 'ביולוגיה ומדעי החיים (B.Sc.)', type: 'מדעים מדויקים' },
+            { name: 'ביוטכנולוגיה (B.Sc.)', type: 'מדעים מדויקים' },
+            { name: 'כימיה (B.Sc.)', type: 'מדעים מדויקים' },
+            { name: 'פיזיקה (B.Sc.)', type: 'מדעים מדויקים' },
+            { name: 'מתמטיקה (B.Sc.)', type: 'מדעים מדויקים' },
+            { name: 'אדריכלות (B.Arch.)', type: 'אדריכלות ועיצוב' },
+            { name: 'עיצוב תעשייתי (B.Des.)', type: 'עיצוב' },
+            { name: 'תקשורת חזותית / עיצוב גרפי (B.Des.)', type: 'עיצוב' },
+            { name: 'חינוך והוראה (B.Ed.)', type: 'חינוך' }
+        ];
+
+        const DROPDOWN_STORE = {};
+
+        function openSearchDropdown(listId, query, items, inputId) {
+            const listEl = document.getElementById(listId);
+            if (!listEl) return;
+
+            DROPDOWN_STORE[listId] = { items, inputId };
+
+            document.querySelectorAll('.search-dropdown-list').forEach(el => {
+                if (el.id !== listId) el.classList.add('hidden');
+            });
+
+            const q = (query || '').trim().toLowerCase();
+            const matches = items.filter(item =>
+                item.name.toLowerCase().includes(q) || item.type.toLowerCase().includes(q)
+            );
+
+            if (matches.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-3.5 text-xs text-muted flex items-center justify-between gap-2">
+                        <span>לא נמצא ברשימה — תישמר הבחירה שהקלדת: <strong>"${query}"</strong></span>
+                        <button type="button" onmousedown="event.preventDefault(); document.getElementById('${listId}').classList.add('hidden');" class="px-2.5 py-1 rounded-lg btn-theme-primary text-[11px] font-bold shrink-0">אישור</button>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = matches.map((item, idx) => `
+                    <button type="button"
+                        onmousedown="event.preventDefault(); selectSearchItemByIndex('${listId}', '${q.replace(/'/g, "\\'")}', ${idx})"
+                        class="w-full text-right px-3.5 py-2.5 hover:bg-indigo-50/80 dark:hover:bg-slate-700/60 transition flex items-center justify-between gap-2 cursor-pointer">
+                        <span class="text-xs sm:text-sm font-bold">${item.name}</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100/80 text-indigo-800 shrink-0">${item.type}</span>
+                    </button>
+                `).join('');
+            }
+            listEl.classList.remove('hidden');
+        }
+
+        function selectSearchItemByIndex(listId, q, idx) {
+            const entry = DROPDOWN_STORE[listId];
+            if (!entry) return;
+            const matches = entry.items.filter(item =>
+                item.name.toLowerCase().includes(q) || item.type.toLowerCase().includes(q)
+            );
+            const chosen = matches[idx];
+            if (!chosen) return;
+            const input = document.getElementById(entry.inputId);
+            const listEl = document.getElementById(listId);
+            if (input) input.value = chosen.name;
+            if (listEl) listEl.classList.add('hidden');
+        }
+
+        function selectSearchItem(inputId, listId, value) {
+            const input = document.getElementById(inputId);
+            const listEl = document.getElementById(listId);
+            if (input) input.value = value;
+            if (listEl) listEl.classList.add('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#onb-inst-wrapper') && !e.target.closest('#onb-deg-wrapper') && !e.target.closest('#profile-modal')) {
+                document.querySelectorAll('.search-dropdown-list').forEach(el => el.classList.add('hidden'));
+            }
+        });
+
+        // ==========================================
+        // 2. CLEAN BLANK-SLATE STATE & STORAGE
+        // ==========================================
+        const STORAGE_KEY = 'studiflow_clean_state_v1';
+        const ACTIVE_SESSION_KEY = 'studiflow_active_session_v1';
+
+        const BLANK_DATA = {
+            profile: {
+                fullName: '',
+                studentId: '',
+                institution: '',
+                degree: '',
+                yearSemester: 'שנה א׳ • סמסטר א׳',
+                totalRequiredCredits: 120
+            },
+            courses: [],
+            monthlyIncome: 0,
+            expenses: [],
+            savingsGoal: { name: 'חיסכון אישי / חופשה', current: 0, target: 5000 },
+            groupTasks: []
+        };
+
+        function loadSavedData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(BLANK_DATA));
+                const parsed = JSON.parse(raw);
+                return {
+                    ...JSON.parse(JSON.stringify(BLANK_DATA)),
+                    ...parsed,
+                    profile: { ...BLANK_DATA.profile, ...(parsed.profile || {}) },
+                    courses: Array.isArray(parsed.courses) ? parsed.courses : [],
+                    expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+                    groupTasks: Array.isArray(parsed.groupTasks) ? parsed.groupTasks : []
+                };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(BLANK_DATA));
+            }
+        }
+
+        let appData = loadSavedData();
+
+        function persistAppData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {}
+        }
+
+        const TOOLS = [
+            { id: 'home', name: 'לוח בקרה ראשי', enName: 'Dashboard', icon: 'layout-dashboard', desc: 'מבט-על רגוע על ההתקדמות וכל הכלים שלך', accentBg: 'bg-sage-100 text-sage-700', accentBorder: 'border-sage-200' },
+            { id: 'study-with-me', name: 'טיימר למידה', enName: 'Study With Me', icon: 'timer', desc: 'מחזורי למידה והפסקות, טיימר ופרחים למוטיבציה', accentBg: 'bg-sage-100 text-sage-700', accentBorder: 'border-sage-200' },
+            { id: 'study-rescue', name: 'הצלה לפני מבחן', enName: 'Study Rescue', icon: 'life-buoy', desc: 'תוכנית למידה יומית רגועה', accentBg: 'bg-slatecalm-100 text-slatecalm-700', accentBorder: 'border-slatecalm-200' },
+            { id: 'study-match', name: 'שותפים ללמידה ועבודות קבוצתיות', enName: 'StudyMatch', icon: 'users', desc: 'התאמת שותפי למידה לפי הקורסים והסגנון שלך', accentBg: 'bg-slatecalm-100 text-slatecalm-700', accentBorder: 'border-slatecalm-200' },
+            { id: 'student-balance', name: 'איזון וניהול זמן', enName: 'Student Balance', icon: 'scale', desc: 'איזון בריא בין לימודים, עבודה ומנוחה שבועית', accentBg: 'bg-amber-100/70 text-amber-800', accentBorder: 'border-amber-200' },
+            { id: 'explain-it', name: 'הסבר ותרגול חכם', enName: 'Explain It', icon: 'sparkles', desc: 'הסברים ברורים לכל מושג בקורסים שלך + שאלת תרגול', accentBg: 'bg-sage-100 text-sage-700', accentBorder: 'border-sage-200' },
+            { id: 'student-money', name: 'תקציב סטודנט', enName: 'Student Money', icon: 'wallet', desc: 'מעקב הכנסות, הוצאות וחיסכון חודשי ללא לחץ', accentBg: 'bg-emerald-100/70 text-emerald-800', accentBorder: 'border-emerald-200' }
+        ];
+
+        const uiState = {
+            currentTab: 'home',
+            colorTheme: 'aurora',
+            focusMode: false,
+            warmDark: false,
+            timerSeconds: 25 * 60,
+            timerRunning: false,
+            aiChatHistory: [],
+            survivalFilter: 'הכל',
+            survivalSearch: '',
+            survivalGuides: [
+                { category: 'בחינות וציונים', title: 'נוהל ערעור על ציון בחינה', summary: 'ניתן להגיש ערעור תוך 7 ימי עסקים מפרסום מחברת הבחינה הסרוקה תוך הפניה ממוקדת לסעיפים הרלוונטיים.', tip: 'נסחי את הערעור בצורה עניינית וקצרה והשוואה למחוון הפתרון.' },
+                { category: 'בירוקרטיה וזכויות', title: 'מועדים מיוחדים ומילואים', summary: 'סטודנטים במילואים, הריון/לידה או אשפוז זכאים למועד מיוחד, הארכת הגשות וחומרי עזר.', tip: 'שמרי אישור רשמי והעלי אותו למערכת הפניות מיד עם קבלתו.' },
+                { category: 'חוסן וריכוז', title: 'התמודדות עם עומס בתקופת מבחנים', summary: 'שירותי הייעוץ במוסד מעניקים מפגשי תמיכה, סדנאות ניהול זמן והתאמות למידה.', tip: 'עבדי במחזורים של 25 דקות למידה רגועה ו-5 דקות הפסקה.' },
+                { category: 'אקדמיה וכתיבה', title: 'כללי ציטוט ומניעת פלגיאט', summary: 'הקפידי לציין מקור לכל רעיון או נתון שאינו פרי עטך לפי כללי APA או IEEE.', tip: 'רכזי את המקורות בזמן הקריאה כדי לחסוך לחץ בסוף העבודה.' }
+            ],
+            rescueSelectedCourse: '',
+            rescueDays: 4,
+            rescueTopics: 'הרצאות 1-4, תרגילי בית, מבחן לדוגמה',
+            rescuePlan: [],
+            matchCourseFilter: 'הכל',
+            matchStyleFilter: 'הכל',
+            peers: [
+                { id: 1, name: 'נועה לוי', year: 'שנה א׳', course: 'מבוא לכלכלה / מיקרו', style: 'ספרייה ושקט', availability: 'ימי ב׳ ו-ד׳ בבוקר', matchScore: 95, bio: 'אוהבת ללמוד בשקט בספרייה ולפתור תרגילים ביחד בסוף הסשן.', requested: false },
+                { id: 2, name: 'עומר מזרחי', year: 'שנה ב׳', course: 'תכנות / מדעי המחשב', style: 'זום אונליין', availability: 'ערבים 18:00-21:00', matchScore: 91, bio: 'מחפש פרטנרית לתרגול שאלות ממבחני עבר והכנת סיכומים מסודרים.', requested: false },
+                { id: 3, name: 'מאיה כהן', year: 'שנה א׳', course: 'סטטיסטיקה והסתברות', style: 'דיונים ולוח מחיק', availability: 'ימי ג׳ אחה״צ', matchScore: 88, bio: 'מסבירה מעולה נוסחאות ומחפשת מישהי לתרגול שבועי קבוע.', requested: false }
+            ],
+            balanceHours: { studies: 26, work: 14, personal: 22 },
+            scheduleBlocks: [
+                { day: 'ראשון', studies: '09:00–14:00 הרצאות', work: 'חופשי', personal: '17:00 הליכה ומנוחה' },
+                { day: 'שני', studies: '10:00–13:00 תרגול', work: '14:30–19:30 משמרת', personal: 'ערב שקט בבית' },
+                { day: 'שלישי', studies: '09:00–15:00 לימודים', work: 'חופשי', personal: '18:00 מפגש חברים' },
+                { day: 'רביעי', studies: '11:00–14:00 ספרייה', work: '15:00–20:00 משמרת', personal: '21:00 קריאה' },
+                { day: 'חמישי', studies: '10:00–13:00 חזרה שבועית', work: 'חופשי', personal: 'זמן חופשי ומנוחה' }
+            ],
+            explainCourse: '',
+            explainTopic: '',
+            explainLevel: 'פשוט ואינטואיטיבי',
+            explainResult: null,
+            quizAnswered: null
+        };
+
+        let globalTimerInterval = null;
+// ... existing code ... -->
+        function submitLandingOnboarding(e) {
+            if (e) e.preventDefault();
+            try {
+                const fullName = (document.getElementById('onb-name')?.value || '').trim() || 'סטודנט/ית';
+                const studentId = (document.getElementById('onb-id')?.value || '').trim();
+                const institution = (document.getElementById('onb-institution')?.value || '').trim() || 'מוסד אקדמי';
+                const degree = (document.getElementById('onb-degree')?.value || '').trim() || 'לימודי תואר ראשון';
+                const yearSemester = document.getElementById('onb-year')?.value || 'שנה א׳ • סמסטר א׳';
+                const totalRequiredCredits = parseInt(document.getElementById('onb-credits')?.value) || 120;
+
+                appData.profile = {
+                    fullName,
+                    studentId,
+                    institution,
+                    degree,
+                    yearSemester,
+                    totalRequiredCredits
+                };
+
+                document.querySelectorAll('.search-dropdown-list').forEach(el => el.classList.add('hidden'));
+                uiState.aiChatHistory = [];
+                persistAppData();
+                enterWorkspace();
+                openToast(`ברוכים הבאים ל-StudiFlow, ${fullName}! 🌿`);
+            } catch (err) {
+                console.error(err);
+                enterWorkspace();
+            }
+        }
+
+        function quickGuestEnter() {
+            appData.profile = {
+                fullName: 'אורח/ת StudiFlow',
+                studentId: '',
+                institution: 'האקדמיה בישראל',
+                degree: 'לימודי תואר ראשון',
+                yearSemester: 'שנה א׳ • סמסטר א׳',
+                totalRequiredCredits: 120
+            };
+            document.querySelectorAll('.search-dropdown-list').forEach(el => el.classList.add('hidden'));
+            uiState.aiChatHistory = [];
+            persistAppData();
+            enterWorkspace();
+            openToast('נכנסת כאורח/ת! ניתן לערוך פרטים בכל רגע בכרטיס הסטודנט 🌿');
+        }
+
+        // ==========================================
+        // 3. LANDING / ONBOARDING & LOGOUT FLOW
+        // ==========================================
+        function showLandingScreen() {
+            // Close mobile sidebar if open
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (sidebar) sidebar.classList.add('translate-x-full');
+            if (backdrop) backdrop.classList.add('hidden');
+
+            document.getElementById('workspace-shell').classList.add('hidden');
+            document.getElementById('workspace-shell').classList.remove('flex');
+            document.getElementById('landing-screen').classList.remove('hidden');
+
+            const hasSavedProfile = Boolean(appData.profile && appData.profile.fullName);
+            const continueBtn = document.getElementById('landing-continue-btn');
+            const continueLabel = document.getElementById('landing-continue-label');
+            const returningCard = document.getElementById('landing-returning-card');
+
+            if (hasSavedProfile) {
+                const p = appData.profile;
+                const initials = p.fullName.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || 'SF';
+
+                // Pre-fill form with existing profile for easy editing or new onboarding
+                const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+                setVal('onb-name', p.fullName || '');
+                setVal('onb-id', p.studentId || '');
+                setVal('onb-institution', p.institution || '');
+                setVal('onb-degree', p.degree || '');
+                setVal('onb-year', p.yearSemester || 'שנה א׳ • סמסטר א׳');
+                setVal('onb-credits', p.totalRequiredCredits || 120);
+
+                // Show top-right resume button
+                continueLabel.textContent = `המשך בתור ${p.fullName}`;
+                continueBtn.classList.remove('hidden');
+                continueBtn.classList.add('inline-flex');
+
+                // Show returning student banner card
+                document.getElementById('landing-returning-avatar').textContent = initials;
+                document.getElementById('landing-returning-title').textContent = `שלום, ${p.fullName}!`;
+                document.getElementById('landing-returning-subtitle').textContent = `${p.institution ? p.institution + ' • ' : ''}${p.degree || 'מסלול לימודים'} (${appData.courses.length} קורסים שמורים)`;
+                document.getElementById('landing-returning-btn-text').textContent = `המשך בתור ${p.fullName}`;
+                returningCard.classList.remove('hidden');
+                returningCard.classList.add('flex');
+            } else {
+                // Ensure completely clean slate inputs
+                const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+                setVal('onb-name', '');
+                setVal('onb-id', '');
+                setVal('onb-institution', '');
+                setVal('onb-degree', '');
+                setVal('onb-year', 'שנה א׳ • סמסטר א׳');
+                setVal('onb-credits', 120);
+
+                continueBtn.classList.add('hidden');
+                continueBtn.classList.remove('inline-flex');
+                returningCard.classList.add('hidden');
+                returningCard.classList.remove('flex');
+            }
+
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resumeExistingSession() {
+            if (!appData.profile || !appData.profile.fullName) return;
+            try { sessionStorage.setItem(ACTIVE_SESSION_KEY, '1'); } catch (e) {}
+            enterWorkspace();
+            openToast(`ברוכה השבה, ${appData.profile.fullName}! 🌿`);
+        }
+
+        function startFreshFromLanding() {
+            appData = JSON.parse(JSON.stringify(BLANK_DATA));
+            uiState.aiChatHistory = [];
+            uiState.rescuePlan = [];
+            uiState.rescueSelectedCourse = '';
+            uiState.explainCourse = '';
+            uiState.explainResult = null;
+            persistAppData();
+            try { sessionStorage.removeItem(ACTIVE_SESSION_KEY); } catch (e) {}
+            showLandingScreen();
+            openToast('הטופס אופס — מוכן לרישום סטודנט/ית חדש/ה');
+        }
+
+        function returnToLandingKeepData() {
+            try { sessionStorage.removeItem(ACTIVE_SESSION_KEY); } catch (e) {}
+            showLandingScreen();
+            openToast('חזרת למסך הפתיחה — הנתונים שלך נשמרו בבטחה');
+        }
+
+        function signOutAndResetAll() {
+            clearAllStudentData();
+        }
+
+        function openLogoutModal() {
+            const modal = document.getElementById('logout-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeLogoutModal() {
+            const modal = document.getElementById('logout-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function enterWorkspace() {
+            try { sessionStorage.setItem(ACTIVE_SESSION_KEY, '1'); } catch (e) {}
+            document.getElementById('landing-screen').classList.add('hidden');
+            document.getElementById('workspace-shell').classList.remove('hidden');
+            document.getElementById('workspace-shell').classList.add('flex');
+            renderSidebarStudentCard();
+            renderSidebar();
+            renderContent();
+        }
+
+        function submitLandingOnboarding(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('onb-name').value.trim();
+            const studentId = document.getElementById('onb-id').value.trim();
+            const institution = document.getElementById('onb-institution').value.trim();
+            const degree = document.getElementById('onb-degree').value.trim();
+            const yearSemester = document.getElementById('onb-year').value;
+            const totalRequiredCredits = parseInt(document.getElementById('onb-credits').value) || 120;
+
+            appData.profile = {
+                fullName,
+                studentId,
+                institution,
+                degree,
+                yearSemester,
+                totalRequiredCredits
+            };
+
+            uiState.aiChatHistory = [];
+            persistAppData();
+            enterWorkspace();
+            openToast(`ברוכים הבאים ל-StudiFlow, ${fullName}! 🌿`);
+        }
+
+        // ==========================================
+        // 4. STUDENT PROFILE & COURSES MANAGEMENT
+        // ==========================================
+        function openProfileModal() {
+            const modal = document.getElementById('profile-modal');
+            document.getElementById('prof-name').value = appData.profile.fullName || '';
+            document.getElementById('prof-id').value = appData.profile.studentId || '';
+            document.getElementById('prof-institution').value = appData.profile.institution || '';
+            document.getElementById('prof-degree').value = appData.profile.degree || '';
+            document.getElementById('prof-year').value = appData.profile.yearSemester || 'שנה א׳ • סמסטר א׳';
+            document.getElementById('prof-total-credits').value = appData.profile.totalRequiredCredits || 120;
+
+            renderModalCoursesList();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profile-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveStudentProfile(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('prof-name').value.trim();
+            const studentId = document.getElementById('prof-id').value.trim();
+            const institution = document.getElementById('prof-institution').value.trim();
+            const degree = document.getElementById('prof-degree').value.trim();
+            const yearSemester = document.getElementById('prof-year').value;
+            const totalRequiredCredits = parseInt(document.getElementById('prof-total-credits').value) || 120;
+
+            appData.profile = {
+                fullName,
+                studentId,
+                institution,
+                degree,
+                yearSemester,
+                totalRequiredCredits
+            };
+
+            persistAppData();
+            renderSidebarStudentCard();
+            renderContent();
+            closeProfileModal();
+            openToast(`הפרופיל של ${fullName} נשמר וסונכרן בכל המערכת!`);
+        }
+
+        function renderModalCoursesList() {
+            const list = document.getElementById('modal-courses-list');
+            const countSpan = document.getElementById('modal-courses-count');
+            countSpan.textContent = appData.courses.length;
+
+            if (appData.courses.length === 0) {
+                list.innerHTML = `<div class="text-center py-6 text-xs text-muted calm-subtle rounded-xl border">עדיין לא הוזנו קורסים. הוסיפי קורס ראשון למעלה 👆</div>`;
+                return;
+            }
+
+            list.innerHTML = appData.courses.map(c => `
+                <div class="flex items-center justify-between p-3 rounded-xl calm-subtle border text-xs">
+                    <div class="flex items-center gap-2.5 overflow-hidden">
+                        <span class="brand-en font-bold px-2 py-0.5 rounded bg-sage-100 text-sage-800">${c.code || 'CRS'}</span>
+                        <div class="truncate">
+                            <div class="font-bold truncate">${c.name}</div>
+                            <div class="text-muted">${c.credits} נק״ז • ${c.grade !== null ? `ציון: ${c.grade}` : 'בלמידה כעת'}</div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="deleteCourseFromModal(${c.id})" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg transition" title="הסר קורס">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addCourseFromModal(e) {
+            e.preventDefault();
+            const name = document.getElementById('mod-c-name').value.trim();
+            const code = document.getElementById('mod-c-code').value.trim().toUpperCase() || ('CRS' + Math.floor(100 + Math.random() * 899));
+            const credits = parseFloat(document.getElementById('mod-c-credits').value);
+            const gradeRaw = document.getElementById('mod-c-grade').value;
+            const grade = gradeRaw !== '' ? parseInt(gradeRaw) : null;
+
+            appData.courses.push({
+                id: Date.now(),
+                code,
+                name,
+                credits,
+                grade,
+                status: grade !== null ? 'הושלם' : 'בלמידה',
+                prereq: 'ללא',
+                examDate: grade !== null ? 'הושלם' : 'סמסטר נוכחי'
+            });
+
+            document.getElementById('mod-c-name').value = '';
+            document.getElementById('mod-c-code').value = '';
+            document.getElementById('mod-c-credits').value = '';
+            document.getElementById('mod-c-grade').value = '';
+
+            persistAppData();
+            renderModalCoursesList();
+            renderSidebarStudentCard();
+            renderContent();
+            openToast(`הקורס "${name}" נוסף לרשימת הקורסים שלך`);
+        }
+
+        function deleteCourseFromModal(id) {
+            appData.courses = appData.courses.filter(c => c.id !== id);
+            persistAppData();
+            renderModalCoursesList();
+            renderSidebarStudentCard();
+            renderContent();
+        }
+
+        function clearAllStudentData() {
+            appData = JSON.parse(JSON.stringify(BLANK_DATA));
+            uiState.aiChatHistory = [];
+            uiState.rescuePlan = [];
+            uiState.rescueSelectedCourse = '';
+            uiState.explainCourse = '';
+            uiState.explainResult = null;
+            persistAppData();
+            try { sessionStorage.removeItem(ACTIVE_SESSION_KEY); } catch (e) {}
+            closeProfileModal();
+            showLandingScreen();
+            openToast('התנתקת וכל הנתונים אופסו — כעת ניתן להירשם מחדש');
+        }
+
+        // ==========================================
+        // 5. CALM FOCUS & THEME CONTROLS
+        // ==========================================
+        function setColorTheme(themeName) {
+            uiState.colorTheme = themeName;
+            document.body.classList.remove('theme-aurora', 'theme-sunset', 'theme-lagoon');
+            document.body.classList.add(`theme-${themeName}`);
+
+            ['aurora', 'sunset', 'lagoon'].forEach(t => {
+                document.querySelectorAll(`.swatch-btn-${t}`).forEach(el => {
+                    if (t === themeName) {
+                        el.classList.add('ring-2', 'ring-offset-1', 'ring-indigo-500');
+                        el.classList.remove('opacity-75');
+                    } else {
+                        el.classList.remove('ring-2', 'ring-offset-1', 'ring-indigo-500');
+                        el.classList.add('opacity-75');
+                    }
+                });
+            });
+
+            const names = {
+                aurora: 'אורורה רגועה (לבנדר, שמיים ומנטה)',
+                sunset: 'שקיעה חמימה (ורוד רך ולבנדר)',
+                lagoon: 'לגונת טורקיז (טורקיז וים רגוע)'
+            };
+            openToast(`פלטת הצבעים הוחלפה ל-${names[themeName]} 🎨`);
+        }
+
+        function toggleFocusMode() {
+            uiState.focusMode = !uiState.focusMode;
+            document.body.classList.toggle('focus-mode', uiState.focusMode);
+            const btn = document.getElementById('focus-mode-btn');
+            const label = document.getElementById('focus-mode-label');
+            if (uiState.focusMode) {
+                btn.classList.add('btn-theme-primary');
+                label.textContent = 'מצב ריכוז פעיל';
+                openToast('מצב ריכוז הופעל: צלילי האתר מושתקים. יש להפעיל מצב שקט / נא לא להפריע בהגדרות הטלפון ידנית.');
+            } else {
+                btn.classList.remove('btn-theme-primary');
+                label.textContent = 'מצב ריכוז';
+                openToast('חזרת לתצוגה רגילה');
+            }
+        }
+
+        function toggleWarmDark() {
+            uiState.warmDark = !uiState.warmDark;
+            document.body.classList.toggle('warm-dark', uiState.warmDark);
+            const btn = document.getElementById('dark-mode-btn');
+            if (btn) {
+                btn.innerHTML = uiState.warmDark
+                    ? '<i data-lucide="sun" class="w-3.5 h-3.5 text-amber-300"></i>'
+                    : '<i data-lucide="moon" class="w-3.5 h-3.5 text-theme-accent"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        function toggleGlobalTimer() {
+            const btn = document.getElementById('header-timer-btn');
+            if (uiState.timerRunning) {
+                clearInterval(globalTimerInterval);
+                uiState.timerRunning = false;
+                if (btn) btn.textContent = 'המשך';
+            } else {
+                uiState.timerRunning = true;
+                if (btn) btn.textContent = 'השהה';
+                globalTimerInterval = setInterval(() => {
+                    if (uiState.timerSeconds > 0) {
+                        uiState.timerSeconds--;
+                        updateTimerDisplays();
+                    } else {
+                        clearInterval(globalTimerInterval);
+                        uiState.timerRunning = false;
+                        uiState.timerSeconds = 25 * 60;
+                        updateTimerDisplays();
+                        openToast('סשן ריכוז של 25 דקות הושלם! קחי 5 דקות לנשימה ומנוחה 🌿');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetGlobalTimer() {
+            clearInterval(globalTimerInterval);
+            uiState.timerRunning = false;
+            uiState.timerSeconds = 25 * 60;
+            const btn = document.getElementById('header-timer-btn');
+            if (btn) btn.textContent = 'התחל';
+            updateTimerDisplays();
+        }
+
+        function updateTimerDisplays() {
+            const m = String(Math.floor(uiState.timerSeconds / 60)).padStart(2, '0');
+            const s = String(uiState.timerSeconds % 60).padStart(2, '0');
+            const str = `${m}:${s}`;
+            const hEl = document.getElementById('header-timer-text');
+            if (hEl) hEl.textContent = str;
+            const rEl = document.getElementById('rescue-timer-display');
+            if (rEl) rEl.textContent = str;
+        }
+
+        // ==========================================
+        // 6. GEMINI API HELPER WITH FALLBACK
+        // ==========================================
+        async function callGeminiAPI(prompt, systemInstruction = "אתה עוזר אקדמי רגוע, תומך ומדויק בפלטפורמת StudiFlow. ענה בעברית נעימה, ברורה וממוקדת.") {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            const delays = [1000, 2000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('HTTP error');
+                    const data = await response.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) return text;
+                    throw new Error('Empty');
+                } catch (e) {
+                    if (attempt < delays.length) await new Promise(r => setTimeout(r, delays[attempt]));
+                    else return null;
+                }
+            }
+            return null;
+        }
+
+        // ==========================================
+        // 7. NAVIGATION & HELPERS
+        // ==========================================
+        function renderSidebarStudentCard() {
+            const card = document.getElementById('sidebar-student-card');
+            const p = appData.profile;
+            const initials = (p.fullName || 'SF').split(' ').map(w => w[0]).join('').slice(0, 2);
+
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5 overflow-hidden">
+                        <div class="w-9 h-9 rounded-full bg-sage-500/30 border border-sage-300/40 flex items-center justify-center text-sage-100 font-bold text-xs shrink-0">
+                            ${initials}
+                        </div>
+                        <div class="overflow-hidden">
+                            <div class="text-sm font-bold text-white truncate">${p.fullName || 'סטודנט/ית'}</div>
+                            <div class="text-[11px] text-sage-200 truncate">${p.studentId ? `ת.ז. ${p.studentId}` : 'לחצי לעדכון פרטים'}</div>
+                        </div>
+                    </div>
+                    <i data-lucide="pencil" class="w-3.5 h-3.5 text-sage-300 opacity-70 group-hover:opacity-100 shrink-0"></i>
+                </div>
+                <div class="mt-2 pt-2 border-t border-white/10 text-[11px] text-sage-200/90 flex items-center justify-between">
+                    <span class="truncate max-w-[155px]">${p.degree || 'מסלול לימודים'}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] shrink-0">${appData.courses.length} קורסים</span>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function renderSidebar() {
+            const nav = document.getElementById('sidebar-nav');
+            nav.innerHTML = TOOLS.map((tool, index) => {
+                const isActive = uiState.currentTab === tool.id;
+                const activeClasses = isActive
+                    ? 'bg-sage-500 text-white shadow-sm font-semibold'
+                    : 'text-stone-300 hover:bg-white/8 hover:text-white';
+                const badge = index > 0
+                    ? `<span class="text-[10px] px-1.5 py-0.5 rounded ${isActive ? 'bg-sage-700 text-white' : 'bg-white/10 text-sage-200'}">${index}</span>`
+                    : '';
+
+                return `
+                    <button onclick="navigateTo('${tool.id}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm transition-all duration-150 ${activeClasses}">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <span class="text-xl">${flowerFor(tool.id)[0]}</span>
+                            <div class="text-right truncate">
+                                <div class="truncate">${tool.name}</div>
+                                <div class="brand-en text-[10px] ${isActive ? 'text-sage-100' : 'text-stone-400'} truncate">${tool.enName}</div>
+                            </div>
+                        </div>
+                        ${badge}
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function navigateTo(tabId) {
+            uiState.currentTab = tabId;
+            const currentTool = TOOLS.find(t => t.id === tabId) || TOOLS[0];
+            document.getElementById('breadcrumb-current').textContent = `${currentTool.name} (${currentTool.enName})`;
+
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (!sidebar.classList.contains('translate-x-full') && window.innerWidth < 1024) {
+                sidebar.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+
+            renderSidebar();
+            renderContent();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileSidebar() {
+            document.getElementById('sidebar').classList.toggle('translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+        }
+
+        function openToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border border-sage-400/40 shadow-lg text-xs sm:text-sm fade-in text-white';
+            toast.style.backgroundColor = '#1E1B4B';
+            toast.innerHTML = `
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-300 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function calculateGPA() {
+            const completed = appData.courses.filter(c => c.grade !== null && !isNaN(c.grade));
+            if (completed.length === 0) return { gpa: '—', earnedCredits: 0 };
+            let totalPoints = 0;
+            let earnedCredits = 0;
+            completed.forEach(c => {
+                totalPoints += c.grade * c.credits;
+                earnedCredits += c.credits;
+            });
+            return {
+                gpa: (totalPoints / earnedCredits).toFixed(1),
+                earnedCredits
+            };
+        }
+
+        // ==========================================
+        // 8. VIEW RENDERERS
+        // ==========================================
+        function renderContent() {
+            document.body.dataset.flower = uiState.currentTab;
+            const container = document.getElementById('app-content');
+            container.classList.remove('fade-in');
+            void container.offsetWidth;
+            container.classList.add('fade-in');
+
+            switch (uiState.currentTab) {
+                case 'home': container.innerHTML = '<div id="next-exam">'+examReminder()+'</div>'+renderHomeView(); break;
+                case 'study-with-me': container.innerHTML = renderStudyWithMeView(); break;
+                case 'study-rescue': container.innerHTML = renderStudyRescueView(); break;
+                case 'degree-navigator': container.innerHTML = renderDegreeNavigatorView(); break;
+                case 'study-match': container.innerHTML = renderStudyMatchView() + '<hr class="my-8">' + renderGroupWorkView(); break;
+                case 'student-balance': container.innerHTML = newBalance(); break;
+                case 'explain-it': container.innerHTML = newExplain(); break;
+                case 'group-work': container.innerHTML = renderGroupWorkView(); break;
+                case 'student-money': container.innerHTML = renderStudentMoneyView(); break;
+            }
+            container.insertAdjacentHTML('afterbegin', `<div class="flower-banner"><span>${flowerFor(uiState.currentTab)[0]}　${flowerFor(uiState.currentTab)[0]}　${flowerFor(uiState.currentTab)[0]}</span><strong>${TOOLS.find(t=>t.id===uiState.currentTab)?.name||''}</strong></div>`);
+            lucide.createIcons();
+        }
+
+        // ------------------------------------------
+        // VIEW 0: CALM DASHBOARD
+        // ------------------------------------------
+        function renderHomeView() {
+            const p = appData.profile;
+            const { gpa, earnedCredits } = calculateGPA();
+            const activeCourses = appData.courses.filter(c => c.grade === null);
+            const totalExpenses = appData.expenses.reduce((s, e) => s + e.amount, 0);
+            const remainingBudget = appData.monthlyIncome - totalExpenses;
+            const progressPct = Math.min(100, Math.round((earnedCredits / (p.totalRequiredCredits || 120)) * 100));
+
+            if (uiState.aiChatHistory.length === 0) {
+                uiState.aiChatHistory.push({
+                    role: 'ai',
+                    text: `שלום ${p.fullName || 'סטודנט/ית'} 🌿 ברוכים הבאים ל-StudiFlow! ${appData.courses.length > 0 ? `כרגע רשומים לך ${appData.courses.length} קורסים.` : 'מוזמנת להוסיף את הקורסים שלך למעלה או בכרטיס הסטודנט כדי שנוכל לבנות יחד תוכנית למידה מסודרת.'} במה נתחיל היום?`
+                });
+            }
+
+            return `
+                <!-- Vibrant & Soothing Aurora Welcome Banner -->
+                <div class="relative overflow-hidden rounded-3xl p-6 sm:p-8 mb-7 shadow-lg border border-white/25" style="background: var(--banner-bg); color: #FFFFFF;">
+                    <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                    <div class="absolute right-1/3 -bottom-20 w-72 h-72 rounded-full bg-teal-300/15 blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="max-w-2xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/20 text-xs font-medium text-white mb-3">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-200"></i>
+                                <span>StudiFlow • מרחב למידה רגוע ומעודד ריכוז</span>
+                            </div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1">
+                                שלום, ${p.fullName}
+                            </h1>
+                            <p class="text-xs sm:text-sm text-white/90 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+                                ${p.studentId ? `<span class="px-2.5 py-0.5 rounded-lg bg-black/20 font-mono">ת.ז. ${p.studentId}</span>` : ''}
+                                <span>${p.institution ? p.institution + ' • ' : ''}${p.degree || 'מסלול לימודים'}</span>
+                                <span>• ${p.yearSemester}</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button onclick="openProfileModal()" class="px-4 py-2 rounded-xl bg-white text-indigo-950 hover:bg-indigo-50 font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
+                                    <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                                    <span>הוספת קורסים ועריכת פרופיל</span>
+                                </button>
+                                <button onclick="toggleFocusMode()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold text-xs transition flex items-center gap-1.5">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                    <span>${uiState.focusMode ? 'כיבוי מצב ריכוז' : 'הפעלת מצב ריכוז'}</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Student Academic Snapshot -->
+                        <div class="bg-white/12 backdrop-blur-md border border-white/20 rounded-2xl p-5 min-w-[260px] shrink-0 shadow-inner">
+                            <div class="text-xs text-white/85 font-medium mb-3">תמונת מצב אקדמית</div>
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <div class="bg-black/15 rounded-xl p-3">
+                                    <div class="text-[11px] text-white/80">ממוצע נוכחי</div>
+                                    <div class="text-2xl font-extrabold text-white">${gpa}</div>
+                                </div>
+                                <div class="bg-black/15 rounded-xl p-3">
+                                    <div class="text-[11px] text-white/80">נק״ז שנצברו</div>
+                                    <div class="text-2xl font-extrabold text-white">${earnedCredits}<span class="text-xs text-white/80 font-normal">/${p.totalRequiredCredits}</span></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-white/95 mb-1.5">
+                                <span>התקדמות בתואר (${progressPct}%)</span>
+                                <span>יתרה: ₪${remainingBudget.toLocaleString()}</span>
+                            </div>
+                            <div class="w-full bg-black/25 rounded-full h-2">
+                                <div class="bg-gradient-to-l from-teal-200 to-white h-2 rounded-full transition-all" style="width: ${progressPct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Active Courses Strip -->
+                <div class="calm-card border rounded-2xl p-5 mb-7 shadow-2xs">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="book-open" class="w-4 h-4 text-theme-accent"></i>
+                            <h2 class="font-bold text-base">הקורסים שלי הסמסטר (${appData.courses.length})</h2>
+                        </div>
+                        <button onclick="openProfileModal()" class="text-xs font-bold text-theme-accent hover:underline flex items-center gap-1">
+                            <span>+ הוספת קורס</span>
+                        </button>
+                    </div>
+                    ${appData.courses.length === 0 ? `
+                        <div class="text-center py-7 calm-subtle rounded-2xl border space-y-2">
+                            <p class="text-sm font-semibold">עדיין לא הוזנו קורסים במערכת</p>
+                            <p class="text-xs text-muted">הוסיפי את הקורסים שלך כדי לחשב ממוצע, לבנות תוכנית למידה למבחנים ולקבל סיכומי AI מותאמים.</p>
+                            <button onclick="openProfileModal()" class="mt-2 px-4 py-2 rounded-xl btn-theme-primary text-xs font-bold transition">
+                                + הוסיפי קורס ראשון
+                            </button>
+                        </div>
+                    ` : `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            ${appData.courses.map(c => `
+                                <div class="p-3.5 rounded-xl calm-subtle border flex items-center justify-between">
+                                    <div class="overflow-hidden">
+                                        <div class="flex items-center gap-2 mb-0.5">
+                                            <span class="brand-en text-[11px] font-bold px-2 py-0.5 rounded bg-sage-100 text-sage-800">${c.code}</span>
+                                            <span class="text-[11px] text-muted">${c.credits} נק״ז</span>
+                                        </div>
+                                        <div class="font-bold text-sm truncate">${c.name}</div>
+                                    </div>
+                                    <div class="text-left shrink-0 mr-2">
+                                        ${c.grade !== null
+                                            ? `<span class="px-2.5 py-1 rounded-lg bg-sage-500/15 text-theme-accent font-extrabold text-xs">ציון ${c.grade}</span>`
+                                            : `<span class="px-2.5 py-1 rounded-lg bg-slatecalm-100 text-slatecalm-700 font-semibold text-[11px]">בלמידה</span>`
+                                        }
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `}
+                </div>
+
+                <!-- Main Grid: 8 Tools + Calm AI Assistant -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <!-- 8 Tools Grid -->
+                    <div class="xl:col-span-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h2 class="text-lg font-bold">שמונת הכלים ב-StudiFlow</h2>
+                                <p class="text-xs text-muted">כל הכלים מותאמים אוטומטית לפרטים ולקורסים שתזיני</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${TOOLS.slice(1).map((tool, idx) => `
+                                <div onclick="navigateTo('${tool.id}')" class="group calm-card rounded-2xl p-5 border ${tool.accentBorder} hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-start justify-between mb-3">
+                                            <div class="w-11 h-11 rounded-2xl ${tool.accentBg} flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform">
+                                                <i data-lucide="${tool.icon}" class="w-5 h-5"></i>
+                                            </div>
+                                            <span class="brand-en text-xs font-bold text-muted group-hover:text-theme-accent transition">0${idx + 1} • ${tool.enName}</span>
+                                        </div>
+                                        <h3 class="text-base font-bold group-hover:text-theme-accent transition mb-1">${tool.name}</h3>
+                                        <p class="text-xs text-muted leading-relaxed">${tool.desc}</p>
+                                    </div>
+                                    <div class="mt-4 pt-3 border-t flex items-center justify-between text-xs font-semibold text-theme-accent" style="border-color: var(--border-calm);">
+                                        <span>כניסה לכלי</span>
+                                        <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Calm Personal AI Assistant Widget -->
+                    <div class="calm-card rounded-3xl border flex flex-col h-[580px] overflow-hidden distraction-element">
+                        <div class="p-4 text-white flex items-center justify-between" style="background: var(--banner-bg);">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center">
+                                    <i data-lucide="bot" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sm">עוזר AI אישי • StudiFlow</div>
+                                    <div class="text-[11px] text-white/85">מותאם אישית עבור ${p.fullName}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="home-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 calm-subtle">
+                            ${uiState.aiChatHistory.map(msg => `
+                                <div class="flex ${msg.role === 'user' ? 'justify-start' : 'justify-end'}">
+                                    <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${
+                                        msg.role === 'user'
+                                            ? 'btn-theme-primary rounded-tr-none'
+                                            : 'calm-card border rounded-tl-none shadow-2xs'
+                                    }">
+                                        ${msg.text}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="px-3 py-2 calm-card border-t flex gap-1.5 overflow-x-auto">
+                            <button onclick="sendQuickHomePrompt('איך לארגן למידה רגועה וממוקדת?')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full calm-subtle hover:opacity-80 text-theme-accent font-semibold transition">תכנון למידה רגוע</button>
+                            <button onclick="sendQuickHomePrompt('איך לבנות לו״ז שבועי מאוזן?')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full calm-subtle hover:opacity-80 text-theme-accent font-semibold transition">איזון שבועי</button>
+                        </div>
+
+                        <form onsubmit="handleHomeChatSubmit(event)" class="p-3 calm-card border-t flex items-center gap-2">
+                            <input id="home-chat-input" type="text" placeholder="שאלי שאלה על הלימודים או הלו״ז שלך..." class="flex-1 text-sm rounded-xl px-3.5 py-2.5 border calm-input">
+                            <button type="submit" class="p-2.5 rounded-xl btn-theme-primary transition shrink-0">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function sendQuickHomePrompt(text) {
+            const input = document.getElementById('home-chat-input');
+            if (input) {
+                input.value = text;
+                handleHomeChatSubmit(new Event('submit'));
+            }
+        }
+
+        async function handleHomeChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('home-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            uiState.aiChatHistory.push({ role: 'user', text });
+            input.value = '';
+            uiState.aiChatHistory.push({ role: 'ai', text: 'מעבד את הנתונים שלך... 🌿' });
+            renderContent();
+
+            const { gpa, earnedCredits } = calculateGPA();
+            const coursesList = appData.courses.length > 0
+                ? appData.courses.map(c => `${c.name} (${c.credits} נ"ז, ${c.grade !== null ? 'ציון ' + c.grade : 'בלמידה'})`).join(', ')
+                : 'טרם הוזנו קורסים';
+            const contextPrompt = `פרטי הסטודנט/ית: ${appData.profile.fullName}, מוסד: ${appData.profile.institution}, מסלול: ${appData.profile.degree}, ממוצע: ${gpa}, נ"ז: ${earnedCredits}/${appData.profile.totalRequiredCredits}. קורסים: ${coursesList}. שאלה: ${text}`;
+
+            const aiResponse = await callGeminiAPI(contextPrompt);
+            uiState.aiChatHistory.pop();
+
+            if (aiResponse) {
+                uiState.aiChatHistory.push({ role: 'ai', text: aiResponse });
+            } else {
+                uiState.aiChatHistory.push({
+                    role: 'ai',
+                    text: `היי ${appData.profile.fullName}, אני ממליץ לחלק את הלמידה לסשנים ממוקדים של 25 דקות עם טיימר הריכוז למעלה, ולהזין את הקורסים שלך ב-Degree Navigator כדי שאוכל לעקוב יחד איתך אחרי ההתקדמות.`
+                });
+            }
+            renderContent();
+            const box = document.getElementById('home-chat-messages');
+            if (box) box.scrollTop = box.scrollHeight;
+        }
+
+        // ------------------------------------------
+        // VIEW 1: CAMPUS SURVIVAL
+        // ------------------------------------------
+        const sw = {total:300, study:50, rest:10, plan:[], index:0, left:0, learned:0, rested:0, cycles:0, status:'idle', last:0, carry:0};
+        function swFormat(s){return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');}
+        function swPlan(){let left=sw.total*60, p=[]; while(left>0){let n=Math.min(left,sw.study*60);p.push({kind:'study',seconds:n});left-=n;if(left>0 && sw.rest>0){n=Math.min(left,sw.rest*60);p.push({kind:'rest',seconds:n});left-=n;}}return p;}
+        function swSettings(){if(sw.status!=='idle')return;let h=document.getElementById('sw-hours'),m=document.getElementById('sw-minutes'),s=document.getElementById('sw-study'),r=document.getElementById('sw-rest');if(![h,m,s,r].every(x=>x&&x.value!==''&&x.checkValidity()))return false;let t=Number(h.value)*60+Number(m.value);if(t<30||t>1440){openToast('יש לבחור זמן כולל בין 30 דקות ל-24 שעות');return false;}sw.total=t;sw.study=Number(s.value);sw.rest=Number(r.value);if(t<sw.study){openToast('משך הסשן חייב להספיק למחזור למידה אחד');return false;}return true;}
+        function swChime(){if(uiState.focusMode)return;try{let a=swAudio;if(!a)return;[523,659,784].forEach((f,i)=>{let o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.17;o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.36);});}catch(e){}}
+        let swAudio;
+        function swStart(){if(sw.status==='idle'){if(!swSettings())return;sw.plan=swPlan();sw.index=0;sw.left=sw.plan[0].seconds;}else if(sw.status!=='paused')return;try{swAudio=swAudio||new (window.AudioContext||window.webkitAudioContext)();swAudio.resume();}catch(e){}sw.status='running';sw.last=Date.now();renderContent();}
+        function swPause(){swTick();if(sw.status==='running'){sw.status='paused';renderContent();}}
+        function swReset(){if(sw.status==='running'||sw.status==='paused'){if(!confirm('לאפס את סשן הלמידה הנוכחי?'))return;}Object.assign(sw,{plan:[],index:0,left:0,learned:0,rested:0,cycles:0,status:'idle',last:0,carry:0});renderContent();}
+        function swTick(){if(sw.status!=='running')return;let now=Date.now(), elapsed=Math.max(0,Math.floor((now-sw.last)/1000));if(!elapsed)return;sw.last+=elapsed*1000;let old=Math.floor(sw.learned/3600), changed=false;while(elapsed>0&&sw.status==='running'){let phase=sw.plan[sw.index], n=Math.min(elapsed,sw.left);sw.left-=n;elapsed-=n;if(phase.kind==='study')sw.learned+=n;else sw.rested+=n;if(!sw.left){if(phase.kind==='study')sw.cycles++;sw.index++;changed=true;if(sw.index===sw.plan.length){sw.status='done';break;}sw.left=sw.plan[sw.index].seconds;}}if(changed){swChime();openToast(sw.status==='done'?'כל הכבוד! סיימת את סשן הלמידה 🌷':sw.plan[sw.index].kind==='rest'?'זמן להפסקה נעימה ☕':'חוזרים ללמוד! 📚');}if(uiState.currentTab==='study-with-me'&&document.getElementById('sw-clock')){if(sw.status==='done'){renderContent();return;}swUpdate(old<Math.floor(sw.learned/3600));}}
+        setInterval(swTick,250);
+        function swUpdate(fresh=false){let el=id=>document.getElementById(id);if(!el('sw-clock'))return;let phase=sw.plan[sw.index], isRest=phase?.kind==='rest', flowers=Math.floor(sw.learned/3600), progress=sw.learned%3600;el('sw-clock').textContent=swFormat(sw.status==='idle'?sw.study*60:sw.left);el('sw-phase').textContent=sw.status==='done'?'הסשן הסתיים!':isRest?'זמן הפסקה ☕':'זמן למידה 📚';el('sw-ring').style.setProperty('--sw-progress',`${phase?100*(1-sw.left/phase.seconds):0}%`);el('sw-count').textContent=flowers;el('sw-next').textContent=`${Math.floor(progress/60)} / 60 דקות`;el('sw-bar').style.width=100*progress/3600+'%';el('sw-learned').textContent=swFormat(sw.learned);el('sw-rested').textContent=swFormat(sw.rested);el('sw-cycles').textContent=sw.cycles;el('sw-total-progress').textContent=swFormat(sw.learned+sw.rested)+' / '+swFormat(sw.total*60);let bag=el('sw-flowers');if(bag.dataset.count!==String(flowers)){bag.dataset.count=flowers;bag.innerHTML=Array.from({length:Math.min(flowers,24)},(_,i)=>`<span class="${fresh&&i===Math.min(flowers,24)-1?'sw-bloom':''}">${['🌷','🌸','🌼','🌺'][i%4]}</span>`).join('');if(flowers>24)bag.innerHTML+='<small>+'+(flowers-24)+'</small>';}}
+        function renderStudyWithMeView(){let locked=sw.status!=='idle', dis=locked?'disabled':'';setTimeout(()=>swUpdate(),0);return `
+        <style>#sw-page input:disabled{opacity:.65} #sw-ring{--sw-progress:0%;background:conic-gradient(var(--accent-main) var(--sw-progress),var(--border-calm) 0);border-radius:50%;padding:9px;width:min(280px,75vw);aspect-ratio:1;margin:auto} .sw-bloom{animation:swBloom .9s cubic-bezier(.2,.8,.3,1) both}@keyframes swBloom{from{transform:translateY(-100px) rotate(-25deg) scale(.3);opacity:0}to{transform:translateY(0) rotate(0) scale(1);opacity:1}} @media(prefers-reduced-motion:reduce){.sw-bloom{animation:none}}</style>
+        <div id="sw-page" class="space-y-5"><div class="rounded-3xl p-6 sm:p-8 text-white shadow-lg" style="background:var(--banner-bg)"><div class="text-xs font-bold opacity-80">מרחב הלמידה האישי שלך ✨</div><h1 class="brand-en text-3xl sm:text-4xl font-extrabold mt-2" dir="ltr" style="text-align:right">Study With Me</h1><p class="mt-2 text-sm opacity-90">לומדים בקצב שלך, נחים וצומחים – פרח אחד בכל פעם.</p></div>
+        <div class="calm-card border rounded-3xl p-5"><h2 class="font-extrabold mb-3">הגדרת סשן הלמידה</h2><div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${[['sw-hours','שעות סה״כ',0,24,Math.floor(sw.total/60)],['sw-minutes','דקות נוספות',0,59,sw.total%60],['sw-study','למידה במחזור (דקות)',30,1440,sw.study],['sw-rest','הפסקה (דקות)',0,15,sw.rest]].map(([id,label,min,max,val])=>`<label class="text-xs font-bold">${label}<input id="${id}" type="number" min="${min}" max="${max}" step="1" value="${val}" ${dis} class="block w-full mt-1 p-3 rounded-xl border calm-input" onchange="if(swSettings())swUpdate()"></label>`).join('')}</div><p class="text-xs text-muted mt-3">לפחות 30 דקות למידה במחזור, עד 15 דקות הפסקה. המחזור האחרון עשוי להתקצר בהתאם לזמן שנותר.</p></div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5"><div class="lg:col-span-2 calm-card border rounded-3xl p-6 text-center"><div id="sw-phase" class="font-bold text-theme-accent mb-4">זמן למידה 📚</div><div id="sw-ring"><div class="w-full h-full rounded-full flex flex-col items-center justify-center" style="background:var(--bg-card)"><div id="sw-clock" dir="ltr" class="brand-en text-4xl sm:text-5xl font-extrabold tabular-nums">${swFormat(sw.status==='idle'?sw.study*60:sw.left)}</div><div class="text-xs text-muted mt-2">${sw.status==='paused'?'מושהה':sw.status==='done'?'כל הכבוד!':'רגע אחד בכל פעם'}</div></div></div><div class="flex flex-wrap justify-center gap-2 mt-5"><button onclick="swStart()" ${sw.status==='running'||sw.status==='done'?'disabled':''} class="btn-theme-primary disabled:opacity-40 rounded-xl px-5 py-3 font-bold">${sw.status==='paused'?'המשך':'התחלה'}</button><button onclick="swPause()" ${sw.status!=='running'?'disabled':''} class="calm-subtle border disabled:opacity-40 rounded-xl px-5 py-3 font-bold">השהיה</button><button onclick="swReset()" class="calm-subtle border rounded-xl px-5 py-3 font-bold">איפוס</button></div><p id="sw-total-progress" dir="ltr" class="text-xs text-muted mt-4"></p></div>
+        <div class="calm-card border rounded-3xl p-5 text-center"><h2 class="font-extrabold text-lg">שק הפרחים שלי</h2><div class="relative mx-auto mt-6 mb-3 w-48 h-48 flex items-end justify-center"><div id="sw-flowers" class="absolute top-0 inset-x-0 h-28 flex flex-wrap justify-center content-end text-2xl leading-none" style="z-index:1"></div><svg viewBox="0 0 180 150" class="w-44 h-40 relative" style="z-index:2" aria-label="שק פרחים"><path d="M48 42 Q90 58 132 42 L153 121 Q155 143 90 144 Q25 143 27 121Z" fill="#e7c8a8" stroke="#bf9678" stroke-width="2"/><path d="M46 43 Q90 54 134 43" fill="none" stroke="#a87859" stroke-width="6" stroke-linecap="round"/><path d="M89 49 Q63 29 64 55 Q78 69 89 49 Q110 28 118 49 Q113 67 89 49" fill="none" stroke="#a87859" stroke-width="3"/><path d="M74 95 Q90 78 106 95 Q90 119 74 95" fill="#f7e7dc"/></svg></div><div class="text-3xl font-extrabold text-theme-accent" id="sw-count">0</div><p class="text-xs text-muted mt-1">כל פרח מייצג שעת למידה אחת</p><div class="mt-5 text-xs flex justify-between"><span>לפרח הבא</span><span id="sw-next"></span></div><div class="h-2 rounded-full calm-subtle mt-2 overflow-hidden"><div id="sw-bar" class="h-full rounded-full transition-all" style="background:var(--accent-main);width:0"></div></div></div></div>
+        <div class="calm-card border rounded-3xl p-5"><h2 class="font-extrabold mb-3">${sw.status==='done'?'סיכום הסשן – כל הכבוד על ההשקעה! 🌷':'ההתקדמות שלך'}</h2><div class="grid grid-cols-3 gap-2 text-center">${[['sw-learned','למידה בפועל'],['sw-rested','הפסקות'],['sw-cycles','מחזורי למידה']].map(([id,label])=>`<div class="calm-subtle border rounded-xl p-3"><div id="${id}" dir="ltr" class="font-extrabold text-sm sm:text-lg"></div><div class="text-xs text-muted">${label}</div></div>`).join('')}</div>${sw.status==='done'?`<p class="text-theme-accent font-bold mt-4">אספת ${Math.floor(sw.learned/3600)} פרחים! כל דקה של למידה היא צעד קדימה.</p>`:''}</div></div>`;}
+
+        // ------------------------------------------
+        // VIEW 2: STUDY RESCUE
+        // ------------------------------------------
+        function renderStudyRescueView() {
+            const hasCourses = appData.courses.length > 0;
+            if (!uiState.rescueSelectedCourse && hasCourses) {
+                const learning = appData.courses.find(c => c.grade === null) || appData.courses[0];
+                uiState.rescueSelectedCourse = learning.name;
+            }
+            const m = String(Math.floor(uiState.timerSeconds / 60)).padStart(2, '0');
+            const s = String(uiState.timerSeconds % 60).padStart(2, '0');
+
+            return `
+                <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="brand-en text-xs font-bold uppercase tracking-wider text-theme-accent">02 • Study Rescue</span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold">הצלה רגועה לפני מבחן</h1>
+                        <p class="text-muted text-sm mt-1">בחרי או הקלידי שם קורס וקבלי תוכנית פעולה מאורגנת לפי ימים</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="space-y-6">
+                        <div class="calm-card rounded-2xl p-5 border shadow-2xs">
+                            <h3 class="font-bold mb-4 flex items-center gap-2">
+                                <i data-lucide="calendar-check" class="w-4 h-4 text-theme-accent"></i>
+                                <span>הגדרת תוכנית למידה</span>
+                            </h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">שם הקורס למבחן</label>
+                                    ${hasCourses ? `
+                                        <select id="rescue-exam-select" onchange="uiState.rescueSelectedCourse = this.value;" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                                            ${appData.courses.map(c => `<option value="${c.name}" ${uiState.rescueSelectedCourse === c.name ? 'selected' : ''}>${c.name}</option>`).join('')}
+                                        </select>
+                                    ` : `
+                                        <input id="rescue-exam-select" type="text" value="${uiState.rescueSelectedCourse}" placeholder="הקלידי שם קורס (או הוסיפי בכרטיס הסטודנט)" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                                    `}
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">ימים שנותרו עד המבחן</label>
+                                    <input id="rescue-days-input" type="number" min="1" max="14" value="${uiState.rescueDays}" class="w-full px-3.5 py-2 text-sm rounded-xl border calm-input">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">נושאים מרכזיים למיקוד</label>
+                                    <textarea id="rescue-topics-input" rows="3" class="w-full px-3.5 py-2 text-sm rounded-xl border calm-input">${uiState.rescueTopics}</textarea>
+                                </div>
+                                <button onclick="generateRescueSchedule()" class="w-full py-2.5 rounded-xl btn-theme-primary font-bold text-sm transition">
+                                    בנה תוכנית יומית רגועה
+                                </button>
+                            </div>
+                        </div>
+
+                        </div>
+
+                    <!-- Day-by-day Plan -->
+                    <div class="lg:col-span-2 calm-card rounded-2xl p-6 border shadow-2xs">
+                        ${uiState.rescuePlan.length === 0 ? `
+                            <div class="h-full min-h-[300px] flex flex-col items-center justify-center text-center p-6 calm-subtle rounded-2xl border space-y-2">
+                                <i data-lucide="life-buoy" class="w-10 h-10 text-theme-accent"></i>
+                                <h3 class="text-lg font-extrabold">עדיין לא נבנתה תוכנית למידה</h3>
+                                <p class="text-xs text-muted max-w-md">הזיני מימין את שם הקורס, מספר הימים שנותרו עד המבחן והנושאים המרכזיים, ולחצי על "בנה תוכנית יומית רגועה".</p>
+                            </div>
+                        ` : `
+                            <div class="flex items-center justify-between mb-5">
+                                <div>
+                                    <h3 class="text-lg font-bold">תוכנית הכנה: ${uiState.rescueSelectedCourse}</h3>
+                                    <p class="text-xs text-muted">סמני כל יום שסיימת כדי לשמור על תחושת שליטה ורוגע</p>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-sage-100 text-sage-800">
+                                    ${uiState.rescuePlan.filter(d => d.done).length} / ${uiState.rescuePlan.length} ימים הושלמו
+                                </span>
+                            </div>
+
+                            <div class="space-y-3.5">
+                                ${uiState.rescuePlan.map((item, idx) => `
+                                    <div class="p-4 rounded-2xl border transition ${item.done ? 'bg-sage-50/60 border-sage-300' : 'calm-subtle'}">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <div class="flex items-center gap-3">
+                                                <input type="checkbox" ${item.done ? 'checked' : ''} onchange="uiState.rescuePlan[${idx}].done = !uiState.rescuePlan[${idx}].done; renderContent();" class="w-5 h-5 rounded accent-indigo-600 cursor-pointer">
+                                                <div>
+                                                    <span class="text-xs font-bold text-theme-accent">${item.day}</span>
+                                                    <h4 class="font-bold ${item.done ? 'line-through text-muted' : ''}">${item.focus}</h4>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs px-2.5 py-1 rounded-full ${item.done ? 'bg-sage-200 text-sage-900 font-bold' : 'calm-card border text-muted'}">
+                                                ${item.done ? 'הושלם ✓' : 'מתוכנן'}
+                                            </span>
+                                        </div>
+                                        <ul class="mr-8 space-y-1 text-xs text-muted list-disc">
+                                            ${item.tasks.map(t => `<li>${t}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateRescueSchedule() {
+            const examInput = document.getElementById('rescue-exam-select');
+            const exam = (examInput ? examInput.value : '').trim();
+            if (!exam) return openToast('אנא הזיני שם קורס לתוכנית הלמידה');
+
+            const days = Math.min(14, Math.max(1, parseInt(document.getElementById('rescue-days-input').value) || 4));
+            const topicsRaw = document.getElementById('rescue-topics-input').value.trim();
+            const topicList = topicsRaw.split(',').map(t => t.trim()).filter(Boolean);
+
+            uiState.rescueSelectedCourse = exam;
+            uiState.rescueDays = days;
+            uiState.rescueTopics = topicsRaw;
+
+            const newPlan = [];
+            for (let i = 1; i <= days; i++) {
+                const topic = topicList[(i - 1) % topicList.length] || 'חזרה על נושאי הליבה';
+                newPlan.push({
+                    day: i === days ? `יום ${i} (יום לפני המבחן)` : `יום ${i}`,
+                    focus: i === days ? 'חזרה קלילה ואיפוס מנטלי' : `מיקוד רגוע: ${topic}`,
+                    tasks: i === days
+                        ? ['מעבר על דף נוסחאות וטעויות נפוצות', 'פתרון 2 שאלות חימום בלבד', 'סיום למידה מוקדם ושינה טובה']
+                        : [`סיכום ממוקד בנושא ${topic}`, 'פתרון 4-5 שאלות ממבחני עבר', 'הפסקה יזומה כל 25 דקות'],
+                    done: false
+                });
+            }
+            uiState.rescuePlan = newPlan;
+            renderContent();
+            openToast(`נוצרה תוכנית למידה ל-${days} ימים עבור ${exam}`);
+        }
+
+        // ------------------------------------------
+        // VIEW 3: DEGREE NAVIGATOR
+        // ------------------------------------------
+        function renderDegreeNavigatorView() {
+            const { gpa, earnedCredits } = calculateGPA();
+            const inProgressCredits = appData.courses.filter(c => c.grade === null).reduce((s, c) => s + c.credits, 0);
+            const totalReq = appData.profile.totalRequiredCredits || 120;
+            const pct = Math.min(100, Math.round((earnedCredits / totalReq) * 100));
+
+            return `
+                <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="brand-en text-xs font-bold uppercase tracking-wider text-theme-accent">03 • Degree Navigator</span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold">נווט התואר של ${appData.profile.fullName}</h1>
+                        <p class="text-muted text-sm mt-1">מסונכרן בזמן אמת עם רשימת הקורסים האישית שלך</p>
+                    </div>
+                    <button onclick="openProfileModal()" class="px-4 py-2 rounded-xl btn-theme-primary font-bold text-xs transition self-start">
+                        עריכת פרטי התואר
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="calm-card rounded-2xl p-5 border shadow-2xs">
+                        <div class="text-xs font-semibold text-muted mb-1">ממוצע תואר משוקלל</div>
+                        <div class="text-3xl font-extrabold text-theme-accent">${gpa}</div>
+                        <div class="text-xs text-muted mt-1">מחושב לפי ${appData.courses.filter(c => c.grade !== null).length} קורסים עם ציון</div>
+                    </div>
+                    <div class="calm-card rounded-2xl p-5 border shadow-2xs">
+                        <div class="text-xs font-semibold text-muted mb-1">נקודות זכות שהושלמו</div>
+                        <div class="text-3xl font-extrabold">${earnedCredits} <span class="text-base font-normal text-muted">/ ${totalReq}</span></div>
+                        <div class="w-full calm-subtle rounded-full h-2 mt-2">
+                            <div class="btn-theme-primary h-2 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                    <div class="calm-card rounded-2xl p-5 border shadow-2xs">
+                        <div class="text-xs font-semibold text-muted mb-1">נק״ז בלמידה כעת</div>
+                        <div class="text-3xl font-extrabold text-slatecalm-600">${inProgressCredits}</div>
+                        <div class="text-xs text-muted mt-1">נותרו ${Math.max(0, totalReq - earnedCredits - inProgressCredits)} נק״ז לסיום התואר</div>
+                    </div>
+                </div>
+
+                <!-- Quick Add Course Form -->
+                <div class="calm-card rounded-2xl p-5 border shadow-2xs mb-6">
+                    <h3 class="font-bold text-sm mb-3">הוספת קורס חדש לגיליון התואר</h3>
+                    <form onsubmit="addCourseDirect(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                        <input id="nav-c-name" type="text" required placeholder="שם הקורס" class="sm:col-span-2 px-3.5 py-2 text-sm rounded-xl border calm-input">
+                        <input id="nav-c-credits" type="number" step="0.5" min="1" max="12" required placeholder="נק״ז" class="px-3.5 py-2 text-sm rounded-xl border calm-input">
+                        <input id="nav-c-grade" type="number" min="0" max="100" placeholder="ציון (ריק אם בלמידה)" class="px-3.5 py-2 text-sm rounded-xl border calm-input">
+                        <button type="submit" class="py-2 px-4 rounded-xl btn-theme-primary font-bold text-sm transition">
+                            + הוסף קורס
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Courses Table -->
+                <div class="calm-card rounded-2xl border shadow-2xs overflow-hidden">
+                    ${appData.courses.length === 0 ? `
+                        <div class="text-center py-10 px-4 text-sm text-muted">
+                            טרם הוזנו קורסים לגיליון התואר. הוסיפי קורס למעלה כדי להתחיל לעקוב אחר הממוצע ונקודות הזכות.
+                        </div>
+                    ` : `
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right border-collapse">
+                                <thead>
+                                    <tr class="calm-subtle border-b text-xs font-bold text-muted">
+                                        <th class="py-3.5 px-4">קוד</th>
+                                        <th class="py-3.5 px-4">שם הקורס</th>
+                                        <th class="py-3.5 px-4">נק״ז</th>
+                                        <th class="py-3.5 px-4">ציון</th>
+                                        <th class="py-3.5 px-4">סטטוס</th>
+                                        <th class="py-3.5 px-4">הסרה</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y" style="border-color: var(--border-calm);">
+                                    ${appData.courses.map(c => `
+                                        <tr class="text-sm hover:opacity-90">
+                                            <td class="py-3.5 px-4 brand-en font-semibold text-xs text-muted">${c.code}</td>
+                                            <td class="py-3.5 px-4 font-bold">${c.name}</td>
+                                            <td class="py-3.5 px-4 font-semibold">${c.credits}</td>
+                                            <td class="py-3.5 px-4">
+                                                ${c.grade !== null
+                                                    ? `<span class="font-extrabold text-theme-accent">${c.grade}</span>`
+                                                    : `<input type="number" min="0" max="100" placeholder="הזן ציון" onchange="updateCourseGrade(${c.id}, this.value)" class="w-24 px-2 py-1 text-xs rounded-lg border calm-input">`
+                                                }
+                                            </td>
+                                            <td class="py-3.5 px-4">
+                                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${c.grade !== null ? 'bg-sage-100 text-sage-800' : 'bg-slatecalm-100 text-slatecalm-700'}">
+                                                    ${c.grade !== null ? 'הושלם' : 'בלמידה'}
+                                                </span>
+                                            </td>
+                                            <td class="py-3.5 px-4">
+                                                <button onclick="deleteCourseDirect(${c.id})" class="text-muted hover:text-rose-600 transition">
+                                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function addCourseDirect(e) {
+            e.preventDefault();
+            const name = document.getElementById('nav-c-name').value.trim();
+            const credits = parseFloat(document.getElementById('nav-c-credits').value);
+            const gVal = document.getElementById('nav-c-grade').value;
+            const grade = gVal !== '' ? parseInt(gVal) : null;
+
+            appData.courses.push({
+                id: Date.now(),
+                code: 'CRS' + Math.floor(100 + Math.random() * 899),
+                name,
+                credits,
+                grade,
+                status: grade !== null ? 'הושלם' : 'בלמידה',
+                prereq: 'ללא',
+                examDate: 'סמסטר נוכחי'
+            });
+            persistAppData();
+            renderSidebarStudentCard();
+            renderContent();
+            openToast(`הקורס "${name}" נוסף והממוצע עודכן!`);
+        }
+
+        function updateCourseGrade(id, val) {
+            const num = parseInt(val);
+            if (isNaN(num) || num < 0 || num > 100) return;
+            const c = appData.courses.find(x => x.id === id);
+            if (c) {
+                c.grade = num;
+                c.status = 'הושלם';
+                persistAppData();
+                renderContent();
+                openToast(`עודכן ציון ${num} בקורס ${c.name}`);
+            }
+        }
+
+        function deleteCourseDirect(id) {
+            appData.courses = appData.courses.filter(c => c.id !== id);
+            persistAppData();
+            renderSidebarStudentCard();
+            renderContent();
+            openToast('הקורס הוסר');
+        }
+
+        // ------------------------------------------
+        // VIEW 4: STUDYMATCH
+        // ------------------------------------------
+        function renderStudyMatchView() {
+            const studentCourseNames = ['הכל', ...new Set([...appData.courses.map(c => c.name), ...uiState.peers.map(p => p.course)])];
+            const styles = ['הכל', 'ספרייה ושקט', 'דיונים ולוח מחיק', 'זום אונליין'];
+
+            const filteredPeers = uiState.peers.filter(p => {
+                const matchC = uiState.matchCourseFilter === 'הכל' || p.course === uiState.matchCourseFilter;
+                const matchS = uiState.matchStyleFilter === 'הכל' || p.style === uiState.matchStyleFilter;
+                return matchC && matchS;
+            });
+
+            return `
+                <div class="mb-6">
+                    <span class="brand-en text-xs font-bold uppercase tracking-wider text-theme-accent">04 • StudyMatch</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold">שותפים ללמידה</h1>
+                    <p class="text-muted text-sm mt-1">מצאי פרטנרים ללמידה שקטה וממוקדת לפי הקורסים והעדפות הלמידה שלך</p>
+                </div>
+
+                <div class="calm-card rounded-2xl p-4 border shadow-2xs mb-6 flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1">
+                        <label class="block text-xs font-bold mb-1">סינון לפי קורס</label>
+                        <select onchange="uiState.matchCourseFilter = this.value; renderContent();" class="w-full px-3.5 py-2 text-sm rounded-xl border calm-input">
+                            ${studentCourseNames.map(c => `<option value="${c}" ${uiState.matchCourseFilter === c ? 'selected' : ''}>${c}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-xs font-bold mb-1">אווירת למידה מועדפת</label>
+                        <select onchange="uiState.matchStyleFilter = this.value; renderContent();" class="w-full px-3.5 py-2 text-sm rounded-xl border calm-input">
+                            ${styles.map(s => `<option value="${s}" ${uiState.matchStyleFilter === s ? 'selected' : ''}>${s}</option>`).join('')}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    ${filteredPeers.map(peer => `
+                        <div class="calm-card rounded-2xl p-6 border shadow-2xs flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-2xl btn-theme-primary font-bold flex items-center justify-center text-sm">
+                                            ${peer.name.split(' ').map(n => n[0]).join('')}
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-base">${peer.name}</h3>
+                                            <p class="text-xs text-muted">${peer.year} • ${peer.course}</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-extrabold">
+                                        ${peer.matchScore}% התאמה
+                                    </span>
+                                </div>
+                                <p class="text-sm text-muted mb-4 leading-relaxed">"${peer.bio}"</p>
+                                <div class="flex flex-wrap gap-2 mb-5">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sage-50 text-sage-800 text-xs font-medium">
+                                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i> ${peer.style}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg calm-subtle border text-xs font-medium">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${peer.availability}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <button onclick="peerToggle(${peer.id})" class="w-full py-2.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 ${
+                                peer.requested
+                                    ? 'bg-sage-100 text-sage-800 border border-sage-300'
+                                    : 'btn-theme-primary'
+                            }">
+                                <i data-lucide="${peer.requested ? 'check' : 'user-plus'}" class="w-4 h-4"></i>
+                                <span>${peer.requested ? 'בקשת למידה נשלחה' : 'שלח בקשה ללמידה משותפת'}</span>
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function peerToggle(id) {
+            const p = uiState.peers.find(x => x.id === id);
+            if (!p) return;
+            p.requested = !p.requested;
+            renderContent();
+            openToast(p.requested ? `בקשת למידה נשלחה ל-${p.name}!` : 'הבקשה בוטלה');
+        }
+
+        // ------------------------------------------
+        // VIEW 5: STUDENT BALANCE
+        // ------------------------------------------
+        function renderStudentBalanceView() {
+            const { studies, work, personal } = uiState.balanceHours;
+            const total = studies + work + personal || 1;
+            const pStudies = Math.round((studies / total) * 100);
+            const pWork = Math.round((work / total) * 100);
+            const pPersonal = 100 - pStudies - pWork;
+            const isOverloaded = (studies + work) > 54;
+
+            return `
+                <div class="mb-6">
+                    <span class="brand-en text-xs font-bold uppercase tracking-wider text-theme-accent">05 • Student Balance</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold">איזון וניהול זמן</h1>
+                    <p class="text-muted text-sm mt-1">שמירה על קצב למידה בריא ואיזון בין לימודים, עבודה ומנוחה</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="calm-card rounded-2xl p-6 border shadow-2xs space-y-5">
+                        <h3 class="font-bold">חלוקת שעות שבועית</h3>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-theme-accent">לימודים והרצאות</span>
+                                <span>${studies} שעות (${pStudies}%)</span>
+                            </div>
+                            <input type="range" min="5" max="50" value="${studies}" oninput="uiState.balanceHours.studies = parseInt(this.value); renderContent();" class="w-full accent-indigo-600">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-slatecalm-600">עבודה ומשמרות</span>
+                                <span>${work} שעות (${pWork}%)</span>
+                            </div>
+                            <input type="range" min="0" max="40" value="${work}" oninput="uiState.balanceHours.work = parseInt(this.value); renderContent();" class="w-full accent-teal-600">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-amber-700">מנוחה, ספורט וחיים אישיים</span>
+                                <span>${personal} שעות (${pPersonal}%)</span>
+                            </div>
+                            <input type="range" min="5" max="40" value="${personal}" oninput="uiState.balanceHours.personal = parseInt(this.value); renderContent();" class="w-full accent-amber-600">
+                        </div>
+
+                        <div class="w-full h-3.5 rounded-full overflow-hidden flex calm-subtle">
+                            <div class="bg-indigo-500 transition-all" style="width: ${pStudies}%"></div>
+                            <div class="bg-teal-500 transition-all" style="width: ${pWork}%"></div>
+                            <div class="bg-amber-400 transition-all" style="width: ${pPersonal}%"></div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl text-xs leading-relaxed ${isOverloaded ? 'bg-amber-50 text-amber-900 border border-amber-200' : 'bg-sage-50 text-sage-900 border border-sage-200'}">
+                            <strong>${isOverloaded ? '🌿 המלצה להורדת עומס:' : '✨ איזון מצוין:'}</strong>
+                            ${isOverloaded
+                                ? `שילוב של ${studies + work} שעות לימודים ועבודה עלול להקשות על הריכוז. נסי לפנות עוד שעתיים למנוחה.`
+                                : `חלוקת הזמן שלך מאוזנת ותומכת בריכוז ובבריאות הנפשית לאורך הסמסטר.`}
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 calm-card rounded-2xl p-6 border shadow-2xs">
+                        <h3 class="font-bold mb-4">תבנית מערכת שבועית מאוזנת</h3>
+                        <div class="space-y-3">
+                            ${uiState.scheduleBlocks.map(b => `
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 p-3.5 rounded-xl calm-subtle border items-center">
+                                    <div class="font-extrabold text-sm">יום ${b.day}</div>
+                                    <div class="text-xs px-2.5 py-1.5 rounded-lg bg-sage-100 text-sage-900 font-medium">${b.studies}</div>
+                                    <div class="text-xs px-2.5 py-1.5 rounded-lg bg-slatecalm-100 text-slatecalm-800 font-medium">${b.work}</div>
+                                    <div class="text-xs px-2.5 py-1.5 rounded-lg bg-amber-100/80 text-amber-900 font-medium">${b.personal}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ------------------------------------------
+        // VIEW 6: EXPLAIN IT
+        // ------------------------------------------
+        function renderExplainItView() {
+            const hasCourses = appData.courses.length > 0;
+            if (!uiState.explainCourse && hasCourses) uiState.explainCourse = appData.courses[0].name;
+
+            const levels = ['פשוט ואינטואיטיבי', 'אקדמי מעמיק', 'אנלוגיה מהחיים'];
+            const res = uiState.explainResult;
+
+            return `
+                <div class="mb-6">
+                    <span class="brand-en text-xs font-bold uppercase tracking-wider text-theme-accent">06 • Explain It</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold">הסבר ותרגול חכם</h1>
+                    <p class="text-muted text-sm mt-1">הקלידי כל נושא או מושג וקבלי הסבר רגוע, ברור ושאלת תרגול מותאמת</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 calm-card rounded-2xl p-6 border shadow-2xs space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold mb-1.5">קורס קשור</label>
+                            ${hasCourses ? `
+                                <select onchange="uiState.explainCourse = this.value;" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                                    ${appData.courses.map(c => `<option value="${c.name}" ${uiState.explainCourse === c.name ? 'selected' : ''}>${c.name}</option>`).join('')}
+                                </select>
+                            ` : `
+                                <input type="text" value="${uiState.explainCourse}" oninput="uiState.explainCourse = this.value;" placeholder="שם הקורס (לדוגמה: כלכלה, פיזיקה, תכנות)" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                            `}
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1.5">נושא או מושג להסבר *</label>
+                            <textarea id="explain-topic-input" rows="3" placeholder="הקלידי נושא מתוך ההרצאה (לדוגמה: שיווי משקל בשוק, חוק אוהם, רגרסיה לינארית...)" class="w-full p-3.5 text-sm rounded-xl border calm-input">${uiState.explainTopic}</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1.5">סגנון ההסבר</label>
+                            <div class="grid grid-cols-1 gap-2">
+                                ${levels.map(lvl => `
+                                    <button type="button" onclick="uiState.explainLevel = '${lvl}'; renderContent();" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-right border transition flex items-center justify-between ${
+                                        uiState.explainLevel === lvl
+                                            ? 'bg-sage-100 border-indigo-500 text-sage-900'
+                                            : 'calm-subtle'
+                                    }">
+                                        <span>${lvl}</span>
+                                        ${uiState.explainLevel === lvl ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-theme-accent"></i>' : ''}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <button id="explain-submit-btn" onclick="generateSmartExplanation()" class="w-full py-3 rounded-xl btn-theme-primary font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>הסבר לי וצור שאלת תרגול</span>
+                        </button>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-5">
+                        ${!res ? `
+                            <div class="calm-card rounded-2xl p-8 border shadow-2xs h-full min-h-[300px] flex flex-col items-center justify-center text-center space-y-2">
+                                <i data-lucide="sparkles" class="w-10 h-10 text-theme-accent"></i>
+                                <h3 class="text-lg font-extrabold">מוכנה להסבר מותאם אישית?</h3>
+                                <p class="text-xs text-muted max-w-md">הזיני מימין נושא או מושג מתוך הלימודים שלך ולחצי על "הסבר לי וצור שאלת תרגול".</p>
+                            </div>
+                        ` : `
+                            <div class="calm-card rounded-2xl p-6 border shadow-2xs">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-bold">${res.course || 'לימודים'} • ${res.level}</span>
+                                </div>
+                                <h3 class="text-lg font-extrabold mb-3">${res.title}</h3>
+                                <div class="text-sm text-muted leading-relaxed">${res.body}</div>
+                            </div>
+
+                            <div class="rounded-2xl p-6 text-white shadow-md" style="background: var(--sidebar-bg);">
+                                <div class="flex items-center gap-2 text-indigo-200 text-xs font-bold mb-2">
+                                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                                    <span>בדיקת הבנה מהירה</span>
+                                </div>
+                                <h4 class="font-bold text-base mb-4">${res.question}</h4>
+                                <div class="space-y-2.5">
+                                    ${res.options.map((opt, idx) => {
+                                        let btnStyle = 'bg-white/10 hover:bg-white/15 border-white/15 text-stone-100';
+                                        if (uiState.quizAnswered !== null) {
+                                            if (idx === res.correctIndex) btnStyle = 'bg-teal-500/40 border-teal-300 text-white font-bold';
+                                            else if (idx === uiState.quizAnswered) btnStyle = 'bg-rose-500/30 border-rose-300 text-rose-100';
+                                        }
+                                        return `
+                                            <button onclick="uiState.quizAnswered = ${idx}; renderContent();" class="w-full text-right p-3.5 rounded-xl border text-xs sm:text-sm transition ${btnStyle}">
+                                                ${opt}
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function generateSmartExplanation() {
+            const topic = document.getElementById('explain-topic-input').value.trim();
+            if (!topic) return openToast('אנא הקלידי נושא להסבר');
+            uiState.explainTopic = topic;
+            uiState.quizAnswered = null;
+            const btn = document.getElementById('explain-submit-btn');
+            btn.innerHTML = '<span>מנסח הסבר ברור... 🌿</span>';
+
+            const aiText = await callGeminiAPI(`בקורס "${uiState.explainCourse || 'אקדמיה'}", הסבר את הנושא "${topic}" ברמת "${uiState.explainLevel}" בעברית בהירה ורגועה.`);
+            uiState.explainResult = {
+                title: topic,
+                course: uiState.explainCourse || appData.profile.degree || 'לימודים',
+                level: uiState.explainLevel,
+                body: aiText
+                    ? aiText.replace(/\n/g, '<br>')
+                    : `הנושא "${topic}" מתמקד בהבנת המנגנון המרכזי ופירוק הבעיה לשלבים פשוטים וברורים שניתן ליישם בתרגילים ובמבחן.`,
+                question: `מהו הדגש המרכזי כשניגשים לשאלה בנושא "${topic}"?`,
+                options: [
+                    'זיהוי הנתונים המרכזיים והבנת הקשר הלוגי ביניהם לפני החישוב',
+                    'דילוג על הגדרות הבסיס',
+                    'שינון ללא הבנת המשמעות'
+                ],
+                correctIndex: 0
+            };
+            renderContent();
+            openToast('ההסבר המותאם מוכן!');
+        }
+
+        // ------------------------------------------
+        // VIEW 7: GROUPWORK
+        // ------------------------------------------
+        function renderGroupWorkView() {
+            const cols = [
+                { key: 'todo', title: 'לביצוע (To Do)' },
+                { key: 'doing', title: 'בתהליך (In Progress)' },
+                { key: 'done', title: 'הושלם (Done)' }
+            ];
+            const total = appData.groupTasks.length;
+            const done = appData.groupTasks.filter(t => t.status === 'done').length;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+            return `
+                <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="brand-en text-xs font-bold uppercase tracking-wider text-theme-accent">07 • GroupWork</span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold">עבודות קבוצתיות</h1>
+                        <p class="text-muted text-sm mt-1">חלוקת משימות ברורה ושקטה לצוות הפרויקט</p>
+                    </div>
+                    <div class="calm-card px-4 py-3 rounded-2xl border min-w-[200px]">
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span>התקדמות צוותית</span>
+                            <span class="text-theme-accent">${pct}%</span>
+                        </div>
+                        <div class="w-full calm-subtle h-2 rounded-full">
+                            <div class="btn-theme-primary h-2 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <form onsubmit="addGroupTask(event)" class="calm-card p-4 rounded-2xl border mb-6 flex flex-col sm:flex-row gap-3">
+                    <input id="gw-title" type="text" required placeholder="תיאור משימה חדשה לעבודה הקבוצתית..." class="flex-1 px-3.5 py-2 text-sm rounded-xl border calm-input">
+                    <input id="gw-member" type="text" required value="${appData.profile.fullName}" placeholder="שם האחראי/ת" class="sm:w-48 px-3.5 py-2 text-sm rounded-xl border calm-input">
+                    <button type="submit" class="px-5 py-2 rounded-xl btn-theme-primary font-bold text-sm transition">
+                        + הוסף משימה
+                    </button>
+                </form>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    ${cols.map(col => {
+                        const tasks = appData.groupTasks.filter(t => t.status === col.key);
+                        return `
+                            <div class="calm-subtle rounded-2xl p-4 border">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="font-bold text-sm">${col.title}</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold calm-card border">${tasks.length}</span>
+                                </div>
+                                <div class="space-y-3">
+                                    ${tasks.length === 0 ? `<div class="text-center py-6 text-xs text-muted">אין משימות בעמודה זו</div>` : tasks.map(t => `
+                                        <div class="calm-card rounded-xl p-4 border shadow-2xs">
+                                            <div class="text-sm font-bold mb-2">${t.title}</div>
+                                            <div class="flex items-center justify-between text-xs text-muted mb-3">
+                                                <span class="px-2 py-0.5 rounded bg-sage-100 text-sage-800 font-semibold">${t.assignee}</span>
+                                                <span>${t.due}</span>
+                                            </div>
+                                            <div class="flex items-center justify-between pt-2 border-t text-[11px] font-semibold" style="border-color: var(--border-calm);">
+                                                ${col.key !== 'todo' ? `<button onclick="moveGroupTask(${t.id}, 'prev')" class="text-muted hover:text-theme-accent">→ הקודם</button>` : '<span></span>'}
+                                                ${col.key !== 'done' ? `<button onclick="moveGroupTask(${t.id}, 'next')" class="text-theme-accent hover:underline">קדם שלב ←</button>` : '<span class="text-teal-600">הושלם ✓</span>'}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function addGroupTask(e) {
+            e.preventDefault();
+            const title = document.getElementById('gw-title').value.trim();
+            const assignee = document.getElementById('gw-member').value.trim() || appData.profile.fullName;
+            appData.groupTasks.push({ id: Date.now(), title, assignee, status: 'todo', due: 'השבוע' });
+            persistAppData();
+            renderContent();
+            openToast('המשימה נוספה ללוח');
+        }
+
+        function moveGroupTask(id, dir) {
+            const order = ['todo', 'doing', 'done'];
+            const t = appData.groupTasks.find(x => x.id === id);
+            if (!t) return;
+            const i = order.indexOf(t.status);
+            if (dir === 'next' && i < 2) t.status = order[i + 1];
+            if (dir === 'prev' && i > 0) t.status = order[i - 1];
+            persistAppData();
+            renderContent();
+        }
+
+        // ------------------------------------------
+        // VIEW 8: STUDENT MONEY
+        // ------------------------------------------
+        function renderStudentMoneyView() {
+            const totalExp = appData.expenses.reduce((s, e) => s + e.amount, 0);
+            const balance = appData.monthlyIncome - totalExp;
+            const savPct = Math.min(100, Math.round((appData.savingsGoal.current / (appData.savingsGoal.target || 1)) * 100));
+
+            return `
+                <div class="mb-6">
+                    <span class="brand-en text-xs font-bold uppercase tracking-wider text-theme-accent">08 • Student Money</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold">תקציב סטודנט</h1>
+                    <p class="text-muted text-sm mt-1">ניהול שקט וברור של הכנסות, הוצאות וחיסכון חודשי</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="calm-card rounded-2xl p-5 border shadow-2xs">
+                        <div class="text-xs font-semibold text-muted mb-1">הכנסה חודשית</div>
+                        <div class="flex items-center justify-between gap-2">
+                            <input type="number" min="0" value="${appData.monthlyIncome}" onchange="appData.monthlyIncome = Math.max(0, parseInt(this.value) || 0); persistAppData(); renderContent();" class="text-xl font-extrabold w-32 px-2.5 py-1 rounded-xl border calm-input">
+                            <span class="text-xs text-muted">₪ / חודש</span>
+                        </div>
+                    </div>
+                    <div class="calm-card rounded-2xl p-5 border shadow-2xs">
+                        <div class="text-xs font-semibold text-muted mb-1">סך הוצאות החודש</div>
+                        <div class="text-2xl font-extrabold text-slatecalm-600">₪${totalExp.toLocaleString()}</div>
+                    </div>
+                    <div class="calm-card rounded-2xl p-5 border shadow-2xs">
+                        <div class="text-xs font-semibold text-muted mb-1">יתרה פנויה</div>
+                        <div class="text-2xl font-extrabold ${balance >= 0 ? 'text-theme-accent' : 'text-rose-600'}">₪${balance.toLocaleString()}</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="space-y-6">
+                        <div class="calm-card rounded-2xl p-5 border shadow-2xs">
+                            <h3 class="font-bold mb-3">רישום הוצאה</h3>
+                            <form onsubmit="addExpense(event)" class="space-y-3">
+                                <input id="exp-title" type="text" required placeholder="תיאור ההוצאה" class="w-full px-3.5 py-2 text-sm rounded-xl border calm-input">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <select id="exp-cat" class="px-3 py-2 text-sm rounded-xl border calm-input">
+                                        <option value="אוכל">אוכל</option>
+                                        <option value="דיור">דיור</option>
+                                        <option value="תחבורה">תחבורה</option>
+                                        <option value="לימודים">לימודים</option>
+                                        <option value="פנאי">פנאי</option>
+                                    </select>
+                                    <input id="exp-amount" type="number" min="1" required placeholder="סכום (₪)" class="px-3 py-2 text-sm rounded-xl border calm-input">
+                                </div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl btn-theme-primary font-bold text-sm transition">
+                                    + הוסף הוצאה
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="rounded-2xl p-5 text-white shadow-md" style="background: var(--sidebar-bg);">
+                            <div class="text-xs font-bold text-indigo-200 mb-1">יעד חיסכון</div>
+                            <h4 class="font-bold text-base mb-1">${appData.savingsGoal.name}</h4>
+                            <div class="text-xs text-indigo-100 mb-3">₪${appData.savingsGoal.current.toLocaleString()} מתוך ₪${appData.savingsGoal.target.toLocaleString()} (${savPct}%)</div>
+                            <div class="w-full bg-black/25 h-2.5 rounded-full mb-4">
+                                <div class="bg-teal-300 h-2.5 rounded-full" style="width: ${savPct}%"></div>
+                            </div>
+                            <button onclick="appData.savingsGoal.current += 200; persistAppData(); renderContent(); openToast('₪200 נוספו לחיסכון!');" class="w-full py-2 rounded-xl bg-white text-indigo-950 hover:bg-indigo-50 font-bold text-xs transition">
+                                + הפקד ₪200 לחיסכון
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 calm-card rounded-2xl p-6 border shadow-2xs">
+                        <h3 class="font-bold mb-4">פירוט הוצאות החודש</h3>
+                        ${appData.expenses.length === 0 ? `
+                            <div class="text-center py-10 text-sm text-muted calm-subtle rounded-2xl border">
+                                טרם נרשמו הוצאות החודש. הזיני הכנסה והוצאות מימין למעקב שקט וברור.
+                            </div>
+                        ` : `
+                            <div class="divide-y" style="border-color: var(--border-calm);">
+                                ${appData.expenses.map(exp => `
+                                    <div class="py-3 flex items-center justify-between text-sm">
+                                        <div class="flex items-center gap-3">
+                                            <span class="px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800 text-xs font-semibold">${exp.category}</span>
+                                            <div>
+                                                <div class="font-bold">${exp.title}</div>
+                                                <div class="text-xs text-muted">${exp.date}</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <span class="font-extrabold">₪${exp.amount.toLocaleString()}</span>
+                                            <button onclick="appData.expenses = appData.expenses.filter(x => x.id !== ${exp.id}); persistAppData(); renderContent();" class="text-muted hover:text-rose-600">
+                                                <i data-lucide="x" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function addExpense(e) {
+            e.preventDefault();
+            const title = document.getElementById('exp-title').value.trim();
+            const category = document.getElementById('exp-cat').value;
+            const amount = parseInt(document.getElementById('exp-amount').value);
+            appData.expenses.unshift({ id: Date.now(), title, category, amount, date: 'היום' });
+            persistAppData();
+            renderContent();
+            openToast(`ההוצאה "${title}" נרשמה`);
+        }
+
+        // ==========================================
+        // 9. BOOTSTRAP
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            let hasActiveSession = false;
+            try { hasActiveSession = sessionStorage.getItem(ACTIVE_SESSION_KEY) === '1'; } catch (e) {}
+
+            if (hasActiveSession && appData.profile && appData.profile.fullName) {
+                enterWorkspace();
+            } else {
+                showLandingScreen();
+            }
+        });
+
+function flowerFor(id){return ({home:['🌸'],'study-with-me':['🌻'],'study-rescue':['🌹'],'study-match':['🪻'],'student-balance':['☘️'],'explain-it':['🪷'],'student-money':['🌼']})[id]||['🌷'];}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+setInterval(()=>{let e=document.getElementById('header-timer-text');if(!e)return;let phase=sw.plan[sw.index];e.textContent=sw.status==='idle'?'🌻 טיימר למידה':sw.status==='done'?'הסשן הסתיים':(phase?.kind==='rest'?'הפסקה: ':'להפסקה: ')+swFormat(sw.left);let r=document.getElementById('next-exam');if(r)r.innerHTML=examReminder();},1000);
+let sfKey=''; const sfDays=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function sfRows(k){return appData[k]||(appData[k]=[])}
+function examReminder(){let x=sfRows('sfExams').filter(x=>new Date(x.date+'T'+x.time)>=new Date()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];return `<div class="sf-panel mb-5"><h2>🌷 המבחן הקרוב</h2>${x?`<strong>${esc(x.course)}</strong> · ${esc(x.date)} · ${esc(x.time)}<p class="text-lg font-bold">עוד ${Math.ceil((new Date(x.date+'T'+x.time)-Date.now())/86400000)} ימים</p><p>כל צעד קטן מקרב אותך להצלחה!</p>`:'אין מבחנים עתידיים. אפשר להוסיף בלוח המבחנים.'}<button class="sf-btn mt-2" onclick="navigateTo('student-balance')">ללוח המבחנים</button></div>`;}
+let sfDraft={sfLessons:[],sfExams:[]};
+function sfInputs(k,x={}){return `<input class="sf-field" name="course" required placeholder="שם הקורס" value="${esc(x.course)}">${k==='sfLessons'?`<select class="sf-field" name="day">${sfDays.map(d=>`<option ${d===x.day?'selected':''}>${d}</option>`).join('')}</select><label>שעת התחלה</label><input class="sf-field" name="time" type="time" required value="${esc(x.time)}"><label>שעת סיום</label><input class="sf-field" name="end" type="time" required value="${esc(x.end)}">`:`<label>תאריך</label><input class="sf-field" name="date" type="date" required value="${esc(x.date)}"><label>שעה</label><input class="sf-field" name="time" type="time" required value="${esc(x.time)}">`}`;}
+function sfSave(e,k,i){e.preventDefault();let x=Object.fromEntries(new FormData(e.target));if(k==='sfLessons'&&x.end<=x.time)return alert('שעת הסיום חייבת להיות אחרי ההתחלה');if(i<0)sfRows(k).push(x);else sfRows(k)[i]=x;persistAppData();renderContent();}
+function sfDelete(k,i){if(confirm('למחוק?')){sfRows(k).splice(i,1);persistAppData();renderContent();}}
+function sfEdit(k,i){let el=document.getElementById(k+'form');el.innerHTML=sfInputs(k,sfRows(k)[i])+`<button class="sf-btn">שמירת שינוי</button>`;el.onsubmit=e=>sfSave(e,k,i);el.scrollIntoView({behavior:'smooth'});}
+function sfPanel(k,title){let rows=sfRows(k).map((x,i)=>({...x,i})).sort((a,b)=>k==='sfExams'?(a.date+a.time).localeCompare(b.date+b.time):sfDays.indexOf(a.day)-sfDays.indexOf(b.day)||a.time.localeCompare(b.time));return `<section class="sf-panel space-y-3"><h2>${title}</h2><label>העלאת תמונה לזיהוי נתונים</label><input type="file" accept="image/*" class="sf-field" onchange="sfImport(this,'${k}')"><small>הזיהוי דורש מפתח Gemini. יש לבדוק את הנתונים לפני שמירה.</small><div id="${k}draft">${sfDraft[k].map((x,i)=>`<form class="calm-subtle p-3 rounded-xl" onsubmit="sfApprove(event,'${k}',${i})">${sfInputs(k,x)}<button class="sf-btn">אישור ושמירה</button> <button type="button" onclick="sfDraft['${k}'].splice(${i},1);renderContent()">דחייה</button></form>`).join('')}</div><form id="${k}form" onsubmit="sfSave(event,'${k}',-1)">${sfInputs(k)}<button class="sf-btn">＋ הוספה ידנית</button></form><div class="space-y-2">${rows.map(x=>`<div class="calm-subtle border p-3 rounded-xl"><strong>${esc(x.course)}</strong><p>${esc(x.day||x.date)} · ${esc(x.time)} ${x.end?'– '+esc(x.end):''}</p><button class="text-theme-accent" onclick="sfEdit('${k}',${x.i})">עריכה</button> · <button class="text-rose-600" onclick="sfDelete('${k}',${x.i})">מחיקה</button></div>`).join('')||'אין נתונים עדיין'}</div></section>`;}
+function newBalance(){return `<div class="sf-panel mb-4"><h2>איזון וניהול זמן</h2>${sfKeyBox()}</div><div class="grid grid-cols-1 lg:grid-cols-2 gap-5">${sfPanel('sfLessons','📚 מערכת שעות שבועית')}${sfPanel('sfExams','📅 לוח מבחנים')}</div>`;}
+function sfKeyBox(){return `<details><summary>חיבור בינה מלאכותית (Gemini)</summary><input type="password" class="sf-field mt-2" placeholder="מפתח API (נשמר רק בזיכרון העמוד)" onchange="sfKey=this.value" value="${esc(sfKey)}"><small>הקבצים והטקסט שנבחרו נשלחים ל-Google לצורך עיבוד. אין להעלות מידע רגיש.</small></details>`;}
+async function sfAI(prompt,parts=[],json=false){if(!sfKey)throw Error('יש להזין מפתח Gemini בחיבור בינה מלאכותית');let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':sfKey},body:JSON.stringify({contents:[{parts:[{text:prompt},...parts]}],...(json?{generationConfig:{responseMimeType:'application/json'}}:{})})});if(!r.ok)throw Error('שגיאה בחיבור Gemini: '+r.status);let j=await r.json();let t=j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('');if(!t)throw Error('לא התקבלה תשובה');return json?JSON.parse(t):t;}
+async function sfPart(f){if(f.size>15*1024*1024)throw Error('הקובץ גדול מדי (15MB)');if(f.type.startsWith('text/')||/\.(txt|md|csv)$/i.test(f.name))return {text:await f.text()};if(!f.type.startsWith('image/')&&f.type!=='application/pdf')throw Error('פורמטים נתמכים: PDF, תמונה, TXT');let data=await new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});return {inlineData:{mimeType:f.type,data}};}
+async function sfImport(input,k){let f=input.files[0];if(!f)return;try{openToast('מזהה נתונים...');let a=await sfAI('Extract only visible entries. Return JSON array. Missing fields empty, do not guess. '+(k==='sfLessons'?'Fields course, day (Hebrew ראשון to שבת), time and end HH:MM':'Fields course,date YYYY-MM-DD,time HH:MM'),[await sfPart(f)],true);if(!Array.isArray(a))throw Error('לא התקבלה רשימה');sfDraft[k]=a;renderContent();}catch(e){alert(e.message);}}
+function sfApprove(e,k,i){e.preventDefault();let x=Object.fromEntries(new FormData(e.target));if(k==='sfLessons'&&x.end<=x.time)return alert('בדקו את השעות');sfRows(k).push(x);sfDraft[k].splice(i,1);persistAppData();renderContent();}
+let ex={parts:[],names:[],topic:'',answer:'',questions:[],index:0,stars:0,feedback:'',done:false,final:'',award:'',count:5};
+async function exFiles(input){try{ex.parts=await Promise.all([...input.files].map(sfPart));ex.names=[...input.files].map(f=>f.name);renderContent();}catch(e){alert(e.message);}}
+async function exAsk(){ex.topic=document.getElementById('exTopic').value;try{openToast('מכין הסבר...');ex.answer=await sfAI('ענה בעברית בהירה ומעמיקה על השאלה לפי החומר המצורף. ציין אם אין בסיס בחומר. '+ex.topic,ex.parts);renderContent();}catch(e){alert(e.message);}}
+async function exQuiz(){ex.topic=document.getElementById('exTopic').value;ex.count=Number(document.getElementById('exCount').value);try{openToast('מכין תרגול...');let q=await sfAI(`צור ${ex.count} שאלות פתוחות על החומר והנושא ${ex.topic}. JSON array of objects with question and answer.`,ex.parts,true);if(!Array.isArray(q)||!q.length)throw Error('לא התקבלו שאלות');Object.assign(ex,{questions:q,index:0,stars:0,feedback:'',done:false,award:'',final:''});renderContent();}catch(e){alert(e.message);}}
+async function exGrade(){let a=document.getElementById('exResponse').value.trim();if(!a)return;try{let q=ex.questions[ex.index];let r=await sfAI('בדוק תשובה לפי החומר. JSON object with correct boolean and explanation in Hebrew. Question: '+q.question+' Expected: '+q.answer+' Student: '+a,ex.parts,true);ex.stars=Math.max(0,ex.stars+(r.correct===true?1:-1));ex.feedback=(r.correct===true?'⭐ נכון! ':'לא מדויק. ')+r.explanation;renderContent();}catch(e){alert(e.message);}}
+function exNext(){ex.index++;ex.feedback='';if(ex.index>=ex.questions.length)ex.done=true;renderContent();}
+async function exFinal(){let a=document.getElementById('exSummary').value.trim();if(!a)return;try{let r=await sfAI('הערך הבנת הסטודנט לפי החומר והנושא '+ex.topic+'. JSON object with level full, partial or wrong and explanation Hebrew. Student: '+a,ex.parts,true);ex.award=r.level==='full'?'⭐':r.level==='partial'?'✦':' ';ex.final=r.explanation;renderContent();}catch(e){alert(e.message);}}
+function newExplain(){let q=ex.questions[ex.index];return `<div class="sf-panel mb-5"><h2>הסבר ותרגול חכם</h2>${sfKeyBox()}</div><div class="grid grid-cols-1 lg:grid-cols-2 gap-5"><section class="sf-panel"><h2>📎 חומר לימוד ושאלות</h2><input type="file" multiple accept=".pdf,.txt,.md,.csv,image/*" onchange="exFiles(this)" class="sf-field"><small>${esc(ex.names.join(', '))}</small><textarea id="exTopic" class="sf-field" rows="4" placeholder="מה תרצי ללמוד או לשאול?">${esc(ex.topic)}</textarea><button class="sf-btn" onclick="exAsk()">הסבר והעמקה</button></section><section class="sf-panel"><h2>🪷 העוזר האישי</h2><div style="white-space:pre-wrap">${esc(ex.answer||'העלי חומר או שאלי שאלה בנושא מסוים.')}</div></section><section class="sf-panel"><h2>תרגול</h2><label>מספר שאלות</label><select id="exCount" class="sf-field">${[3,5,10,15,20].map(n=>`<option ${n===ex.count?'selected':''}>${n}</option>`).join('')}</select><button class="sf-btn" onclick="exQuiz()">יצירת תרגול</button>${q&&!ex.done?`<h3 class="font-bold mt-4">${ex.index+1}/${ex.questions.length} · ${esc(q.question)}</h3>${ex.feedback?`<p>${esc(ex.feedback)}</p><button class="sf-btn" onclick="exNext()">המשך</button>`:`<textarea id="exResponse" class="sf-field mt-2" placeholder="כתבי תשובה והסבר"></textarea><button class="sf-btn" onclick="exGrade()">בדיקת תשובה</button>`}`:''}${ex.done?`<div class="border rounded-xl p-4 mt-4"><h3 class="font-bold">תסבירי לי מה הבנת</h3>${ex.final?`<p style="font-size:${ex.award==='⭐'?48:24}px">${esc(ex.award)}</p><p>${esc(ex.final)}</p>`:`<textarea id="exSummary" class="sf-field" placeholder="סכמי במילים שלך"></textarea><button class="sf-btn" onclick="exFinal()">בדיקת הבנה</button>`}</div>`:''}</section><section class="sf-panel"><h2>לוח כוכבים</h2><div class="text-4xl break-words">${'⭐'.repeat(ex.stars)||'☆'}</div><p>${ex.stars} כוכבים · תשובה נכונה +1, שגויה −1 (עד אפס)</p></section></div>`;}
+    </script>
+</body>
+</html>
