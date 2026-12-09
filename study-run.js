@@ -2244,7 +2244,23 @@
         srState.statusMessage = null;
     };
 
-    window.StudyRunApp = {
+    window.StudyRunApp = {        resetForUserSwitch() {
+            window.resetStudyRunSessionState();
+        },
+        onThemeChanged() {
+            if (srState.phase !== 'playing') renderStudyRunDOM();
+        },
+        async parseUploadedFile(file) {
+            const parsed = await parseStudyFile(file);
+            return {
+                id: crypto.randomUUID(),
+                name: file.name,
+                mimeType: file.type,
+                sizeBytes: file.size,
+                ...parsed,
+                selected: true
+            };
+        },
         async handleFiles(fileList) {
             if (!fileList || !fileList.length) return;
             const userKey = getUserKey();
