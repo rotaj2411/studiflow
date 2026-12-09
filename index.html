@@ -345,13 +345,13 @@
             'מכון ויצמן למדע', 'המסלול האקדמי המכללה למינהל', 'המכללה האקדמית תל אביב-יפו',
             'המכללה האקדמית ספיר', 'המרכז האקדמי רופין', 'הקריה האקדמית אונו',
             'HIT - מכון טכנולוגי חולון', 'אפקה - המכללה האקדמית להנדסה', 'שנקר',
-            'SCE - סמי שמעון', 'אורט בראודה', 'בצלאל', 'סמינר הקיבוצים', 'אוניברסיטה בחו״ל'
+            'SCE - סמי שמעון', 'אורט בראודה', 'בצלאל', 'סמינר הקיבוצים', 'אוניברסיטה בחו״ל', 'המכללה האקדמית נוף הגליל', 'המכללה האקדמית עמק יזרעאל', 'המכללה האקדמית גליל מערבי', 'המכללה האקדמית תל חי', 'המכללה האקדמית כנרת', 'המכללה האקדמית צפת', 'המכללה האקדמית גורדון', 'אורנים', 'המכללה האקדמית הערבית לחינוך בחיפה', 'המכללה האקדמית בית ברל', 'מכללת אחוה', 'המכללה האקדמית אשקלון', 'המכללה האקדמית הדסה', 'המרכז האקדמי פרס', 'המרכז האקדמי למשפט ולעסקים', 'המכללה האקדמית דוד ילין', 'עזריאלי מכללה אקדמית להנדסה', 'מכללת הרצוג', 'מכללת לוינסקי-וינגייט', 'מכון לב', 'מכללת קיי'
         ];
         const UNIVERSITY_FIELDS = [
             'מדעי המחשב', 'הנדסת תוכנה', 'הנדסת חשמל', 'הנדסת תעשייה וניהול', 'הנדסת מכונות',
             'רפואה', 'סיעוד', 'רוקחות', 'פיזיותרפיה', 'פסיכולוגיה', 'משפטים', 'כלכלה',
             'חשבונאות', 'מנהל עסקים', 'מדעי הנתונים ו-AI', 'ביולוגיה', 'כימיה', 'פיזיקה',
-            'מתמטיקה', 'חינוך והוראה', 'תקשורת', 'אדריכלות', 'עבודה סוציאלית'
+            'מתמטיקה', 'חינוך והוראה', 'תקשורת', 'אדריכלות', 'עבודה סוציאלית', 'כלכלה וניהול', 'כלכלה וחשבונאות', 'ניהול משאבי אנוש', 'שיווק', 'מימון', 'לוגיסטיקה', 'מערכות מידע', 'סטטיסטיקה', 'מדעי המדינה', 'סוציולוגיה', 'קרימינולוגיה', 'היסטוריה', 'ספרות', 'ערבית', 'עברית', 'אנגלית', 'בלשנות', 'פילוסופיה', 'אמנות ועיצוב', 'עיצוב גרפי', 'עיצוב פנים', 'הנדסה אזרחית', 'הנדסה כימית', 'הנדסה ביו רפואית', 'ביוטכנולוגיה', 'מדעי הסביבה', 'מדעי התזונה', 'ריפוי בעיסוק', 'קלינאות תקשורת', 'בריאות הציבור', 'רפואת שיניים', 'וטרינריה', 'חינוך מיוחד', 'מדעי ההתנהגות', 'תיירות ומלונאות'
         ];
         const HIGH_SCHOOL_GRADES = ['ז׳', 'ח׳', 'ט׳', 'י׳', 'י״א', 'י״ב'];
 
@@ -640,6 +640,7 @@
                             <button type="button" onclick="openAuthModal('login')" class="px-6 py-3.5 rounded-2xl calm-card border font-extrabold text-sm hover:opacity-90 transition flex items-center gap-2">
                                 <span>🔐</span><span>${esc(t('ctaLogin'))}</span>
                             </button>
+                            <button type="button" onclick="openDemo()" class="px-6 py-3.5 rounded-2xl calm-card border font-extrabold text-sm">${uiState.language === 'ar' ? 'تجربة محلية بدون حساب' : uiState.language === 'he' ? 'הדגמה מקומית ללא חשבון' : 'Local demo (no account)'}</button>
                         </div>
                     </div>
 
@@ -647,7 +648,7 @@
                         <div class="calm-card border rounded-3xl p-3 sm:p-4 shadow-2xl relative overflow-hidden">
                             <div id="landing-3d-stage" class="w-full h-[320px] sm:h-[370px] rounded-2xl overflow-hidden" style="background: radial-gradient(circle at 50% 35%, var(--accent-soft), transparent 72%);"></div>
                             <div class="mt-2 px-2 flex items-center justify-between text-[11px] font-bold text-muted">
-                                <span>📚 3D Interactive Study World</span>
+                                <span>📚 ${uiState.language === "ar" ? "عالم دراسي تفاعلي ثلاثي الأبعاد" : uiState.language === "he" ? "עולם לימודי תלת-ממדי" : "3D Interactive Study World"}</span>
                                 <span>${uiState.colorTheme === 'flowers' ? '🌸 ' + esc(t('themeFlowers')) : uiState.colorTheme === 'galaxy' ? '🪐 ' + esc(t('themeGalaxy')) : '🎓 ' + esc(t('themeAcademic'))}</span>
                             </div>
                         </div>
@@ -687,6 +688,10 @@
         // ====================================================================
         // 6. FIX 4 — SECURE AUTHENTICATION (LOGIN, REGISTER, FORGOT PASSWORD)
         // ====================================================================
+        async function openDemo() {
+            try {const res=await window.StudiFlowAPI.demo();hydrateAuthenticatedSession(res.user,res.state,true);}
+            catch(e) {openToast(e.message);}
+        }
         function openAuthModal(mode = 'login') {
             uiState.authMode = mode;
             uiState.authError = '';
@@ -1009,7 +1014,7 @@
                 closeAuthModal();
                 hydrateAuthenticatedSession(res.user, res.state || {}, true, res.previousLoginAt);
             } catch (err) {
-                uiState.authError = t('errInvalidCreds');
+                uiState.authError = err.message || t('errInvalidCreds');
                 renderAuthModal();
             }
         }
@@ -2394,7 +2399,7 @@
             } catch (e) {}
 
             // Try restoring active signed session (survives refresh / reopen / cross-device)
-            const session = window.StudiFlowAPI ? await window.StudiFlowAPI.me() : null;
+            const session = window.StudiFlowAPI ? await window.StudiFlowAPI.me().catch(() => null) : null;
             if (session && session.user) {
                 hydrateAuthenticatedSession(session.user, session.state || {}, false);
             } else {
@@ -2405,3 +2410,4 @@
     <script src="./study-run.js"></script>
 </body>
 </html>
+
