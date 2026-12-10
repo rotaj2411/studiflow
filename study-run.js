@@ -16,6 +16,7 @@
     const GARDEN_PREFIX = 'studiflow_garden_v1_';
 
     function getUserKey() {
+        if(typeof currentUser!=='undefined' && currentUser) return 'account_'+String(currentUser.id||currentUser.username).replace(/[^a-zA-Z0-9_-]/g,'_');
         const p = (typeof appData !== 'undefined' && appData.profile) ? appData.profile : {};
         const rawId = (p.studentId || '').trim();
         const rawName = (p.fullName || '').trim().toLowerCase();
@@ -106,6 +107,7 @@
     }
 
     function loadUserGarden() {
+        if(typeof currentUser!=='undefined' && currentUser && typeof appData!=='undefined' && Number.isFinite(appData.gardenFlowers)) return appData.gardenFlowers;
         const key = GARDEN_PREFIX + getUserKey();
         try {
             const val = parseInt(localStorage.getItem(key) || '0', 10);
@@ -252,54 +254,8 @@
     }
 
     async function callStudyRunAI(promptText, multimodalParts) {
-        const proxy = getProxyEndpoint().trim();
-        if (proxy) {
-            const res = await fetch(proxy, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: promptText }, ...multimodalParts] }],
-                    generationConfig: { responseMimeType: 'application/json', temperature: 0.7 }
-                })
-            });
-            if (!res.ok) throw new Error(`שגיאה משרת ה-AI (${res.status})`);
-            const data = await res.json();
-            if (data.questions || typeof data.sufficient === 'boolean') return data;
-            const rawText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
-            return JSON.parse(rawText);
-        }
-
-        const key = (typeof sfKey !== 'undefined' && sfKey) ? sfKey.trim() : (srState.apiKey || '').trim();
-        if (!key) {
-            throw new Error('NO_AI_CONFIG');
-        }
-
-        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'x-goog-api-key': key
-            },
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: promptText }, ...multimodalParts] }],
-                generationConfig: {
-                    responseMimeType: 'application/json',
-                    temperature: 0.75
-                }
-            })
-        });
-
-        if (!res.ok) {
-            throw new Error(`שגיאה בחיבור לשירות ה-AI (קוד ${res.status}). בדקי שהמפתח או השרת תקינים.`);
-        }
-
-        const json = await res.json();
-        const text = json?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
-        if (!text) throw new Error('לא התקבלה תשובה מהמערכת.');
-
-        // Strip markdown fences if any
-        const cleaned = text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-        return JSON.parse(cleaned);
+        const res=await window.StudiFlowAPI.aiExplain({prompt:promptText,parts:multimodalParts,json:true,language:document.documentElement.lang});
+        return res.data;
     }
 
     async function generateQuestionsFromMaterials() {
@@ -1880,24 +1836,6 @@
                     `).join('')}
                 </div>
 
-                <!-- AI Connection (Secure Proxy or In-Memory Key) -->
-                <details ${srState.showAIConfig ? 'open' : ''} class="rounded-2xl calm-subtle border p-3 text-xs">
-                    <summary class="cursor-pointer font-bold flex items-center justify-between">
-                        <span>🤖 חיבור בינה מלאכותית (AI)</span>
-                        <span class="${hasAIKey ? 'text-emerald-600' : 'text-amber-600'}">${hasAIKey ? 'מחובר ✓' : 'נדרש חיבור'}</span>
-                    </summary>
-                    <div class="mt-2.5 space-y-2">
-                        <div>
-                            <label class="block text-[10px] font-bold text-muted mb-1">כתובת שרת AI מאובטח (מומלץ לייצור)</label>
-                            <input type="url" value="${escHtml(srState.proxyUrl)}" onchange="window.StudyRunApp.setProxyUrl(this.value)" placeholder="https://your-server.example/api/generate" class="w-full px-2.5 py-1.5 rounded-lg border calm-input text-xs">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold text-muted mb-1">או מפתח Gemini אישי (נשמר בזיכרון העמוד בלבד)</label>
-                            <input type="password" value="${escHtml((typeof sfKey !== 'undefined' && sfKey) ? sfKey : srState.apiKey)}" onchange="window.StudyRunApp.setApiKey(this.value)" placeholder="AIza..." class="w-full px-2.5 py-1.5 rounded-lg border calm-input text-xs">
-                        </div>
-                    </div>
-                </details>
-
                 <!-- Game Settings -->
                 <div class="pt-3 border-t space-y-3" style="border-color: var(--border-calm);">
                     <h3 class="text-xs font-extrabold text-theme-accent">⚙️ הגדרות משחק (${selectedCount} קבצים מסומנים)</h3>
@@ -2464,3 +2402,4 @@
         }
     };
 })();
+

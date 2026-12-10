@@ -1,0 +1,21 @@
+.sf-category-symbol{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:none!important;box-shadow:none!important}
+.student-avatar-wrap{background:none!important;box-shadow:none!important;border-radius:0!important}
+.sf-upgrade-header{padding:1.5rem;border-radius:1.5rem;background:var(--banner-bg);color:white;margin-bottom:1rem}
+.sf-upgrade-header h1{font-weight:800;font-size:1.5rem}
+.sf-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1rem}
+.sf-mode{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.sf-scroll{overflow:auto;max-width:100%}
+.sf-table{width:100%;border-collapse:collapse;text-align:start;font-size:.85rem}
+.sf-table th,.sf-table td{padding:.65rem;border-bottom:1px solid var(--border-calm);white-space:nowrap;text-align:start}
+.sf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin-bottom:1rem}
+.sf-stats strong{display:block;font-size:1.4rem;margin-top:.4rem}
+.sf-money-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem}
+.sf-paid td:not(:first-child):not(:last-child){text-decoration:line-through;opacity:.6}
+.theme-flowers[data-category="study-with-me"]{--banner-bg:linear-gradient(135deg,#be185d,#f472b6)}
+.theme-flowers[data-category="study-run"]{--banner-bg:linear-gradient(135deg,#9d174d,#fb7185)}
+.theme-flowers[data-category="explain-it"]{--banner-bg:linear-gradient(135deg,#a21caf,#f9a8d4)}
+.theme-flowers[data-category="student-balance"]{--banner-bg:linear-gradient(135deg,#be185d,#fda4af)}
+.theme-flowers[data-category="student-money"]{--banner-bg:linear-gradient(135deg,#9f1239,#ec4899)}
+.theme-galaxy[data-category="study-run"]{--banner-bg:linear-gradient(135deg,#4338ca,#9333ea)}
+.theme-galaxy[data-category="student-balance"]{--banner-bg:linear-gradient(135deg,#0369a1,#6366f1)}
+.theme-academic[data-category="student-money"]{--banner-bg:linear-gradient(135deg,#854d0e,#15803d)}
