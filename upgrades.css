@@ -19,3 +19,37 @@
 .theme-galaxy[data-category="study-run"]{--banner-bg:linear-gradient(135deg,#4338ca,#9333ea)}
 .theme-galaxy[data-category="student-balance"]{--banner-bg:linear-gradient(135deg,#0369a1,#6366f1)}
 .theme-academic[data-category="student-money"]{--banner-bg:linear-gradient(135deg,#854d0e,#15803d)}
+
+/* Category-specific palettes: used by backgrounds, controls and cards. */
+body.theme-flowers[data-category="home"]{--accent-main:#a94e75;--accent-hover:#a94e75;--accent-text:#a94e75;--accent-soft:#a94e7522;--banner-bg:linear-gradient(135deg,#a94e75,#e7a2bd);}
+body.theme-flowers[data-category="study-with-me"]{--accent-main:#b83268;--accent-hover:#b83268;--accent-text:#b83268;--accent-soft:#b8326822;--banner-bg:linear-gradient(135deg,#b83268,#e7a2bd);}
+body.theme-flowers[data-category="study-run"]{--accent-main:#ac416f;--accent-hover:#ac416f;--accent-text:#ac416f;--accent-soft:#ac416f22;--banner-bg:linear-gradient(135deg,#ac416f,#e7a2bd);}
+body.theme-flowers[data-category="explain-it"]{--accent-main:#a04e91;--accent-hover:#a04e91;--accent-text:#a04e91;--accent-soft:#a04e9122;--banner-bg:linear-gradient(135deg,#a04e91,#e7a2bd);}
+body.theme-flowers[data-category="study-rescue"]{--accent-main:#b94c68;--accent-hover:#b94c68;--accent-text:#b94c68;--accent-soft:#b94c6822;--banner-bg:linear-gradient(135deg,#b94c68,#e7a2bd);}
+body.theme-flowers[data-category="study-match"]{--accent-main:#984579;--accent-hover:#984579;--accent-text:#984579;--accent-soft:#98457922;--banner-bg:linear-gradient(135deg,#984579,#e7a2bd);}
+body.theme-flowers[data-category="student-balance"]{--accent-main:#b05b7f;--accent-hover:#b05b7f;--accent-text:#b05b7f;--accent-soft:#b05b7f22;--banner-bg:linear-gradient(135deg,#b05b7f,#e7a2bd);}
+body.theme-flowers[data-category="student-money"]{--accent-main:#aa345f;--accent-hover:#aa345f;--accent-text:#aa345f;--accent-soft:#aa345f22;--banner-bg:linear-gradient(135deg,#aa345f,#e7a2bd);}
+body.theme-galaxy[data-category="home"]{--accent-main:#6d5bd0;--accent-hover:#6d5bd0;--accent-text:#d7d3ff;--accent-soft:#6d5bd022;--banner-bg:linear-gradient(135deg,#6d5bd0,#24244d);}
+body.theme-galaxy[data-category="study-with-me"]{--accent-main:#555ac9;--accent-hover:#555ac9;--accent-text:#d7d3ff;--accent-soft:#555ac922;--banner-bg:linear-gradient(135deg,#555ac9,#24244d);}
+body.theme-galaxy[data-category="study-run"]{--accent-main:#7953cf;--accent-hover:#7953cf;--accent-text:#d7d3ff;--accent-soft:#7953cf22;--banner-bg:linear-gradient(135deg,#7953cf,#24244d);}
+body.theme-galaxy[data-category="explain-it"]{--accent-main:#514cc2;--accent-hover:#514cc2;--accent-text:#d7d3ff;--accent-soft:#514cc222;--banner-bg:linear-gradient(135deg,#514cc2,#24244d);}
+body.theme-galaxy[data-category="study-rescue"]{--accent-main:#8747bc;--accent-hover:#8747bc;--accent-text:#d7d3ff;--accent-soft:#8747bc22;--banner-bg:linear-gradient(135deg,#8747bc,#24244d);}
+body.theme-galaxy[data-category="study-match"]{--accent-main:#236aaf;--accent-hover:#236aaf;--accent-text:#d7d3ff;--accent-soft:#236aaf22;--banner-bg:linear-gradient(135deg,#236aaf,#24244d);}
+body.theme-galaxy[data-category="student-balance"]{--accent-main:#3365b9;--accent-hover:#3365b9;--accent-text:#d7d3ff;--accent-soft:#3365b922;--banner-bg:linear-gradient(135deg,#3365b9,#24244d);}
+body.theme-galaxy[data-category="student-money"]{--accent-main:#6942b6;--accent-hover:#6942b6;--accent-text:#d7d3ff;--accent-soft:#6942b622;--banner-bg:linear-gradient(135deg,#6942b6,#24244d);}
+body.theme-academic[data-category="home"]{--accent-main:#276349;--accent-hover:#276349;--accent-text:#276349;--accent-soft:#27634922;--banner-bg:linear-gradient(135deg,#276349,#ae914f);}
+body.theme-academic[data-category="study-with-me"]{--accent-main:#317151;--accent-hover:#317151;--accent-text:#317151;--accent-soft:#31715122;--banner-bg:linear-gradient(135deg,#317151,#ae914f);}
+body.theme-academic[data-category="study-run"]{--accent-main:#34704e;--accent-hover:#34704e;--accent-text:#34704e;--accent-soft:#34704e22;--banner-bg:linear-gradient(135deg,#34704e,#ae914f);}
+body.theme-academic[data-category="explain-it"]{--accent-main:#416b47;--accent-hover:#416b47;--accent-text:#416b47;--accent-soft:#416b4722;--banner-bg:linear-gradient(135deg,#416b47,#ae914f);}
+body.theme-academic[data-category="study-rescue"]{--accent-main:#827044;--accent-hover:#827044;--accent-text:#827044;--accent-soft:#82704422;--banner-bg:linear-gradient(135deg,#827044,#ae914f);}
+body.theme-academic[data-category="study-match"]{--accent-main:#4d7254;--accent-hover:#4d7254;--accent-text:#4d7254;--accent-soft:#4d725422;--banner-bg:linear-gradient(135deg,#4d7254,#ae914f);}
+body.theme-academic[data-category="student-balance"]{--accent-main:#397659;--accent-hover:#397659;--accent-text:#397659;--accent-soft:#39765922;--banner-bg:linear-gradient(135deg,#397659,#ae914f);}
+body.theme-academic[data-category="student-money"]{--accent-main:#826123;--accent-hover:#826123;--accent-text:#826123;--accent-soft:#82612322;--banner-bg:linear-gradient(135deg,#826123,#ae914f);}
+body.theme-flowers #app-content{position:relative;isolation:isolate}
+.sf-floral-ornament{position:absolute;inset-inline-end:0;top:0;display:flex;align-items:flex-start;gap:0;pointer-events:none;opacity:.32;z-index:-1;transform:rotate(-12deg);max-width:165px;overflow:hidden}
+.sf-floral-ornament svg{filter:drop-shadow(0 6px 8px #7f345033);animation:sfBloom 8s ease-in-out infinite alternate;transform-origin:center}
+.sf-floral-ornament svg:nth-child(2){margin-top:35px;animation-delay:-3s}
+.sf-floral-ornament svg:nth-child(3){margin-top:12px;animation-delay:-5s}
+.sf-floral-icon svg{display:block;filter:drop-shadow(0 3px 2px #8b315b33)}
+@keyframes sfBloom {from{transform:rotate(-6deg) scale(.94)}to{transform:rotate(7deg) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.sf-floral-ornament svg{animation:none}}

@@ -348,12 +348,34 @@
             'HIT - מכון טכנולוגי חולון', 'אפקה - המכללה האקדמית להנדסה', 'שנקר',
             'SCE - סמי שמעון', 'אורט בראודה', 'בצלאל', 'סמינר הקיבוצים', 'אוניברסיטה בחו״ל', 'המכללה האקדמית נוף הגליל', 'המכללה האקדמית עמק יזרעאל', 'המכללה האקדמית גליל מערבי', 'המכללה האקדמית תל חי', 'המכללה האקדמית כנרת', 'המכללה האקדמית צפת', 'המכללה האקדמית גורדון', 'אורנים', 'המכללה האקדמית הערבית לחינוך בחיפה', 'המכללה האקדמית בית ברל', 'מכללת אחוה', 'המכללה האקדמית אשקלון', 'המכללה האקדמית הדסה', 'המרכז האקדמי פרס', 'המרכז האקדמי למשפט ולעסקים', 'המכללה האקדמית דוד ילין', 'עזריאלי מכללה אקדמית להנדסה', 'מכללת הרצוג', 'מכללת לוינסקי-וינגייט', 'מכון לב', 'מכללת קיי', 'המכללה האקדמית נתניה', 'המרכז האקדמי שערי מדע ומשפט', 'האקדמיה למוסיקה ולמחול בירושלים', 'מכון שכטר למדעי היהדות', 'המכללה האקדמית לחינוך ע״ש דוד ילין', 'מכללת אלקאסמי', 'מכללת סכנין', 'המכללה האקדמית לחינוך חמדת', 'מכללת אורות ישראל', 'האקדמית חינוך גבעת וושינגטון', 'מכללת תלפיות', 'המכללה האקדמית לחינוך שאנן', 'המכללה ירושלים', 'מכללת אמונה', 'מכון מופ״ת'
         ];
+        // Current names and common aliases; free entry remains available for every institution.
+        UNIVERSITY_INSTITUTIONS.push(
+            'אוניברסיטת קריית שמונה בגליל (לשעבר תל-חי)', 'המכללה האקדמית סכנין',
+            'המכללה האקדמית רמת גן', 'המרכז האקדמי שלם', 'המכללה האקדמית לחברה ואמנויות',
+            'המרכז ללימודים אקדמיים אור יהודה', 'המרכז האקדמי לב', 'המרכז האקדמי הרב תחומי ירושלים (לשעבר הדסה)',
+            'המרכז האקדמי לעיצוב ולחינוך ויצו חיפה', 'מכללת אמונה אפרתה',
+            'מכללת עזריאלי להנדסה ירושלים', 'מכללת לוינסקי וינגייט', 'המכללה האקדמית לחינוך תלפיות',
+            'جامعة تل أبيب', 'جامعة حيفا', 'الجامعة العبرية في القدس', 'التخنيون', 'جامعة بن غوريون', 'جامعة بار إيلان',
+            'الجامعة المفتوحة', 'جامعة رايخمان', 'جامعة أريئيل', 'معهد وايزمان', 'جامعة كريات شمونة في الجليل',
+            'كلية مرج ابن عامر', 'كلية عيمك يزراعيل', 'كلية الجليل الغربي', 'كلية سخنين', 'كلية القاسمي',
+            'الكلية العربية للتربية حيفا', 'كلية أورانيم', 'كلية بيت بيرل', 'كلية نوف هجليل',
+            'كلية كينيرت', 'كلية صفد', 'كلية تل أبيب يافا', 'كلية سابير', 'كلية أونو',
+            'Tel Aviv University', 'University of Haifa', 'Hebrew University of Jerusalem', 'Technion',
+            'Ben-Gurion University of the Negev', 'Bar-Ilan University', 'Open University of Israel',
+            'Reichman University', 'Ariel University', 'Weizmann Institute of Science',
+            'Kiryat Shmona University in the Galilee (formerly Tel-Hai)', 'Yezreel Valley Academic College',
+            'Western Galilee College', 'Sakhnin Academic College', 'Al-Qasemi Academic College',
+            'Arab Academic College for Education in Israel', 'Oranim Academic College', 'Beit Berl College'
+        );
         const UNIVERSITY_FIELDS = [
             'מדעי המחשב', 'הנדסת תוכנה', 'הנדסת חשמל', 'הנדסת תעשייה וניהול', 'הנדסת מכונות',
             'רפואה', 'סיעוד', 'רוקחות', 'פיזיותרפיה', 'פסיכולוגיה', 'משפטים', 'כלכלה',
             'חשבונאות', 'מנהל עסקים', 'מדעי הנתונים ו-AI', 'ביולוגיה', 'כימיה', 'פיזיקה',
             'מתמטיקה', 'חינוך והוראה', 'תקשורת', 'אדריכלות', 'עבודה סוציאלית', 'כלכלה וניהול', 'כלכלה וחשבונאות', 'ניהול משאבי אנוש', 'שיווק', 'מימון', 'לוגיסטיקה', 'מערכות מידע', 'סטטיסטיקה', 'מדעי המדינה', 'סוציולוגיה', 'קרימינולוגיה', 'היסטוריה', 'ספרות', 'ערבית', 'עברית', 'אנגלית', 'בלשנות', 'פילוסופיה', 'אמנות ועיצוב', 'עיצוב גרפי', 'עיצוב פנים', 'הנדסה אזרחית', 'הנדסה כימית', 'הנדסה ביו רפואית', 'ביוטכנולוגיה', 'מדעי הסביבה', 'מדעי התזונה', 'ריפוי בעיסוק', 'קלינאות תקשורת', 'בריאות הציבור', 'רפואת שיניים', 'וטרינריה', 'חינוך מיוחד', 'מדעי ההתנהגות', 'תיירות ומלונאות'
         ];
+        UNIVERSITY_FIELDS.push('מדעי החיים', 'מדעי כדור הארץ', 'גאוגרפיה', 'מדעי הים', 'מדעי המוח', 'מדעי הקוגניציה', 'יחסים בינלאומיים', 'מדיניות ציבורית', 'מנהל ציבורי', 'יזמות', 'בנקאות ושוק ההון', 'הנדסת מערכות מידע', 'הנדסת חומרים', 'הנדסת מזון', 'הנדסת מים', 'הנדסה סביבתית', 'מתמטיקה שימושית', 'אופטומטריה', 'מדעי המעבדה הרפואית', 'גרונטולוגיה', 'מוזיקה', 'קולנוע', 'תיאטרון', 'עיצוב תעשייתי', 'תקשורת חזותית', 'כלכלה ומנהל עסקים', 'כלכלה ומדעי הנתונים', 'ניהול מערכות בריאות',
+        'اقتصاد وإدارة', 'اقتصاد ومحاسبة', 'اقتصاد', 'إدارة أعمال', 'محاسبة', 'علوم الحاسوب', 'هندسة برمجيات', 'هندسة كهرباء', 'طب', 'تمريض', 'صيدلة', 'حقوق', 'علم النفس', 'تربية وتعليم', 'عمل اجتماعي', 'رياضيات', 'ذكاء اصطناعي', 'إدارة موارد بشرية', 'تسويق',
+        'Economics and Management', 'Economics and Accounting', 'Economics', 'Business Administration', 'Accounting', 'Computer Science', 'Software Engineering', 'Electrical Engineering', 'Medicine', 'Nursing', 'Law', 'Psychology', 'Education', 'Social Work', 'Data Science', 'Artificial Intelligence', 'Mathematics', 'Finance', 'Marketing');
         const HIGH_SCHOOL_GRADES = ['ז׳', 'ח׳', 'ט׳', 'י׳', 'י״א', 'י״ב'];
 
         // ====================================================================
@@ -405,6 +427,7 @@
             breakSoundVolume: 0.45,
             swConfig: { total: 90, study: 30, rest: 5 },
             lastFactId: '',
+            factSeenIds: [],
             gameStats: { gamesPlayed: 0, bestScore: 0, totalCorrect: 0, totalWrong: 0, history: [] },
             monthlyIncome: 0,
             expenses: [],
@@ -414,17 +437,26 @@
         let currentUser = null; // Authenticated account object (no password)
         let appData = BLANK_USER_STATE();
         let saveTimer = null;
+        let saveQueue = Promise.resolve();
+        let loggingOut = false;
 
+        function enqueueSave() {
+            if (!currentUser || !window.StudiFlowAPI) return Promise.resolve();
+            const owner = currentUser.id || currentUser.username;
+            const snapshot = JSON.parse(JSON.stringify(appData));
+            const pending = saveQueue.catch(()=>{}).then(() => {
+                if ((currentUser?.id || currentUser?.username) !== owner) return;
+                return window.StudiFlowAPI.saveState(snapshot);
+            });
+            saveQueue = pending;
+            return pending;
+        }
         function persistAppData(immediate = false) {
-            if (!currentUser || !window.StudiFlowAPI) return;
-            const doSave = () => { window.StudiFlowAPI.saveState(appData).catch(err=>openToast(err.message)); };
-            if (immediate) {
-                if (saveTimer) clearTimeout(saveTimer);
-                doSave();
-            } else {
-                if (saveTimer) clearTimeout(saveTimer);
-                saveTimer = setTimeout(doSave, 450);
-            }
+            if (!currentUser || !window.StudiFlowAPI || loggingOut) return;
+            if (saveTimer) clearTimeout(saveTimer);
+            const doSave = () => { saveTimer=null; enqueueSave().catch(err=>openToast(err.message)); };
+            if (immediate) doSave();
+            else saveTimer = setTimeout(doSave, 450);
         }
 
         const uiState = {
@@ -775,13 +807,13 @@
                 <div class="p-3.5 rounded-2xl calm-subtle border grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-extrabold mb-1">${esc(t('lblInstitution'))}</label>
-                        <input id="${prefix}-institution" list="sf-univ-list" type="text" required value="${esc(details.institution || '')}" placeholder="${esc(t('phInstitution'))}" class="w-full px-3.5 py-2 text-xs rounded-xl border calm-input">
-                        <datalist id="sf-univ-list">${UNIVERSITY_INSTITUTIONS.map(u => `<option value="${esc(u)}">`).join('')}</datalist>
+                        <input id="${prefix}-institution" list="${prefix}-sf-univ-list" type="text" required value="${esc(details.institution || '')}" placeholder="${esc(t('phInstitution'))}" class="w-full px-3.5 py-2 text-xs rounded-xl border calm-input">
+                        <datalist id="${prefix}-sf-univ-list">${UNIVERSITY_INSTITUTIONS.map(u => `<option value="${esc(u)}">`).join('')}</datalist>
                     </div>
                     <div>
                         <label class="block text-xs font-extrabold mb-1">${esc(t('lblField'))}</label>
-                        <input id="${prefix}-field" list="sf-field-list" type="text" required value="${esc(details.field || '')}" placeholder="${esc(t('phField'))}" class="w-full px-3.5 py-2 text-xs rounded-xl border calm-input">
-                        <datalist id="sf-field-list">${UNIVERSITY_FIELDS.map(f => `<option value="${esc(f)}">`).join('')}</datalist>
+                        <input id="${prefix}-field" list="${prefix}-sf-field-list" type="text" required value="${esc(details.field || '')}" placeholder="${esc(t('phField'))}" class="w-full px-3.5 py-2 text-xs rounded-xl border calm-input">
+                        <datalist id="${prefix}-sf-field-list">${UNIVERSITY_FIELDS.map(f => `<option value="${esc(f)}">`).join('')}</datalist>
                     </div>
                 </div>
             `;
@@ -1054,6 +1086,9 @@
 
         function hydrateAuthenticatedSession(user, savedState, isFreshLogin = false, previousLoginAt = null) {
             currentUser = user;
+            uiState.activeFact = null;
+            loggingOut = false;
+            sw.plan=[]; sw.index=0; sw.left=0; sw.learned=0; sw.rested=0; sw.cycles=0; sw.status="idle"; sw.last=0;
             const merged = { ...BLANK_USER_STATE(), ...(savedState || {}) };
             merged.gameStats = { ...BLANK_USER_STATE().gameStats, ...(merged.gameStats || {}) };
             merged.swConfig = { ...BLANK_USER_STATE().swConfig, ...(merged.swConfig || {}) };
@@ -1104,6 +1139,8 @@
         }
 
         async function logoutUser() {
+            if (loggingOut) return;
+            loggingOut = true;
             if (window.StudiFlow3D) {
                 window.StudiFlow3D.BreakSoundEngine.stop();
                 window.StudiFlow3D.disposeScene('buddy');
@@ -1112,9 +1149,11 @@
             }
             if (window.StudyRunApp) window.StudyRunApp.resetForUserSwitch();
             swPause(true);
-            if(saveTimer)clearTimeout(saveTimer);
-            try {await window.StudiFlowAPI.saveState(appData); await window.StudiFlowAPI.logout();} catch(e){openToast(e.message);return;}
+            if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
+            try {await enqueueSave(); await window.StudiFlowAPI.logout();} catch(e){loggingOut=false;openToast(e.message);return;}
             currentUser = null;
+            loggingOut = false;
+            uiState.activeFact = null;
             appData = BLANK_USER_STATE();
             document.getElementById('workspace-shell').classList.add('hidden');
             document.getElementById('workspace-shell').classList.remove('flex');
