@@ -4,12 +4,40 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from http.cookies import SimpleCookie
 ROOT=Path(__file__).resolve().parent.parent
+DATABASE_URL=os.environ.get("DATABASE_URL","").strip()
 DB=Path(os.environ.get("STUDIFLOW_DB",str(Path.home()/".studiflow"/"data.sqlite3")))
-DB.parent.mkdir(parents=True,exist_ok=True)
+from contextlib import contextmanager
+if DATABASE_URL:
+ import psycopg
+ from psycopg.rows import dict_row
+ IntegrityError=(sqlite3.IntegrityError,psycopg.IntegrityError)
+else:
+ DB.parent.mkdir(parents=True,exist_ok=True)
+ IntegrityError=(sqlite3.IntegrityError,)
+class PgConnection:
+ def __init__(self,c):self.c=c
+ def execute(self,sql,params=()):return self.c.execute(sql.replace("?","%s"),params)
+ def commit(self):self.c.commit()
+ def rollback(self):self.c.rollback()
+@contextmanager
 def conn():
- c=sqlite3.connect(DB,timeout=15);c.row_factory=sqlite3.Row;return c
+ if DATABASE_URL:
+  with psycopg.connect(DATABASE_URL,connect_timeout=10,row_factory=dict_row) as raw:
+   yield PgConnection(raw)
+ else:
+  raw=sqlite3.connect(DB,timeout=15);raw.row_factory=sqlite3.Row
+  try:
+   with raw:yield raw
+  finally:raw.close()
 with conn() as c:
- c.executescript("""CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,username TEXT UNIQUE COLLATE NOCASE,email TEXT UNIQUE COLLATE NOCASE,salt TEXT,password TEXT,profile TEXT,state TEXT,files TEXT);CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,user_id TEXT,expires INTEGER);""")
+ if DATABASE_URL:
+  c.execute("CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,username TEXT NOT NULL,email TEXT NOT NULL,salt TEXT,password TEXT,profile TEXT,state TEXT,files TEXT)")
+  c.execute("CREATE UNIQUE INDEX IF NOT EXISTS sf_username_ci ON users(lower(username))")
+  c.execute("CREATE UNIQUE INDEX IF NOT EXISTS sf_email_ci ON users(lower(email))")
+  c.execute("CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,user_id TEXT,expires BIGINT)")
+ else:
+  c.executescript("CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,username TEXT UNIQUE COLLATE NOCASE,email TEXT UNIQUE COLLATE NOCASE,salt TEXT,password TEXT,profile TEXT,state TEXT,files TEXT);CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,user_id TEXT,expires INTEGER);")
+ c.commit()
 def hashpw(p,s):return hashlib.scrypt(p.encode(),salt=bytes.fromhex(s),n=16384,r=8,p=1).hex()
 def snapshot(u):return {"user":json.loads(u["profile"]),"state":json.loads(u["state"])}
 def ai(body):
@@ -43,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
  def session(self,c,uid):
   token=secrets.token_urlsafe(32);c.execute("INSERT INTO sessions VALUES(?,?,?)",(hashlib.sha256(token.encode()).hexdigest(),uid,int(time.time()+604800)));return "sf_session="+token+"; Path=/; HttpOnly; SameSite=Strict; Max-Age=604800"+("; Secure" if os.environ.get("STUDIFLOW_HTTPS")=="1" else "")
  def do_GET(self):
-  if self.path=="/api/health":return self.reply(200,{"ok":True,"ai":bool(os.environ.get("GEMINI_API_KEY"))})
+  if self.path=="/api/health":return self.reply(200,{"ok":True,"ai":bool(os.environ.get("GEMINI_API_KEY")),"storage":"postgresql" if DATABASE_URL else "sqlite"})
   if self.path=="/api/me":
    with conn() as c:
     u=self.user(c);return self.reply(200,snapshot(u) if u else None)
@@ -66,28 +94,29 @@ class Handler(BaseHTTPRequestHandler):
       if not (3<=len(name)<=80 and 8<=len(pw)<=256 and "@" in email and full):return self.reply(400,{"error":"INVALID_REGISTRATION: password must contain at least 8 characters"})
       uid=secrets.token_hex(16);salt=secrets.token_hex(16);profile={k:body.get(k) for k in ("fullName","username","email","avatarId","studyStage","studyDetails","language","theme")};profile["id"]=uid
       try:c.execute("INSERT INTO users VALUES(?,?,?,?,?,?,?,?)",(uid,name,email,salt,hashpw(pw,salt),json.dumps(profile),json.dumps(body.get("initialState",{})),"[]"))
-      except sqlite3.IntegrityError:return self.reply(409,{"error":"USER_EXISTS"})
+      except IntegrityError:
+       c.rollback();return self.reply(409,{"error":"USER_EXISTS"})
       u=c.execute("SELECT * FROM users WHERE id=?",(uid,)).fetchone()
      else:
-      u=c.execute("SELECT * FROM users WHERE username=? OR email=?",(name,name)).fetchone()
+      u=c.execute("SELECT * FROM users WHERE lower(username)=lower(?) OR lower(email)=lower(?)",(name,name)).fetchone()
       if not u or not hmac.compare_digest(hashpw(pw,u["salt"]),u["password"]):return self.reply(401,{"error":"INVALID_CREDENTIALS"})
      cookie=self.session(c,u["id"]);c.commit();return self.reply(200,snapshot(u),cookie)
     if path=="/api/logout":
      jar=SimpleCookie(self.headers.get("Cookie",""));token=jar.get("sf_session")
      if token:c.execute("DELETE FROM sessions WHERE token=?",(hashlib.sha256(token.value.encode()).hexdigest(),))
-     return self.reply(200,{"ok":True},"sf_session=; Path=/; HttpOnly; Max-Age=0; SameSite=Strict")
+     c.commit();return self.reply(200,{"ok":True},"sf_session=; Path=/; HttpOnly; Max-Age=0; SameSite=Strict")
     if not u:return self.reply(401,{"error":"SIGN_IN_REQUIRED"})
     if path=="/api/ai":return self.reply(200,ai(body))
     if path=="/api/profile":
-     p=json.loads(u["profile"]);p.update({k:v for k,v in body.items() if k in ("fullName","avatarId","studyStage","studyDetails","language","theme")});c.execute("UPDATE users SET profile=? WHERE id=?",(json.dumps(p),u["id"]));return self.reply(200,{"user":p})
+     p=json.loads(u["profile"]);p.update({k:v for k,v in body.items() if k in ("fullName","avatarId","studyStage","studyDetails","language","theme")});c.execute("UPDATE users SET profile=? WHERE id=?",(json.dumps(p),u["id"]));c.commit();return self.reply(200,{"user":p})
     if path=="/api/state":
-     c.execute("UPDATE users SET state=? WHERE id=?",(json.dumps(body),u["id"]));return self.reply(200,{"ok":True})
+     c.execute("UPDATE users SET state=? WHERE id=?",(json.dumps(body),u["id"]));c.commit();return self.reply(200,{"ok":True})
     files=json.loads(u["files"])
     if path=="/api/files/list":return self.reply(200,files)
     if path in ("/api/files/save","/api/files/delete"):
      files=[f for f in files if f["id"]!=body.get("id")]
      if path.endswith("save"):files.append(body)
-     c.execute("UPDATE users SET files=? WHERE id=?",(json.dumps(files),u["id"]));return self.reply(200,{"ok":True})
+     c.execute("UPDATE users SET files=? WHERE id=?",(json.dumps(files),u["id"]));c.commit();return self.reply(200,{"ok":True})
     return self.reply(404,{"error":"NOT_FOUND"})
   except ValueError as e:return self.reply(400,{"error":str(e)})
   except urllib.error.HTTPError as e:return self.reply(502,{"error":"AI_PROVIDER_ERROR_"+str(e.code)})
