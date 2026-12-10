@@ -656,6 +656,24 @@ body.theme-academic[data-category="student-money"]{--sf-academic-banner:url("dat
 
     <!-- Load Core Modular Scripts -->
     <script src="./i18n.js"></script>
+<script>
+(()=>{
+const langKeys=['he','ar','en'];
+const quoteRows=[["כל צעד קטן נחשב!", "كل خطوة صغيرة مهمة!", "Every little step counts!"], ["התמדה חשובה יותר משלמות.", "الاستمرار أهم من الكمال.", "Consistency matters more than perfection."], ["גם חמש דקות של למידה הן התחלה.", "حتى خمس دقائق من الدراسة بداية.", "Even five minutes of studying is a start."], ["טעויות הן חלק מהדרך להצלחה.", "الأخطاء جزء من طريق النجاح.", "Mistakes are part of learning."], ["היום זו הזדמנות חדשה להתקדם.", "اليوم فرصة جديدة للتقدّم.", "Today is a new chance to make progress."], ["השווי את עצמך לעצמך של אתמול.", "قارني نفسك بنفسك بالأمس.", "Compare yourself to who you were yesterday."], ["מנוחה היא חלק מהלמידה.", "الراحة جزء من التعلم.", "Rest is part of learning."], ["כל שאלה מקרבת אותך להבנה.", "كل سؤال يقرّبك من الفهم.", "Every question brings you closer to understanding."], ["לא צריך לדעת הכול היום.", "مش لازم تعرفي كل شيء اليوم.", "You do not have to know everything today."], ["משימה אחת בכל פעם.", "مهمة واحدة في كل مرة.", "One task at a time."], ["הקצב שלך הוא הקצב הנכון עבורך.", "سرعتك الخاصة هي المناسبة إلك.", "Your pace is your own."], ["אל תשכחי לחגוג הצלחות קטנות.", "لا تنسي تحتفلي بالإنجازات الصغيرة.", "Celebrate the small wins."], ["התחלה קטנה עדיפה על דחייה.", "بداية صغيرة أفضل من التأجيل.", "A small start beats postponing."], ["סקרנות פותחת דלתות.", "الفضول يفتح الأبواب.", "Curiosity opens doors."], ["גם יום קשה לא מבטל את ההתקדמות שלך.", "يوم صعب ما بمحي تقدّمك.", "A difficult day does not erase your progress."], ["קחי נשימה והתחילי מחדש.", "خدي نفس وابدئي من جديد.", "Take a breath and begin again."], ["את כאן כדי ללמוד, לא כדי להיות מושלמת.", "إنتِ هون تتعلمي، مش تكوني مثالية.", "You are here to learn, not to be perfect."], ["כל פרק שנלמד הוא הישג.", "كل فصل بتدرسيه إنجاز.", "Every chapter studied is an achievement."]];
+const factRows=[["retrieve", "למידה", "التعلم", "Learning", "שליפת תשובה מהזיכרון בלי להסתכל בחומר יכולה לחזק את הלמידה.", "استرجاع الإجابة من الذاكرة دون النظر للمادة يمكن أن يقوّي التعلّم.", "Recalling an answer without looking at your notes can strengthen learning.", "Dunlosky et al. (2013)"], ["spacing", "זיכרון", "الذاكرة", "Memory", "פיזור הלמידה לאורך כמה ימים בדרך כלל מועיל יותר מדחיסתה לערב אחד.", "توزيع المراجعة على عدة أيام يفيد عادةً أكثر من حصرها بليلة واحدة.", "Spreading study over several days is generally better than cramming it into one night.", "Cepeda et al. (2006)"], ["testing", "למידה", "التعلم", "Learning", "מבחני תרגול עשויים לשפר זכירה גם כשהם אינם נושאים ציון.", "الاختبارات التدريبية قد تحسّن التذكّر حتى دون علامة.", "Low-stakes practice tests can improve later recall.", "Roediger & Karpicke (2006)"], ["interleave", "תרגול", "التدريب", "Practice", "שילוב סוגים שונים של תרגילים יכול לעזור בבחירת דרך פתרון מתאימה.", "مزج أنواع التمارين يمكن أن يساعد باختيار طريقة الحل المناسبة.", "Mixing problem types can help you decide which method to use.", "Dunlosky et al. (2013)"], ["why", "הבנה", "الفهم", "Understanding", "שאלת ״למה?״ יכולה לעזור לקשר עובדה חדשה לידע קודם.", "سؤال لماذا؟ يمكن أن يساعد على ربط معلومة جديدة بمعرفة سابقة.", "Asking why can help connect a new fact to what you already know.", "Dunlosky et al. (2013)"], ["explain", "הבנה", "الفهم", "Understanding", "הסבר עצמי של שלבי פתרון עשוי לסייע בהבנת החומר.", "شرح خطوات الحل لنفسك قد يساعدك على فهم المادة.", "Explaining your own steps may improve understanding.", "Dunlosky et al. (2013)"], ["highlight", "למידה", "التعلم", "Learning", "הדגשת טקסט לבדה אינה שיטת למידה יעילה באופן עקבי.", "تظليل النص وحده ليس طريقة تعلّم فعالة دائماً.", "Highlighting alone is not consistently an effective study technique.", "Dunlosky et al. (2013)"], ["drawing", "זיכרון", "الذاكرة", "Memory", "בניסויי זיכרון, ציור מילים שיפר את זכירתן לעומת כתיבתן.", "في تجارب الذاكرة، ساعد رسم الكلمات على تذكّرها أكثر من كتابتها.", "In memory experiments, drawing words improved recall compared with writing them.", "Wammes et al. (2016)"]];
+const api=window.StudiFlowI18n;
+if(!api)return;
+for(let i=0;i<3;i++){
+ const pool=quoteRows.map(row=>row[i]), key=langKeys[i];
+ const existing=api.MOTIVATION_QUOTES[key]||{};
+ api.MOTIVATION_QUOTES[key]={general:[...new Set([...(existing.general||[]),...pool])],welcomeBack:[...new Set([...(existing.welcomeBack||[]),...pool])],afterMistake:[...new Set([...(existing.afterMistake||[]),...pool])],hourComplete:[...new Set([...(existing.hourComplete||[]),...pool])]};
+}
+const additions=factRows.map(([id,hc,ac,ec,ht,at,et,source])=>({id,category:{he:hc,ar:ac,en:ec},text:{he:ht,ar:at,en:et},source,icon3d:'book'}));
+const originalFacts=Array.isArray(api.DID_YOU_KNOW_FACTS)?api.DID_YOU_KNOW_FACTS:[];
+const knownIds=new Set(originalFacts.map(f=>f.id));
+api.DID_YOU_KNOW_FACTS=[...originalFacts,...additions.filter(f=>!knownIds.has(f.id)&&!(f.id==='retrieve'&&knownIds.has('practice')))];
+})();
+</script>
     <script src="./api-client.js"></script>
     <script src="./scene-3d.js"></script>
 
@@ -1858,16 +1876,16 @@ body.theme-academic[data-category="student-money"]{--sf-academic-banner:url("dat
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full calm-subtle border text-xs font-extrabold text-theme-accent">
                                 <span>💡</span><span>${esc(t('dykTitle'))}</span>
                             </div>
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold calm-subtle border text-muted">
+                            <span id="sf-fact-category" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold calm-subtle border text-muted">
                                 ${esc(fact.category[lang] || fact.category.he)}
                             </span>
                         </div>
                         <div class="flex items-center gap-4 my-1">
                             <div id="fact-3d-stage" class="w-[104px] h-[104px] rounded-2xl calm-subtle border shrink-0 overflow-hidden"></div>
-                            <p class="text-xs sm:text-sm font-bold leading-relaxed">${esc(fact.text[lang] || fact.text.he)}</p>
+                            <p id="sf-fact-text" aria-live="polite" class="text-xs sm:text-sm font-bold leading-relaxed">${esc(fact.text[lang] || fact.text.he)}</p>
                         </div>
                         <div class="text-[11px] text-muted font-semibold border-t pt-2 flex items-center justify-between" style="border-color: var(--border-calm);">
-                            <span>📚 ${esc(t('dykSource'))} ${esc(fact.source)}</span>
+                            <span id="sf-fact-source">📚 ${esc(t('dykSource'))} ${esc(fact.source)}</span><button type="button" onclick="sfNextFact()" class="px-2 py-1 rounded-lg calm-subtle border text-theme-accent font-bold" title="${lang==='he'?'מידע נוסף':lang==='ar'?'معلومة أخرى':'Next fact'}">↻ ${lang==='he'?'הבא':lang==='ar'?'التالي':'Next'}</button>
                         </div>
                     </div>
                 </div>
@@ -1944,7 +1962,7 @@ body.theme-academic[data-category="student-money"]{--sf-academic-banner:url("dat
                 } else if (window.StudiFlow3D && document.getElementById('buddy-3d-stage')) {
                     buddyHandle = window.StudiFlow3D.mountMotivationBuddy3D('buddy-3d-stage', uiState.colorTheme, () => {
                         const quotes = window.StudiFlowI18n.MOTIVATION_QUOTES[uiState.language] || window.StudiFlowI18n.MOTIVATION_QUOTES.he;
-                        const next = quotes.general[Math.floor(Math.random() * quotes.general.length)];
+                        const next = sfChooseQuote(quotes.general);
                         uiState.buddyMessage = next;
                         const b = document.getElementById('buddy-speech-bubble');
                         if (b) b.textContent = `"${next}"`;
@@ -1961,7 +1979,7 @@ body.theme-academic[data-category="student-money"]{--sf-academic-banner:url("dat
         function triggerBuddyClickManual() {
             if (buddyHandle && buddyHandle.triggerReaction) buddyHandle.triggerReaction();
             const quotes = window.StudiFlowI18n.MOTIVATION_QUOTES[uiState.language] || window.StudiFlowI18n.MOTIVATION_QUOTES.he;
-            const next = quotes.general[Math.floor(Math.random() * quotes.general.length)];
+            const next = sfChooseQuote(quotes.general);
             uiState.buddyMessage = next;
             const b = document.getElementById('buddy-speech-bubble');
             if (b) b.textContent = `"${next}"`;
@@ -2841,6 +2859,34 @@ renderContent=()=>{originalRender();if(!['flowers','galaxy'].includes(uiState.co
   const banner=title.closest('[style*="--banner-bg"],.sf-upgrade-header')||title.parentElement;
   if(banner&&banner!==root)banner.classList.add('sf-academic-banner');
  };
+})();
+</script>
+
+
+<script>
+function sfChooseQuote(pool){
+ const options=pool.filter(x=>x!==uiState.buddyMessage);
+ return options[Math.floor(Math.random()*options.length)]||pool[0]||'';
+}
+function sfNextFact(){
+ const facts=window.StudiFlowI18n.DID_YOU_KNOW_FACTS||[];
+ if(!facts.length)return;
+ const index=facts.findIndex(f=>f.id===uiState.activeFact?.id);
+ const fact=facts[(index+1)%facts.length],lang=uiState.language;
+ uiState.activeFact=fact;appData.lastFactId=fact.id;
+ const fields={'sf-fact-category':fact.category[lang]||fact.category.he,'sf-fact-text':fact.text[lang]||fact.text.he,'sf-fact-source':'📚 '+t('dykSource')+' '+fact.source};
+ for(const [id,value] of Object.entries(fields)){const el=document.getElementById(id);if(el)el.textContent=value;}
+}
+function sfNextQuote(){
+ const quotes=window.StudiFlowI18n.MOTIVATION_QUOTES[uiState.language]||window.StudiFlowI18n.MOTIVATION_QUOTES.he;
+ uiState.buddyMessage=sfChooseQuote(quotes.general);
+ const el=document.getElementById('buddy-speech-bubble');if(el)el.textContent='"'+uiState.buddyMessage+'"';
+}
+(()=>{
+ const oldLanguage=setLanguage;
+ setLanguage=(lang,save=true)=>{const prev=uiState.language;oldLanguage(lang,save);if(currentUser&&prev!==uiState.language)sfNextQuote();};
+ setInterval(()=>{if(!document.hidden&&currentUser&&uiState.currentTab==='home'&&document.getElementById('buddy-speech-bubble'))sfNextQuote();},18000);
+ setInterval(()=>{if(!document.hidden&&currentUser&&uiState.currentTab==='home'&&document.getElementById('sf-fact-text'))sfNextFact();},35000);
 })();
 </script>
 
