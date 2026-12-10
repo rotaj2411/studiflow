@@ -215,6 +215,7 @@
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.45); border-radius: 9999px; }
     </style>
+<link rel="stylesheet" href="./upgrades.css">
 </head>
 <body class="theme-academic min-h-screen flex flex-col overflow-x-hidden relative">
 
@@ -345,14 +346,36 @@
             'מכון ויצמן למדע', 'המסלול האקדמי המכללה למינהל', 'המכללה האקדמית תל אביב-יפו',
             'המכללה האקדמית ספיר', 'המרכז האקדמי רופין', 'הקריה האקדמית אונו',
             'HIT - מכון טכנולוגי חולון', 'אפקה - המכללה האקדמית להנדסה', 'שנקר',
-            'SCE - סמי שמעון', 'אורט בראודה', 'בצלאל', 'סמינר הקיבוצים', 'אוניברסיטה בחו״ל', 'המכללה האקדמית נוף הגליל', 'המכללה האקדמית עמק יזרעאל', 'המכללה האקדמית גליל מערבי', 'המכללה האקדמית תל חי', 'המכללה האקדמית כנרת', 'המכללה האקדמית צפת', 'המכללה האקדמית גורדון', 'אורנים', 'המכללה האקדמית הערבית לחינוך בחיפה', 'המכללה האקדמית בית ברל', 'מכללת אחוה', 'המכללה האקדמית אשקלון', 'המכללה האקדמית הדסה', 'המרכז האקדמי פרס', 'המרכז האקדמי למשפט ולעסקים', 'המכללה האקדמית דוד ילין', 'עזריאלי מכללה אקדמית להנדסה', 'מכללת הרצוג', 'מכללת לוינסקי-וינגייט', 'מכון לב', 'מכללת קיי'
+            'SCE - סמי שמעון', 'אורט בראודה', 'בצלאל', 'סמינר הקיבוצים', 'אוניברסיטה בחו״ל', 'המכללה האקדמית נוף הגליל', 'המכללה האקדמית עמק יזרעאל', 'המכללה האקדמית גליל מערבי', 'המכללה האקדמית תל חי', 'המכללה האקדמית כנרת', 'המכללה האקדמית צפת', 'המכללה האקדמית גורדון', 'אורנים', 'המכללה האקדמית הערבית לחינוך בחיפה', 'המכללה האקדמית בית ברל', 'מכללת אחוה', 'המכללה האקדמית אשקלון', 'המכללה האקדמית הדסה', 'המרכז האקדמי פרס', 'המרכז האקדמי למשפט ולעסקים', 'המכללה האקדמית דוד ילין', 'עזריאלי מכללה אקדמית להנדסה', 'מכללת הרצוג', 'מכללת לוינסקי-וינגייט', 'מכון לב', 'מכללת קיי', 'המכללה האקדמית נתניה', 'המרכז האקדמי שערי מדע ומשפט', 'האקדמיה למוסיקה ולמחול בירושלים', 'מכון שכטר למדעי היהדות', 'המכללה האקדמית לחינוך ע״ש דוד ילין', 'מכללת אלקאסמי', 'מכללת סכנין', 'המכללה האקדמית לחינוך חמדת', 'מכללת אורות ישראל', 'האקדמית חינוך גבעת וושינגטון', 'מכללת תלפיות', 'המכללה האקדמית לחינוך שאנן', 'המכללה ירושלים', 'מכללת אמונה', 'מכון מופ״ת'
         ];
+        // Current names and common aliases; free entry remains available for every institution.
+        UNIVERSITY_INSTITUTIONS.push(
+            'אוניברסיטת קריית שמונה בגליל (לשעבר תל-חי)', 'המכללה האקדמית סכנין',
+            'המכללה האקדמית רמת גן', 'המרכז האקדמי שלם', 'המכללה האקדמית לחברה ואמנויות',
+            'המרכז ללימודים אקדמיים אור יהודה', 'המרכז האקדמי לב', 'המרכז האקדמי הרב תחומי ירושלים (לשעבר הדסה)',
+            'המרכז האקדמי לעיצוב ולחינוך ויצו חיפה', 'מכללת אמונה אפרתה',
+            'מכללת עזריאלי להנדסה ירושלים', 'מכללת לוינסקי וינגייט', 'המכללה האקדמית לחינוך תלפיות',
+            'جامعة تل أبيب', 'جامعة حيفا', 'الجامعة العبرية في القدس', 'التخنيون', 'جامعة بن غوريون', 'جامعة بار إيلان',
+            'الجامعة المفتوحة', 'جامعة رايخمان', 'جامعة أريئيل', 'معهد وايزمان', 'جامعة كريات شمونة في الجليل',
+            'كلية مرج ابن عامر', 'كلية عيمك يزراعيل', 'كلية الجليل الغربي', 'كلية سخنين', 'كلية القاسمي',
+            'الكلية العربية للتربية حيفا', 'كلية أورانيم', 'كلية بيت بيرل', 'كلية نوف هجليل',
+            'كلية كينيرت', 'كلية صفد', 'كلية تل أبيب يافا', 'كلية سابير', 'كلية أونو',
+            'Tel Aviv University', 'University of Haifa', 'Hebrew University of Jerusalem', 'Technion',
+            'Ben-Gurion University of the Negev', 'Bar-Ilan University', 'Open University of Israel',
+            'Reichman University', 'Ariel University', 'Weizmann Institute of Science',
+            'Kiryat Shmona University in the Galilee (formerly Tel-Hai)', 'Yezreel Valley Academic College',
+            'Western Galilee College', 'Sakhnin Academic College', 'Al-Qasemi Academic College',
+            'Arab Academic College for Education in Israel', 'Oranim Academic College', 'Beit Berl College'
+        );
         const UNIVERSITY_FIELDS = [
             'מדעי המחשב', 'הנדסת תוכנה', 'הנדסת חשמל', 'הנדסת תעשייה וניהול', 'הנדסת מכונות',
             'רפואה', 'סיעוד', 'רוקחות', 'פיזיותרפיה', 'פסיכולוגיה', 'משפטים', 'כלכלה',
             'חשבונאות', 'מנהל עסקים', 'מדעי הנתונים ו-AI', 'ביולוגיה', 'כימיה', 'פיזיקה',
             'מתמטיקה', 'חינוך והוראה', 'תקשורת', 'אדריכלות', 'עבודה סוציאלית', 'כלכלה וניהול', 'כלכלה וחשבונאות', 'ניהול משאבי אנוש', 'שיווק', 'מימון', 'לוגיסטיקה', 'מערכות מידע', 'סטטיסטיקה', 'מדעי המדינה', 'סוציולוגיה', 'קרימינולוגיה', 'היסטוריה', 'ספרות', 'ערבית', 'עברית', 'אנגלית', 'בלשנות', 'פילוסופיה', 'אמנות ועיצוב', 'עיצוב גרפי', 'עיצוב פנים', 'הנדסה אזרחית', 'הנדסה כימית', 'הנדסה ביו רפואית', 'ביוטכנולוגיה', 'מדעי הסביבה', 'מדעי התזונה', 'ריפוי בעיסוק', 'קלינאות תקשורת', 'בריאות הציבור', 'רפואת שיניים', 'וטרינריה', 'חינוך מיוחד', 'מדעי ההתנהגות', 'תיירות ומלונאות'
         ];
+        UNIVERSITY_FIELDS.push('מדעי החיים', 'מדעי כדור הארץ', 'גאוגרפיה', 'מדעי הים', 'מדעי המוח', 'מדעי הקוגניציה', 'יחסים בינלאומיים', 'מדיניות ציבורית', 'מנהל ציבורי', 'יזמות', 'בנקאות ושוק ההון', 'הנדסת מערכות מידע', 'הנדסת חומרים', 'הנדסת מזון', 'הנדסת מים', 'הנדסה סביבתית', 'מתמטיקה שימושית', 'אופטומטריה', 'מדעי המעבדה הרפואית', 'גרונטולוגיה', 'מוזיקה', 'קולנוע', 'תיאטרון', 'עיצוב תעשייתי', 'תקשורת חזותית', 'כלכלה ומנהל עסקים', 'כלכלה ומדעי הנתונים', 'ניהול מערכות בריאות',
+        'اقتصاد وإدارة', 'اقتصاد ومحاسبة', 'اقتصاد', 'إدارة أعمال', 'محاسبة', 'علوم الحاسوب', 'هندسة برمجيات', 'هندسة كهرباء', 'طب', 'تمريض', 'صيدلة', 'حقوق', 'علم النفس', 'تربية وتعليم', 'عمل اجتماعي', 'رياضيات', 'ذكاء اصطناعي', 'إدارة موارد بشرية', 'تسويق',
+        'Economics and Management', 'Economics and Accounting', 'Economics', 'Business Administration', 'Accounting', 'Computer Science', 'Software Engineering', 'Electrical Engineering', 'Medicine', 'Nursing', 'Law', 'Psychology', 'Education', 'Social Work', 'Data Science', 'Artificial Intelligence', 'Mathematics', 'Finance', 'Marketing');
         const HIGH_SCHOOL_GRADES = ['ז׳', 'ח׳', 'ט׳', 'י׳', 'י״א', 'י״ב'];
 
         // ====================================================================
@@ -404,6 +427,7 @@
             breakSoundVolume: 0.45,
             swConfig: { total: 90, study: 30, rest: 5 },
             lastFactId: '',
+            factSeenIds: [],
             gameStats: { gamesPlayed: 0, bestScore: 0, totalCorrect: 0, totalWrong: 0, history: [] },
             monthlyIncome: 0,
             expenses: [],
@@ -413,17 +437,26 @@
         let currentUser = null; // Authenticated account object (no password)
         let appData = BLANK_USER_STATE();
         let saveTimer = null;
+        let saveQueue = Promise.resolve();
+        let loggingOut = false;
 
+        function enqueueSave() {
+            if (!currentUser || !window.StudiFlowAPI) return Promise.resolve();
+            const owner = currentUser.id || currentUser.username;
+            const snapshot = JSON.parse(JSON.stringify(appData));
+            const pending = saveQueue.catch(()=>{}).then(() => {
+                if ((currentUser?.id || currentUser?.username) !== owner) return;
+                return window.StudiFlowAPI.saveState(snapshot);
+            });
+            saveQueue = pending;
+            return pending;
+        }
         function persistAppData(immediate = false) {
-            if (!currentUser || !window.StudiFlowAPI) return;
-            const doSave = () => { window.StudiFlowAPI.saveState(appData); };
-            if (immediate) {
-                if (saveTimer) clearTimeout(saveTimer);
-                doSave();
-            } else {
-                if (saveTimer) clearTimeout(saveTimer);
-                saveTimer = setTimeout(doSave, 450);
-            }
+            if (!currentUser || !window.StudiFlowAPI || loggingOut) return;
+            if (saveTimer) clearTimeout(saveTimer);
+            const doSave = () => { saveTimer=null; enqueueSave().catch(err=>openToast(err.message)); };
+            if (immediate) doSave();
+            else saveTimer = setTimeout(doSave, 450);
         }
 
         const uiState = {
@@ -774,13 +807,13 @@
                 <div class="p-3.5 rounded-2xl calm-subtle border grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-extrabold mb-1">${esc(t('lblInstitution'))}</label>
-                        <input id="${prefix}-institution" list="sf-univ-list" type="text" required value="${esc(details.institution || '')}" placeholder="${esc(t('phInstitution'))}" class="w-full px-3.5 py-2 text-xs rounded-xl border calm-input">
-                        <datalist id="sf-univ-list">${UNIVERSITY_INSTITUTIONS.map(u => `<option value="${esc(u)}">`).join('')}</datalist>
+                        <input id="${prefix}-institution" list="${prefix}-sf-univ-list" type="text" required value="${esc(details.institution || '')}" placeholder="${esc(t('phInstitution'))}" class="w-full px-3.5 py-2 text-xs rounded-xl border calm-input">
+                        <datalist id="${prefix}-sf-univ-list">${UNIVERSITY_INSTITUTIONS.map(u => `<option value="${esc(u)}">`).join('')}</datalist>
                     </div>
                     <div>
                         <label class="block text-xs font-extrabold mb-1">${esc(t('lblField'))}</label>
-                        <input id="${prefix}-field" list="sf-field-list" type="text" required value="${esc(details.field || '')}" placeholder="${esc(t('phField'))}" class="w-full px-3.5 py-2 text-xs rounded-xl border calm-input">
-                        <datalist id="sf-field-list">${UNIVERSITY_FIELDS.map(f => `<option value="${esc(f)}">`).join('')}</datalist>
+                        <input id="${prefix}-field" list="${prefix}-sf-field-list" type="text" required value="${esc(details.field || '')}" placeholder="${esc(t('phField'))}" class="w-full px-3.5 py-2 text-xs rounded-xl border calm-input">
+                        <datalist id="${prefix}-sf-field-list">${UNIVERSITY_FIELDS.map(f => `<option value="${esc(f)}">`).join('')}</datalist>
                     </div>
                 </div>
             `;
@@ -869,7 +902,7 @@
                             <div>
                                 <label class="block text-xs font-extrabold mb-1">${esc(t('lblNewPassword'))}</label>
                                 <div class="relative">
-                                    <input id="reset-new-pw" type="password" required minlength="6" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
+                                    <input id="reset-new-pw" type="password" required minlength="8" class="w-full px-3.5 py-2.5 text-sm rounded-xl border calm-input">
                                     <button type="button" onclick="togglePasswordVis('reset-new-pw', this)" class="absolute top-2 left-3 text-base">👁️</button>
                                 </div>
                             </div>
@@ -913,14 +946,14 @@
                         <div>
                             <label class="block text-xs font-extrabold mb-1">${esc(t('lblPassword'))}</label>
                             <div class="relative">
-                                <input id="reg-password" type="password" required minlength="6" autocomplete="new-password" class="w-full px-3 py-2 text-sm rounded-xl border calm-input">
+                                <input id="reg-password" type="password" required minlength="8" autocomplete="new-password" class="w-full px-3 py-2 text-sm rounded-xl border calm-input">
                                 <button type="button" onclick="togglePasswordVis('reg-password', this)" class="absolute top-1.5 left-3 text-base">👁️</button>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-extrabold mb-1">${esc(t('lblConfirmPassword'))}</label>
                             <div class="relative">
-                                <input id="reg-confirm" type="password" required minlength="6" autocomplete="new-password" class="w-full px-3 py-2 text-sm rounded-xl border calm-input">
+                                <input id="reg-confirm" type="password" required minlength="8" autocomplete="new-password" class="w-full px-3 py-2 text-sm rounded-xl border calm-input">
                                 <button type="button" onclick="togglePasswordVis('reg-confirm', this)" class="absolute top-1.5 left-3 text-base">👁️</button>
                             </div>
                         </div>
@@ -975,7 +1008,7 @@
             const password = document.getElementById('reg-password').value;
             const confirm = document.getElementById('reg-confirm').value;
 
-            if (password.length < 6) { uiState.authError = t('errPasswordShort'); renderAuthModal(); return; }
+            if (password.length < 8) { uiState.authError = t('errPasswordShort'); renderAuthModal(); return; }
             if (password !== confirm) { uiState.authError = t('errPasswordMismatch'); renderAuthModal(); return; }
             const studyDetails = collectStageDetails('reg', uiState.regStage);
             if (uiState.regStage === 'post_12' && (!studyDetails.tracks || !studyDetails.tracks.length)) {
@@ -1053,6 +1086,9 @@
 
         function hydrateAuthenticatedSession(user, savedState, isFreshLogin = false, previousLoginAt = null) {
             currentUser = user;
+            uiState.activeFact = null;
+            loggingOut = false;
+            sw.plan=[]; sw.index=0; sw.left=0; sw.learned=0; sw.rested=0; sw.cycles=0; sw.status="idle"; sw.last=0;
             const merged = { ...BLANK_USER_STATE(), ...(savedState || {}) };
             merged.gameStats = { ...BLANK_USER_STATE().gameStats, ...(merged.gameStats || {}) };
             merged.swConfig = { ...BLANK_USER_STATE().swConfig, ...(merged.swConfig || {}) };
@@ -1102,7 +1138,9 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        function logoutUser() {
+        async function logoutUser() {
+            if (loggingOut) return;
+            loggingOut = true;
             if (window.StudiFlow3D) {
                 window.StudiFlow3D.BreakSoundEngine.stop();
                 window.StudiFlow3D.disposeScene('buddy');
@@ -1111,9 +1149,11 @@
             }
             if (window.StudyRunApp) window.StudyRunApp.resetForUserSwitch();
             swPause(true);
-            persistAppData(true);
-            window.StudiFlowAPI.logout();
+            if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
+            try {await enqueueSave(); await window.StudiFlowAPI.logout();} catch(e){loggingOut=false;openToast(e.message);return;}
             currentUser = null;
+            loggingOut = false;
+            uiState.activeFact = null;
             appData = BLANK_USER_STATE();
             document.getElementById('workspace-shell').classList.add('hidden');
             document.getElementById('workspace-shell').classList.remove('flex');
@@ -1386,6 +1426,7 @@
         function renderContent() {
             const el = document.getElementById('app-content');
             if (!el) return;
+            document.body.dataset.category=uiState.currentTab;
             switch (uiState.currentTab) {
                 case 'home': el.innerHTML = renderHomeView(); mountDashboard3D(); break;
                 case 'study-with-me': el.innerHTML = renderStudyWithMeView(); mountStudyWithMe3D(); break;
@@ -1783,7 +1824,7 @@
             if (!elapsed) return;
             sw.last += elapsed * 1000;
 
-            const prevRewardsFromStudy = Math.floor((appData.cumulativeStudySeconds || 0) / SW_REWARD_SECONDS);
+            const prevRewardsFromStudy = sw.cycles;
             let phaseChanged = false;
 
             while (elapsed > 0 && sw.status === 'running') {
@@ -1810,11 +1851,11 @@
                 }
             }
 
-            const newRewardsFromStudy = Math.floor((appData.cumulativeStudySeconds || 0) / SW_REWARD_SECONDS);
+            const newRewardsFromStudy = sw.cycles;
             const deltaRewards = newRewardsFromStudy - prevRewardsFromStudy;
             if (deltaRewards > 0) {
                 window.awardStudyReward(deltaRewards);
-                if (swRewardSceneHandle && swRewardSceneHandle.celebrateReward) swRewardSceneHandle.celebrateReward();
+                if (uiState.currentTab === 'study-with-me') {renderContent();setTimeout(()=>swRewardSceneHandle?.celebrateReward?.(),80);}
                 openToast(`🎉 ${rewardEmojiForTheme()} +${deltaRewards} (${t('statRewards')}: ${appData.rewardsCount})`);
                 persistAppData(true);
             } else {
@@ -1855,14 +1896,14 @@
             if (!el('sw-clock')) return;
             const phase = sw.plan[sw.index];
             const isRest = phase?.kind === 'rest';
-            const modSec = (appData.cumulativeStudySeconds || 0) % SW_REWARD_SECONDS;
-            const pct = Math.round((modSec / SW_REWARD_SECONDS) * 100);
+            const modSec = sw.plan[sw.index]?.kind==='study' ? sw.plan[sw.index].seconds-sw.left : 0;
+            const pct = Math.min(100,Math.round(modSec / Math.max(1,sw.plan[sw.index]?.seconds||sw.study*60)*100));
 
             el('sw-clock').textContent = swFormat(sw.status === 'idle' ? sw.study * 60 : sw.left);
             el('sw-phase').textContent = sw.status === 'done' ? `🏆 ${t('swPhaseDone')}` : isRest ? `☕ ${t('swPhaseRest')}` : `📚 ${t('swPhaseStudy')}`;
             if (el('sw-ring')) el('sw-ring').style.setProperty('--sw-progress', `${phase ? 100 * (1 - sw.left / phase.seconds) : 0}%`);
             if (el('sw-reward-count')) el('sw-reward-count').textContent = appData.rewardsCount || 0;
-            if (el('sw-next-progress')) el('sw-next-progress').textContent = `${Math.floor(modSec / 60)} / 60 min`;
+            if (el('sw-next-progress')) el('sw-next-progress').textContent = `${Math.floor(modSec / 60)} / ${sw.study} min`;
             if (el('sw-bar')) el('sw-bar').style.width = `${pct}%`;
             if (el('sw-total-acc')) el('sw-total-acc').textContent = swFormat(appData.cumulativeStudySeconds || 0);
             if (el('sw-learned')) el('sw-learned').textContent = swFormat(sw.learned);
@@ -1874,8 +1915,8 @@
             const locked = sw.status !== 'idle';
             const dis = locked ? 'disabled' : '';
             const rewardTitle = uiState.colorTheme === 'flowers' ? t('swRewardTitleFlowers') : uiState.colorTheme === 'galaxy' ? t('swRewardTitleGalaxy') : t('swRewardTitleAcademic');
-            const modSec = (appData.cumulativeStudySeconds || 0) % SW_REWARD_SECONDS;
-            const pct = Math.round((modSec / SW_REWARD_SECONDS) * 100);
+            const modSec = sw.plan[sw.index]?.kind==='study' ? sw.plan[sw.index].seconds-sw.left : 0;
+            const pct = Math.min(100,Math.round(modSec / Math.max(1,sw.plan[sw.index]?.seconds||sw.study*60)*100));
             const curSnd = appData.breakSound || 'rain';
             const isBreakRunning = sw.status === 'running' && sw.plan[sw.index]?.kind === 'rest';
 
@@ -1945,7 +1986,7 @@
                                 <div class="text-2xl font-extrabold text-theme-accent">${rewardEmojiForTheme()} <span id="sw-reward-count">${appData.rewardsCount || 0}</span></div>
                                 <div class="flex justify-between text-[11px] font-bold text-muted">
                                     <span>${esc(t('swToNextReward'))}</span>
-                                    <span id="sw-next-progress" dir="ltr">${Math.floor(modSec / 60)} / 60 min</span>
+                                    <span id="sw-next-progress" dir="ltr">${Math.floor(modSec / 60)} / ${sw.study} min</span>
                                 </div>
                                 <div class="w-full h-2.5 rounded-full calm-subtle overflow-hidden">
                                     <div id="sw-bar" class="h-full rounded-full transition-all" style="width:${pct}%; background: var(--accent-main);"></div>
@@ -2050,7 +2091,7 @@
         function exBuildPayload() {
             const selected = ex.files.filter(f => f.selected);
             const textJoined = selected.map(f => `=== ${f.name} ===\n${f.extractedText || ''}`).join('\n\n').slice(0, 32000);
-            const parts = selected.filter(f => f.inlineImage && f.inlineImage.data).slice(0, 3).map(f => ({ inlineData: f.inlineImage }));
+            const parts = selected.filter(f => (f.inlineData || f.inlineImage)?.data).slice(0, 3).map(f => ({ inlineData: f.inlineData || f.inlineImage }));
             return { textJoined, parts };
         }
 
@@ -2408,6 +2449,8 @@
         });
     </script>
     <script src="./study-run.js"></script>
+    <script src="./upgrades.js"></script>
 </body>
 </html>
+
 

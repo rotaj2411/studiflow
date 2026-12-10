@@ -36,7 +36,7 @@ enterTool|כניסה לכלי|افتح الأداة|Open tool
 errFillRequired|נא למלא את השדות הנדרשים|املأ الحقول المطلوبة|Fill required fields
 errInvalidCreds|פרטי הכניסה שגויים או שהשרת אינו זמין|بيانات الدخول غير صحيحة أو الخادم غير متاح|Invalid credentials or server unavailable
 errPasswordMismatch|הסיסמאות אינן זהות|كلمتا المرور غير متطابقتين|Passwords do not match
-errPasswordShort|לפחות 6 תווים|ستة أحرف على الأقل|At least 6 characters
+errPasswordShort|לפחות 8 תווים|ثمانية أحرف على الأقل|At least 8 characters
 errSelectExternal|בחרו מסלול|اختر مساراً|Choose a track
 errUserExists|החשבון כבר קיים|الحساب موجود|Account already exists
 explainAnswerTitle|תשובה|الإجابة|Answer
@@ -126,7 +126,7 @@ swRestMins|דקות מנוחה|دقائق استراحة|Break minutes
 swResume|המשך|استمرار|Resume
 swRewardSubtitle|פרסים על ההתקדמות|مكافآت على التقدم|Rewards for progress
 swRewardTitleAcademic|הישגים אקדמיים|إنجازات أكاديمية|Academic rewards
-swRewardTitleFlowers|גן הפרחים|حديقة الورود|Flower garden
+swRewardTitleFlowers|שקית הפרחים|كيس الورود|Flower bag
 swRewardTitleGalaxy|הגלקסיה שלי|مجرّتي|My galaxy
 swSessionCycles|מחזורים|دورات|Cycles
 swSessionLearned|למדתי|درست|Studied
@@ -159,5 +159,6 @@ const dict=Object.fromEntries(entries.map(row=>{const [key,he,ar,en]=row.split('
 let lang='he';
 const q={he:'כל צעד קטן נחשב!',ar:'كل خطوة صغيرة مهمة!',en:'Every little step counts!'};
 const quotes=Object.fromEntries(Object.keys(q).map(k=>[k,{general:[q[k]],welcomeBack:[q[k]],afterMistake:[q[k]],hourComplete:[q[k]]}]));
-window.StudiFlowI18n={t:key=>dict[key]?.[lang]||dict[key]?.en||key,applyDocumentLanguage(value){lang=['he','ar','en'].includes(value)?value:'he';document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';return lang},MOTIVATION_QUOTES:quotes,DID_YOU_KNOW_FACTS:[{id:'practice',category:{he:'למידה',ar:'دراسة',en:'Learning'},text:{he:'תרגול שליפה מהזיכרון מסייע ללמידה.',ar:'التدرّب على استرجاع المعلومات يساعد في التعلّم.',en:'Retrieval practice supports learning.'},source:'Dunlosky et al. (2013)',icon3d:'book'}]};
+window.StudiFlowI18n={t:key=>dict[key]?.[lang]||dict[key]?.en||key,applyDocumentLanguage(value){lang=['he','ar','en'].includes(value)?value:'he';document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';return lang},MOTIVATION_QUOTES:quotes,DID_YOU_KNOW_FACTS:[{id:'practice',category:{he:'למידה',ar:'دراسة',en:'Learning'},text:{he:'תרגול שליפה מהזיכרון מסייע ללמידה.',ar:'التدرّب على استرجاع المعلومات يساعد في التعلّم.',en:'Retrieval practice supports learning.'},source:'Dunlosky et al. (2013)',icon3d:'book'},{id:'spacing',category:{he:'זיכרון',ar:'الذاكرة',en:'Memory'},text:{he:'חלוקת החזרות לאורך ימים עדיפה בדרך כלל על דחיסתן למפגש אחד.',ar:'توزيع المراجعة على أيام يفيد الذاكرة عادةً أكثر من جلسة مكثفة واحدة.',en:'Spacing review across days generally improves retention compared with cramming.'},source:'Cepeda et al. (2006)',icon3d:'book'},{id:'testing',category:{he:'קוגניציה',ar:'الإدراك',en:'Cognition'},text:{he:'מבחן תרגול יכול לחזק את הזיכרון גם כאשר אין ציון.',ar:'الاختبار التدريبي قد يقوي الذاكرة حتى دون علامة.',en:'Practice testing can strengthen memory even without a grade.'},source:'Roediger & Karpicke (2006)',icon3d:'book'},{id:'interleave',category:{he:'למידה',ar:'التعلم',en:'Learning'},text:{he:'ערבוב סוגי תרגילים יכול לעזור לזהות איזו שיטה מתאימה לכל בעיה.',ar:'مزج أنواع التمارين يساعد على اختيار الطريقة المناسبة لكل مسألة.',en:'Interleaving problem types can help learners identify which strategy applies.'},source:'Dunlosky et al. (2013)',icon3d:'book'}]};
 })();
+
