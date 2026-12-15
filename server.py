@@ -40,6 +40,20 @@ with conn() as c:
  c.commit()
 def hashpw(p,s):return hashlib.scrypt(p.encode(),salt=bytes.fromhex(s),n=16384,r=8,p=1).hex()
 def snapshot(u):return {"user":json.loads(u["profile"]),"state":json.loads(u["state"])}
+def fetch_gemini(request):
+ """Retry explicit temporary provider failures within a fixed request budget."""
+ deadline=time.monotonic()+65
+ for attempt in range(3):
+  try:
+   with urllib.request.urlopen(request,timeout=max(1,deadline-time.monotonic())) as response:
+    return json.load(response)
+  except urllib.error.HTTPError as error:
+   delay=2**attempt
+   if error.code not in (502,503,504) or attempt==2 or time.monotonic()+delay>=deadline:
+    raise
+   error.close()
+   time.sleep(delay)
+
 def ai(body):
  key=os.environ.get("GEMINI_API_KEY")
  if not key:raise ValueError("SERVER_AI_KEY_UNSET")
@@ -56,7 +70,7 @@ def ai(body):
  if body.get("json"):cfg["responseMimeType"]="application/json"
  payload=json.dumps({"contents":[{"parts":parts}],"generationConfig":cfg}).encode()
  req=urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/"+os.environ.get("GEMINI_MODEL","gemini-2.5-flash")+":generateContent",data=payload,headers={"Content-Type":"application/json","x-goog-api-key":key})
- with urllib.request.urlopen(req,timeout=90) as res: result=json.load(res)
+ result=fetch_gemini(req)
  text="".join(p.get("text","") for p in result.get("candidates",[{}])[0].get("content",{}).get("parts",[]))
  if not text:raise ValueError("AI_EMPTY_RESPONSE")
  return {"text":text,"reply":text,**({"data":json.loads(text)} if body.get("json") else {})}
@@ -119,6 +133,12 @@ class Handler(BaseHTTPRequestHandler):
      c.execute("UPDATE users SET files=? WHERE id=?",(json.dumps(files),u["id"]));c.commit();return self.reply(200,{"ok":True})
     return self.reply(404,{"error":"NOT_FOUND"})
   except ValueError as e:return self.reply(400,{"error":str(e)})
-  except urllib.error.HTTPError as e:return self.reply(502,{"error":"AI_PROVIDER_ERROR_"+str(e.code)})
+  except urllib.error.HTTPError as e:
+   status=503 if e.code in (502,503,504) else 502
+   code=e.code
+   e.close()
+   return self.reply(status,{"error":"AI_PROVIDER_ERROR_"+str(code)})
+  except (urllib.error.URLError,TimeoutError):
+   return self.reply(503,{"error":"AI_PROVIDER_UNREACHABLE"})
   except Exception:return self.reply(500,{"error":"SERVER_ERROR"})
 if __name__=="__main__":ThreadingHTTPServer(("0.0.0.0",int(os.environ.get("PORT","8000"))),Handler).serve_forever()
